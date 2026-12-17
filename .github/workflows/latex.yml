@@ -35,16 +35,16 @@ jobs:
           fi
           test -s main.pdf
 
-      - name: Commit build log on failure
-        if: failure()
+      - name: Commit build logs
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions@users.noreply.github.com"
           git add manuscript/main.log manuscript/pass1.out manuscript/pass2.out || true
           if git diff --cached --quiet; then
-            echo "no log to commit"
+            echo "no log changes"
           else
-            git commit -m "Latex build log [latex-build]"
+            git commit -m "Refresh latex build log [latex-build]"
             git push
           fi
 
