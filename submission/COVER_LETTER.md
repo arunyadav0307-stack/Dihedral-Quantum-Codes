@@ -1,11 +1,12 @@
 # Cover Letter and Declarations
 
-**Manuscript title:** Lifted-Product Quantum Codes over Dihedral Group Algebras:
-Identification of the Reduced Pair and the Status of the Distance Bound
+**Manuscript title:** Lifted-product quantum codes over dihedral group algebras:
+Identification of the reduced pair and the status of the distance bound
 
-**Journal:** Not selected — this package is journal-neutral. The letter below is in a
-general format for any future target journal (background comparison only in
-`JOURNAL_SHORTLIST.md`).
+**Journal:** selected under the author's non-Q1 rule — **Advances in Mathematics of
+Communications (AIMS), Scopus/SCImago Q2** (rationale and quartile record in
+`AUTHOR_FINAL_DECISION_SHEET.md`, Decision 4). This file remains the journal-neutral
+backup; the addressed version is `COVER_LETTER_AIMS.md`.
 
 ---
 
@@ -13,9 +14,9 @@ general format for any future target journal (background comparison only in
 
 Dear Editor,
 
-I am pleased to submit my manuscript entitled *"Lifted-Product Quantum Codes over
-Dihedral Group Algebras: Identification of the Reduced Pair and the Status of the
-Distance Bound"* for consideration as an original research article in your journal.
+I am pleased to submit my manuscript entitled *"Lifted-product quantum codes over
+dihedral group algebras: Identification of the reduced pair and the status of the
+distance bound"* for consideration as an original research article in your journal.
 
 The paper studies lifted-product quantum codes built from two subgroups of the dihedral
 group and completes — honestly and with all conventions pinned — the distance claim
@@ -49,9 +50,7 @@ Sincerely,
 
 Arun Kumar Yadav
 School of Basic and Applied Sciences, K.R. Mangalam University, Gurugram, Haryana, India
-
-**[AUTHOR-CONFIRMATION REQUIRED: e-mail address — not provided; must be supplied by the
-author at submission and must not be invented here.]**
+E-mail: arunyadav0307@gmail.com
 
 ---
 
@@ -59,17 +58,11 @@ author at submission and must not be invented here.]**
 
 ### Author contributions
 
-**[AUTHOR-CONFIRMATION REQUIRED — confirm or edit the proposed draft in
-`AUTHOR_FINAL_DECISION_SHEET.md` (Decision 2) before submission.]**
-A proposed CRediT statement for the sole author is on that sheet; once confirmed, keep
-the confirmed text here:
+**Approved statement (used exactly as provided by the author):**
 
-> *CRediT authorship contribution statement (proposed — not yet approved):*
-> **Arun Kumar Yadav** — Conceptualization, Methodology, Software, Formal analysis,
-> Investigation, Validation, Data curation, Writing – original draft, Writing – review &
-> editing, Visualization, Project administration.
-> *(categories to be adjusted to the actual contributions; the author must meet
-> authorship criteria.)*
+> *CRediT authorship contribution statement:*
+> **Arun Kumar Yadav: Conceptualization, Methodology, Formal Analysis, Investigation,
+> Validation, Writing – Original Draft, Writing – Review & Editing.**
 
 ### Competing interests (conflict of interest)
 
@@ -90,22 +83,19 @@ the confirmed text here:
 > committed to the project repository alongside the manuscript
 > (`verification/` and root-level `T2x`/`T30` reports; entry points include
 > `t19_identification_audit.py`, `t30_partf_formula_pin.py`, `t27_zero_extension_proof.py`,
-> and the T24–T30 report series). The repository is public at
+> and the T24–T30 report series). All research code and supplementary materials are
+> available in the public repository
 > **https://github.com/arunyadav0307-stack/Dihedral-Quantum-Codes** (visibility verified
-> as public at package finalization). Optional: **[AUTHOR-CONFIRMATION: an archival DOI
-> (e.g., Zenodo) may be added for long-term citability — not required for submission.]**
+> via the GitHub API). *Author decision: materials remain on GitHub only; no archival
+> DOI is created or claimed.*
 
 ### Additional note for the editors (optional, may be moved to the cover letter)
 
 The manuscript analyzes and completes a distance claim made in an accompanying
-manuscript, referred to throughout as "the accompanying manuscript". That manuscript has
-been identified from the project source files and verified against the publisher's page:
+manuscript, referred to throughout as "the accompanying manuscript". The author has
+approved the following citation, which is now implemented in the manuscript's
+bibliography (`\bibitem{WillBorHorIsl25}`, cited at first use in the introduction):
 
 > N. Willenborg, M. Borello, A.-L. Horlemann, and H. Islam, *Dihedral quantum codes*,
 > Journal of Algebra and Its Applications **24** (2025), no. 13–14, 2541028,
-> DOI 10.1142/S0219498825410282 (preprint: arXiv:2310.15092 [quant-ph]).
-
-**[AUTHOR-CONFIRMATION REQUIRED: confirm this is the intended manuscript and approve
-adding it to the manuscript's bibliography — a ready-to-use entry is in
-`REMAINING_AUTHOR_INPUT.md`. The phrase "the accompanying manuscript" was left
-untouched in the source.]**
+> DOI 10.1142/S0219498825410282; arXiv:2310.15092 [quant-ph].

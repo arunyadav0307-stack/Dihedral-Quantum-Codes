@@ -8,13 +8,15 @@ taken strictly from the final manuscript.
 
 ## 1. Final title (verbatim from the manuscript)
 
-> **Lifted-Product Quantum Codes over Dihedral Group Algebras: Identification of the
-> Reduced Pair and the Status of the Distance Bound**
+> **Lifted-product quantum codes over dihedral group algebras: Identification of the
+> reduced pair and the status of the distance bound**
+> *(sentence case per the target journal's title rules; matches `main.tex`)*
 
 **Author:** Arun Kumar Yadav
 **Affiliation:** School of Basic and Applied Sciences, K.R. Mangalam University,
 Gurugram, Haryana, India
-**(E-mail / ORCID: not provided — placeholder at submission; must not be invented.)**
+**E-mail:** arunyadav0307@gmail.com
+**ORCID:** 0000-0000-0000-0000 (DUMMY PLACEHOLDER — REPLACE BEFORE SUBMISSION)
 
 ## 2. Abstract (verbatim from the manuscript)
 

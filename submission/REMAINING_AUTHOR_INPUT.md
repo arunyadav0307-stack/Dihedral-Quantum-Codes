@@ -1,62 +1,36 @@
-# Remaining Author Input — required before journal submission
+# Remaining Author Input
 
-> **Consolidated for action in `AUTHOR_FINAL_DECISION_SHEET.md`** — that sheet holds
-> the proposed CRediT draft, the ready-made companion citation (LaTeX + BibTeX), and a
-> neutral journal comparison; this file remains the plain list of what is missing.
+> All previously open decisions are **resolved** (see `AUTHOR_FINAL_DECISION_SHEET.md`
+> for the approved record). What remains is listed below — dummy placeholders are
+> clearly distinguished from genuinely missing information.
 
-This file lists **only** the information that cannot be completed without the author.
-Everything else in the package is finalized: author name/affiliation, funding and COI
-declarations, verified public repository URL, and the identified companion-manuscript
-citation (item 4 below — identification done; only the author's confirmation and the
-bibliography edit remain).
+## ⚠️ Dummy placeholder — MUST be replaced before submission
 
-## 1. E-mail address — REQUIRED before submission
+- **ORCID:** `0000-0000-0000-0000 (DUMMY PLACEHOLDER — REPLACE BEFORE SUBMISSION)`
+  - Not a real ORCID; never to be represented as verified.
+  - Appears in `ABSTRACT_KEYWORDS.md` (author block) and `SUBMISSION_CHECKLIST.md`.
+  - Action: substitute the author's real ORCID before submission, or omit the field if
+    the journal's submission form does not require it.
 
-- Needed for the cover-letter signature (`COVER_LETTER.md`) and every journal's
-  submission form.
-- Not provided and **not invented**. Placeholder retained in the cover letter.
+## Author submission actions (no information missing — actions only)
 
-## 2. ORCID — required only if the chosen journal demands it
+1. **Create the journal's submission account and upload the files** (AIMS EditFlow;
+   the package does not create accounts — deliberately not done).
+2. **Confirm the ORCID replacement** (above) when filling the submission form.
 
-- Some journals require an ORCID for all authors; most others do not (this is
-  journal-dependent, not a generic-package requirement).
-- ORCIDs are author-registered (free, orcid.org) — none was invented. Supply when the
-  target journal's form asks for it.
+## Optional (not required)
 
-## 3. CRediT author-contribution statement — required by many journals' submission forms
+- AIMS guide *encourages* professional language editing before submission (desk-reject
+  risk for poor English) — author's choice.
+- Archival DOI (Zenodo): **NOT REQUIRED — DO NOT CREATE** (author decision; GitHub-only
+  repository policy approved).
 
-- The provided metadata contains no contribution information, so none was written.
-- A fill-in template for the single author is retained in `COVER_LETTER.md`
-  (Author contributions section). Provide the actual categories before submission if the
-  journal's form requires them.
+## Already resolved (recorded here so nothing is re-asked)
 
-## 4. Companion-manuscript citation — author confirmation + one bibliography edit
-
-- The manuscript repeatedly says "the accompanying manuscript" (8 passages; source left
-  untouched — nothing removed or rewritten).
-- **Identification (verified, not invented):** from the project source file
-  (`Di heral.pdf`, page 1: arXiv:2310.15092v3) and the publisher's page:
-  > N. Willenborg, M. Borello, A.-L. Horlemann, and H. Islam, *Dihedral quantum codes*,
-  > Journal of Algebra and Its Applications **24** (2025), no. 13–14, 2541028.
-  > DOI: 10.1142/S0219498825410282 · preprint arXiv:2310.15092 [quant-ph].
-- **Author action:** confirm this is the intended manuscript, then add it to
-  `manuscript/main.tex`'s bibliography and cite it (at least at first use). Ready-to-use
-  entry:
-  ```latex
-  \bibitem{WillBorHorIsl25}
-  N.~Willenborg, M.~Borello, A.-L.~Horlemann, and H.~Islam,
-  Dihedral quantum codes, J.~Algebra Appl.~24 (2025), no.~13--14, 2541028.
-  ```
-
-## 5. Archival DOI — OPTIONAL (not required)
-
-- The data/code statement already uses the **verified public** repository URL:
-  `https://github.com/arunyadav0307-stack/Dihedral-Quantum-Codes`.
-- Optionally archive a snapshot (e.g., Zenodo) for a citable DOI — not required for
-  submission.
-
-## 6. Journal selection — pending decision (by design)
-
-- No journal has been selected; `JOURNAL_SHORTLIST.md` is background comparison only.
-- After choosing, apply that journal's template and submission-form requirements
-  (this is a decision, not missing information).
+- E-mail: `arunyadav0307@gmail.com` — provided, used throughout the package.
+- CRediT: approved exact statement — inserted in the cover letters.
+- Companion citation: approved — implemented as `\bibitem{WillBorHorIsl25}`, cited at
+  first use; 21 → 22 references.
+- Journal: non-Q1 constraint applied; recommended **Advances in Mathematics of
+  Communications** (Q2 verified) — see decision sheet Decision 4.
+- Repository: public GitHub URL in the data/code statement; no DOI invented.

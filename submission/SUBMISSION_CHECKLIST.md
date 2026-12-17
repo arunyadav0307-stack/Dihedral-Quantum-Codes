@@ -1,10 +1,12 @@
 # Final Submission Check (T32 Phase 3) and Package Manifest
 
 Manuscript of record: `manuscript/main.tex` → `manuscript/main.pdf` (13 pages),
-CI-built on every push. Checks below were originally run against commit `001d2b5` and
-re-verified after the author-metadata finalization pass (which added only the title-page
-`\author` block and updated `submission/` documents — no proof, theorem, or scope
-changes). **Journal not selected; package is journal-neutral.**
+CI-built on every push. Checks were originally run against commit `001d2b5` and
+re-verified after each later pass; the only manuscript changes ever made are the
+title-page `\author` block, the approved companion-paper citation (`\bibitem` +
+first-use `\cite`), and the sentence-case title — **no proof, theorem, result, or scope
+changes**. **Journal selected under the author's non-Q1 rule: Advances in Mathematics of
+Communications (Q2 verified); neutral backup files retained.**
 
 ## A. Claim-scope checks (no proof text was modified in T32 or the finalization pass)
 
@@ -51,52 +53,53 @@ changes). **Journal not selected; package is journal-neutral.**
 2. ✅ **Funding declaration** — "This research received no external funding."
 3. ✅ **Conflict-of-interest declaration** — "The author declares no conflict of interest."
 
-**Resolved at readiness check:**
+**Approved decisions applied this pass (see `AUTHOR_FINAL_DECISION_SHEET.md`):**
 
-4. ✅ **Public repository URL** — verified **public** via the GitHub API and filled into
-   the data-availability statement: `https://github.com/arunyadav0307-stack/Dihedral-Quantum-Codes`
-   (archival DOI remains optional).
-5. ✅ **"Accompanying manuscript" identified** — Willenborg–Borello–Horlemann–Islam,
-   *Dihedral quantum codes*, J. Algebra Appl. 24 (2025), no. 13–14, 2541028,
-   DOI 10.1142/S0219498825410282 (arXiv:2310.15092), verified from the project source
-   PDF and the publisher page; ready-to-use bibliography entry prepared. Source text
-   left untouched pending the author's confirmation to cite.
-
-**Still open — consolidated with drafts in `AUTHOR_FINAL_DECISION_SHEET.md`
-(plain list in `REMAINING_AUTHOR_INPUT.md`; nothing invented, nothing approved yet):**
-
-6. ⬜ **E-mail address** — required before submission (hard requirement).
-7. ⬜ **ORCID** — only if the chosen journal demands it.
-8. ⬜ **Author contribution (CRediT) statement** — proposed sole-author draft on the
-   decision sheet (Decision 2) awaiting author confirmation.
-9. ⬜ **Companion-citation confirmation** — identified citation + ready LaTeX/BibTeX
-   entries on the decision sheet (Decision 3) awaiting approval.
-10. ⬜ **Journal selection** — pending (Decision 4; neutral comparison table on the
-    decision sheet, full facts in `JOURNAL_SHORTLIST.md`).
+4. ✅ **Public repository URL** — verified public and used in the data-availability
+   statement: `https://github.com/arunyadav0307-stack/Dihedral-Quantum-Codes`.
+   **Zenodo DOI: NOT REQUIRED — DO NOT CREATE** (author decision, GitHub-only policy).
+5. ✅ **Companion citation APPROVED and implemented** — Willenborg–Borello–Horlemann–
+   Islam, *Dihedral quantum codes*, J. Algebra Appl. 24 (2025), no. 13–14, 2541028,
+   DOI 10.1142/S0219498825410282; arXiv:2310.15092 — added as `\bibitem{WillBorHorIsl25}`
+   and cited at first use (bibliography now 22 items, all cited).
+6. ✅ **E-mail PROVIDED** — `arunyadav0307@gmail.com` (cover letters, author block).
+7. ✅ **CRediT APPROVED** — exact statement inserted in both cover letters.
+8. ✅ **Journal selection** — non-Q1 rule applied; **selected: Advances in Mathematics
+   of Communications** (Q2, SCImago/Scopus 2025; IF 0.8 official); FFA excluded (Q1);
+   DCC quartile uncertain; QIP backup (Q2). See `JOURNAL_SPECIFIC_AIMS.md`.
+9. ⚠️ **ORCID — DUMMY PLACEHOLDER** —
+   `0000-0000-0000-0000 (DUMMY PLACEHOLDER — REPLACE BEFORE SUBMISSION)`; flagged in
+   `REMAINING_AUTHOR_INPUT.md` and `ABSTRACT_KEYWORDS.md`. **Must be replaced (or
+   omitted) before submission — never presented as real.**
+10. ⬜ **Author submission actions** — create the AIMS EditFlow account and upload
+    (deliberately not performed by the package); optional language editing.
 
 ## E. Package contents
 
-- `submission/JOURNAL_SHORTLIST.md` — 5 verified journals; comparison only, **no
-  journal selected**.
-- `submission/ABSTRACT_KEYWORDS.md` — title, author block, abstract, keywords,
-  contributions, MSC.
-- `submission/COVER_LETTER.md` — general cover letter + declarations (funding and COI
-  finalized; repository URL filled; companion citation identified; placeholders only for
-  e-mail and CRediT).
-- `submission/AUTHOR_FINAL_DECISION_SHEET.md` — all outstanding decisions in one place,
-  with proposed drafts (CRediT, companion citation) and a neutral journal comparison.
-- `submission/REMAINING_AUTHOR_INPUT.md` — plain list of the missing inputs.
+- `submission/AUTHOR_FINAL_DECISION_SHEET.md` — approved decisions register (email,
+  CRediT, companion citation, non-Q1 journal selection, ORCID dummy, GitHub-only).
+- `submission/REMAINING_AUTHOR_INPUT.md` — what is left (dummy ORCID + author actions).
+- `submission/JOURNAL_SHORTLIST.md` — 5 verified journals + selection outcome table.
+- `submission/JOURNAL_SPECIFIC_AIMS.md` — AIMS requirements record and quartile
+  verification.
+- `submission/COVER_LETTER_AIMS.md` — addressed cover letter + approved declarations.
+- `submission/COVER_LETTER.md` — journal-neutral backup (updated with approved
+  decisions).
+- `submission/ABSTRACT_KEYWORDS.md` — title, author block (e-mail + flagged ORCID),
+  abstract, keywords, contributions, MSC.
 - `submission/SUBMISSION_CHECKLIST.md` — this file.
-- Manuscript: `manuscript/main.tex`, `manuscript/main.pdf` (title-page author metadata
-  only; mathematics unchanged).
+- Manuscript: `manuscript/main.tex` → `manuscript/main.pdf` (approved citation +
+  sentence-case title + author block; mathematics unchanged).
 
 ## F. Final status
 
-- **AUTHOR DECISIONS READY FOR CONFIRMATION.** The generic package is complete,
-  journal-neutral, internally consistent, and now consolidates every outstanding choice
-  in `AUTHOR_FINAL_DECISION_SHEET.md` (with proposed drafts clearly marked as not yet
-  approved). Actual submission still waits on the author's confirmations — at minimum
-  the e-mail (hard requirement), the CRediT confirmation, the companion-citation
-  approval (plus its one-line bibliography edit), and a journal selection.
-- No mathematical, structural, or bibliographic blockers remain (T31 decision A; T32
-  Phase 3 checks all pass; finalization and readiness checks changed no results).
+- **NON-Q1 JOURNAL PACKAGE READY — ORCID PLACEHOLDER REMAINS.** The recommended
+  non-Q1 journal (Advances in Mathematics of Communications, Q2 verified) has a prepared
+  cover letter and requirements record; all approved decisions are implemented
+  consistently across the package and the manuscript; the source/PDF are CI-green.
+- **Not yet submission-ready** because of the flagged dummy ORCID
+  (`0000-0000-0000-0000 … REPLACE BEFORE SUBMISSION`) and the author-side actions
+  (EditFlow account/upload; optional language editing). No other author input is
+  missing.
+- No mathematical, structural, or bibliographic blockers remain (T31 decision A; claim-
+  scope checks above still pass; this pass changed no proofs, results, or scope).

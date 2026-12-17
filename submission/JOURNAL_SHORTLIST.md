@@ -1,15 +1,17 @@
-# Journal Shortlist — "Lifted-Product Quantum Codes over Dihedral Group Algebras: Identification of the Reduced Pair and the Status of the Distance Bound"
+# Journal Shortlist — "Lifted-product quantum codes over dihedral group algebras: Identification of the reduced pair and the status of the distance bound"
 
 Prepared for T32 (submission preparation). All indexing/fee facts below were checked
 against publisher or journal official pages (December 2026). No impact factors,
 acceptance rates, or fees are stated unless they appear on an official page; items that
 could not be verified are marked as such.
 
-**Status: no journal has been selected.** This shortlist is retained as background
-research for a future journal-selection decision; the submission package is
-journal-neutral, and the cover letter is written in a general format.
+**Status: selected under the author's non-Q1 rule — Advances in Mathematics of
+Communications (AIMS), Q2 (SCImago/Scopus 2025).** The author's constraint is "any
+suitable journal, but Q1 excluded"; the selection, quartile verification, and exclusions
+are recorded in `AUTHOR_FINAL_DECISION_SHEET.md` (Decision 4) and
+`JOURNAL_SPECIFIC_AIMS.md`. The neutral package files are retained as backup.
 
-Manuscript profile: 13 pages, 21 references (all cited), algebraic coding theory
+Manuscript profile: 13 pages, 22 references (all cited), algebraic coding theory
 (group algebras, dihedral/Q₈) + quantum CSS codes + a proved m=1 distance bound and an
 explicitly conditional general bound.
 
@@ -52,8 +54,8 @@ explicitly conditional general bound.
   package.
 - **Fees:** Subscription route: "no submission fee or publication fee" (official
   guidelines). Optional OA APC: **£2,390 / $3,290 / €2,690** (official page).
-- **Relative suitability:** Strong second choice — the most natural "algebraic coding"
-  venue after AMC.
+- **Relative suitability:** Natural "algebraic coding" venue — quartile not verified
+  this pass, therefore **not treated as confirmed non-Q1** (background only).
 
 ## 3. Quantum Information Processing
 
@@ -87,7 +89,8 @@ explicitly conditional general bound.
 - **Fees:** Subscription route: "No publication fee charged to authors." Optional OA APC
   listed as **USD 3,240** on the journal page (page notes actual APC may differ by
   author circumstances; a second official page shows USD 3,020 — confirm at submission).
-- **Relative suitability:** Solid backup with a strictly algebraic-coding audience.
+- **Relative suitability:** Algebraic-coding audience — **excluded under the author's
+  non-Q1 rule** (SCImago Q1, 2023–2025).
 
 ## 5. IEEE Transactions on Information Theory
 
@@ -107,25 +110,22 @@ explicitly conditional general bound.
 - **Fees:** Traditional (subscription) submission: no fee. Optional OA APC listed as
   **$2,800 USD** on IEEE Xplore; the IEEE Information Society author page mentions a
   discounted $1,750 OA fee — confirm at submission.
-- **Relative suitability:** Ambitious/flagship option of the list — to be weighed only
-  if the authors later decide to attempt a flagship submission and accept the higher
-  rejection risk and the exclusivity clause.
+- **Relative suitability:** Ambitious/flagship option — **excluded** under the author's
+  non-Q1 rule (quartile not verified this pass; traditionally Q1) and not preferred on
+  fit (T32 assessment).
 
 ---
 
-## Status: no journal selected (comparison summary only)
+## Selection outcome (non-Q1 constraint applied)
 
-Journal selection has not been finalized; nothing below is a decision. Observations to
-weigh when selection resumes:
+| Journal | Quartile (verified Dec 2026) | Outcome |
+|---|---|---|
+| Advances in Mathematics of Communications | **Q2** — SCImago/Scopus 2025 (official scimagojr.com); official AIMS IF 0.8 (2025). JCR quartile: secondary sources say Q3 (not officially accessed) — no source says Q1 | **SELECTED** — best scope match (only journal naming both algebraic coding and quantum error-correcting codes) |
+| Quantum Information Processing | **Q2** — SCImago/SJR 2025 | Backup (non-Q1) |
+| Designs, Codes and Cryptography | Not verified from a reliable quartile source | Uncertain — not treated as confirmed non-Q1 |
+| Finite Fields and Their Applications | **Q1** — SCImago 2023–2025 (Algebra and Number Theory Q1; Applied Mathematics Q1) | **Excluded (Q1)** |
+| IEEE Trans. Inf. Theory | Not verified this pass; traditionally Q1 flagship | **Excluded (uncertain + not preferred on fit)** |
 
-- One journal on this list (Advances in Mathematics of Communications) has an official
-  scope that names both algebraic coding theory/finite fields *and* quantum
-  error-correcting codes; it also carries the lowest verified optional OA fee on the
-  list (1,800 USD).
-- Designs, Codes and Cryptography and Finite Fields and Their Applications address the
-  algebraic-coding audience; Quantum Information Processing addresses the quantum
-  audience; IEEE Trans. Inf. Theory is the ambitious flagship option with the strictest
-  stated submission requirements.
-- All five are SCIE- and/or Scopus-indexed (verified on official pages, December 2026).
-
-The cover letter in `COVER_LETTER.md` stays general until a journal is chosen.
+All five are SCIE- and/or Scopus-indexed (official pages, December 2026). Detailed
+journal facts remain in the five entries above; the addressed cover letter is
+`COVER_LETTER_AIMS.md`.
