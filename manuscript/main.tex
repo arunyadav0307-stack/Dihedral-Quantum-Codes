@@ -45,7 +45,7 @@ parity-check blocks;
 (iii) the \emph{distance bound itself at $m_A=m_B=1$} under the explicit numerical
 hypothesis $[G_A:G_{AB}]\le 2$ and $[G_B:G_{AB}]\le 2$, via a rank-equality lemma;
 and (iv) a \emph{conditional general theorem}: for arbitrary block sizes the bound follows
-from a single explicit hypothesis (G2), a zero-extension (CHECK2) statement that remains
+from a single explicit hypothesis (G2), a zero-extension statement that remains
 open.  The general bound is therefore neither proved nor disproved; the printed proof's
 final zero-extension step fails as written.  All claims are backed by deterministic
 computations over $\mathbb{Q}_8$, $D_8$ and $D_{16}$ reproducible from committed scripts.
@@ -54,8 +54,10 @@ computations over $\mathbb{Q}_8$, $D_8$ and $D_{16}$ reproducible from committed
 \section{Introduction}\label{sec:intro}
 
 Quantum low-density parity-check codes with asymptotically good parameters
-\cite{PanKal21,PanKal22} revived the study of algebraic code constructions.
-Group-algebra codes \cite{BarCha12,KovPry13,LinPry23,WanLinPry23} build parity checks
+\cite{PanKal21,PanKal22} revived the study of algebraic code constructions and
+efficient decoding \cite{LemZem23,GonCamRen24}; quantum codes more generally
+also feature in code-based public-key cryptosystem proposals \cite{Fuj12}.
+Group-algebra codes \cite{BarCha12,BarMat22,KovPry13,LinPry23,WanLinPry23,Zim94} build parity checks
 from the regular representation of a finite group $G$; the \emph{lifted product}
 \cite{KovPry13} of two matrices $A\in\mathrm{Mat}_{m_A}(\Fq[G_A])$ and
 $B\in\mathrm{Mat}_{m_B}(\Fq[G_B])$ over subgroups $G_A,G_B\le G$ produces CSS-type
@@ -137,7 +139,7 @@ can be checked by hand (Section~\ref{sec:examples}).
 
 \subsection{Group algebras and regular representations}
 
-The group algebra $\Fq[G]$ consists of formal sums $\sum_{g\in G} a_g g$ with
+The group algebra $\Fq[G]$ \cite{Lam91} consists of formal sums $\sum_{g\in G} a_g g$ with
 coefficientwise addition and convolution multiplication.  For $a\in\Fq[G]$ the
 \emph{left} and \emph{right} regular representations are the matrices
 \begin{equation}\label{eq:regular}
@@ -155,18 +157,21 @@ $a^{(k)}\in\Fq[H]$.  Left multiplication by $a$ is right-$\Fq[H]$-linear on
 $\Fq[G_A] = \bigoplus_k t_k\Fq[H]$, and its matrix in the basis $\{t_k\}$ is the
 $\ell_A\times\ell_A$ matrix over $\Fq[H]$ with entries
 \begin{equation}\label{eq:rawA}
-\big(\mathrm{mat}_H(a)\big)_{k'k} \;=\; a^{(k')}_{\,t_{k'}^{-1}t_k}
-\qquad\text{i.e. the $\Fq[H]$-coordinates of } a\,t_k \text{ in coset } t_{k'}H .
+\big(\mathrm{mat}_H(a)\big)_{k'k} \;=\;
+\operatorname{proj}_H\!\big(t_{k'}^{-1}\,a\,t_k\big)
+\qquad\text{i.e. the $\Fq[H]$-coordinates of } a\,t_k \text{ in coset } t_{k'}H ,
 \end{equation}
+whose $\mu$-coefficient is $a\,[\,t_{k'}\mu\,t_k^{-1}\,]$, the entry used in
+\eqref{eq:sharpA}.
 
 \subsection{Classical and quantum codes}
 
-A classical linear code $C\subseteq\Fq^N$ has minimum distance
+A classical linear code $C\subseteq\Fq^N$ \cite{HufKimSol21} has minimum distance
 $d(C) = \min\{w_H(x) : 0\ne x\in C\}$, with $d(C)=\infty$ for $C=\{0\}$, and
 $d(C)=\min\emptyset=\infty$ by convention where needed.  A code is the kernel of its
 parity-check matrix.
 
-A \emph{CSS pair} is a pair of matrices $H_X,H_Z\in\Fq^{N\times N}$ (square case) with
+A \emph{CSS pair} \cite{CalSho96,Ste96} is a pair of matrices $H_X,H_Z\in\Fq^{N\times N}$ (square case) with
 $H_XH_Z^{\top}=0$.  The associated quantum code has
 \begin{equation}\label{eq:kdim}
 k \;=\; \dim\ker H_Z - \operatorname{rk} H_X \;=\; N - \operatorname{rk}H_Z
@@ -174,7 +179,8 @@ k \;=\; \dim\ker H_Z - \operatorname{rk} H_X \;=\; N - \operatorname{rk}H_Z
 \end{equation}
 and quantum distance $D = \min\{ w_H(c) : 0\ne c\in \ker H_Z \setminus
 \mathrm{row}(H_X)\} \ \cup\ \{ w_H(c) : 0\ne c\in \ker H_X\setminus
-\mathrm{row}(H_Z)\}$ (the minimum of the two CSS distances).
+\mathrm{row}(H_Z)\}$ (the minimum of the two CSS distances; the parameter
+maximized by quantum MDS codes over small fields \cite{GraRot15}).
 
 \subsection{Standing hypotheses}\label{sec:standing}
 
@@ -313,8 +319,9 @@ tensor product with the group-algebra multiplication in each entry.
 \end{definition}
 
 \begin{definition}[Lifted product, {Def.~2.8--2.10 of the accompanying manuscript}]\label{def:lp}
-Given (H2), form the bold matrices over $\Fq$ after expanding every $\Fq[\gab]$-entry
-by the regular representation (defined in Section~\ref{sec:identification}):
+Given $A$ and $B$, form the bold matrices over $\Fq$ after expanding every $\Fq[\gab]$-entry
+by the regular representation (equation~\eqref{eq:regular}; expansion
+by~\eqref{eq:expand}):
 $\mathbf{A} = \sharp A\otimes I_{\ell_B}$, $\mathbf{B} = I_{\ell_A}\otimes B\sharp$
 with the $m$-slot identities attached, and set
 \begin{equation}\label{eq:hxhz}
@@ -327,7 +334,8 @@ H_Z = \big[\,I_{m_A}\otimes (I_{\ell_A}\otimes B\sharp)^{\top}\;\big|\;
 The printed $H_Z$ line of the original manuscript contains two missing transposes and
 one spurious minus sign; \eqref{eq:hxhz} is the corrected form (verified entrywise,
 Section~\ref{sec:examples}), and the printed $H_X[\mathcal{I}]$ line omits two identity
-factors, likewise corrected here.  These are typographical repairs, recorded in
+factors, likewise corrected here ($\mathcal{I}$ is the incident index set of the
+original write-up).  These are typographical repairs, recorded in
 Section~\ref{sec:status}.
 \end{definition}
 
@@ -340,16 +348,20 @@ $H_XH_Z^{\top} = 0$ for \eqref{eq:hxhz}.
 
 \begin{proof}
 Both blocks are built from the same pair of $\Fq$-matrices $P := \sharp A$-expansion
-and $Q := B\sharp$-expansion with $H_X = [P\,|\,-Q]$-typed block structure and
+and $Q := B\sharp$-expansion with $H_X = [P\,|\,-Q]$ and
 $H_Z = [Q^{\top}\,|\,P^{\top}]$ up to the permutation of tensor factors that aligns
-indices; hence $H_XH_Z^{\top} = PQ^{\top} - QP^{\top}$.  Over the commutative
-algebra $\Fq[\gab]$ the two lifted factors commute blockwise (both are
-$\Fq[\gab]$-bilinear in the shared slots), so $PQ^{\top} = QP^{\top}$ after the
-index alignment, giving zero.  At $m=1$ this reads
-$L(a)^{\top}R(b) - R(b)L(a)^{\top} = 0$, which holds because
-$L(a)^{\top}=L(\check a)$ commutes with $R(b)$ (left and right regular
-representations commute) after the standard identification
-$L(x)R(y) = R(y)L(x)$ on $\Fq[G]$. \end{proof}
+indices; hence, multiplying the block row of $H_X$ by the block column of
+$H_Z^{\top}$,
+\[
+H_XH_Z^{\top} \;=\; (P\,|\,-Q)\begin{pmatrix} Q \\ P \end{pmatrix}
+\;=\; PQ - QP .
+\]
+The two factors act on complementary tensor factors of the index set ($P$ on the
+$(m_A,\ell_A)$-slots, $Q$ on the $(m_B,\ell_B)$-slots), so they commute as
+matrices over any base ring; therefore $PQ = QP$ and the product vanishes.
+At $m=1$ this reads $L(a)^{\top}R(b) - R(b)L(a)^{\top} = 0$, which holds because
+$L(a)^{\top}=L(\check a)$ commutes with $R(b)$: the left and right regular
+representations commute, $L(x)R(y) = R(y)L(x)$ on $\Fq[G]$. \end{proof}
 
 \begin{theorem}[Rank/dimension]\label{thm:rankdim}
 For a CSS pair with $H_X,H_Z\in\Fq^{N\times N}$ one has
@@ -452,11 +464,12 @@ Q_{\mathrm{phys}}\big[\psi(k_r,\beta_r,\lambda_r),\,
 \end{align}
 with the minus sign of $H_X$ matching on both sides.  Consequently the reduced pair
 of Definition~\ref{def:reduced} is entrywise equal to the physical $H_X$ under the
-label maps $\psi$ (rows and columns) and the identity on $m$-slots.
+label maps $\psi$ (Definition~\ref{def:psi}; rows and columns) and the identity on $m$-slots.
 \end{theorem}
 
 \begin{proof}
-Write $g_r = \psi(k_r,\beta_r,\lambda_r)$, $g_c=\psi(k_c,\beta_c,\lambda_c)$.
+Write $g_r = \psi(k_r,\beta_r,\lambda_r)$, $g_c=\psi(k_c,\beta_c,\lambda_c)$
+(a bijection by Lemma~\ref{lem:psibij}).
 
 \noindent\textbf{A-block.}
 $P_{\mathrm{phys}}[g_r,g_c] = L(a)^{\top}[g_r,g_c] = a[g_c g_r^{-1}]$ for the
@@ -569,6 +582,10 @@ in general different dual distances (left-ideal vs right-ideal dual distances of
 $a$), so the gate would not follow.  We therefore fix Definition~\ref{def:d0} as part
 of the theorem statements. \end{remark}
 
+A nonzero vector $c\in\ker H_X$ (or $c\in\ker H_Z$) is called \emph{admissible}
+if $w_H(c)<\lfloor d_0/|\gab|\rfloor$, i.e.\ if it lies strictly below the
+threshold of the bound~\eqref{eq:bound}.
+
 \begin{lemma}[Column independence / zero-dimension gate]\label{lem:columns}
 Assume (H1)--(H3) and let $c\in\ker H_X$ with
 $w_H(c) < \lfloor d_0/|\gab|\rfloor$.  Let $I_A\subseteq[m_A\ell_A]$ and
@@ -582,7 +599,8 @@ $\dim C(\sharp A[I_A]) = \dim C(B\sharp[I_B]) = 0$.
 \begin{proof}
 Each label of $I_A$ owns exactly $|\gab|$ physical columns (one
 $\Fq[\gab]$-entry expands to $|\gab|$ scalars), so the expanded reduced matrices
-have $|I_\mu|\cdot|\gab|$ columns.  Distinct labels own distinct physical columns,
+have $|I_\mu|\cdot|\gab|$ columns; write $\mathcal{J}_\mu$ for the set of
+physical columns owned by the labels of $I_\mu$.  Distinct labels own distinct physical columns,
 and all incident columns are columns of $H_X$ with nonzero $c$-entries, hence
 $|I_\mu|\cdot|\gab| = |\mathcal{J}_\mu| \le w_H(c)$.  Admissibility gives
 $|I_\mu|\cdot|\gab| \le w_H(c) < \lfloor d_0/|\gab|\rfloor\,|\gab| \le d_0$.
@@ -642,7 +660,8 @@ $\lfloor d_0/|\gab|\rfloor\ge 3$ and $d_0\ge 3|\gab|$.
 If $a$ were a non-unit of $\Fq[G_A]$, then left multiplication by $a$ would not be
 injective (in a finite-dimensional algebra, injective $\Rightarrow$ bijective
 $\Rightarrow$ unit), so $0\ne x\in\ker L(a)$ exists.  By
-Definition~\ref{def:d0}, $\ker L(a)$ (the $A^{\top}$-block code) is one of the four
+Definition~\ref{def:d0} (with the convention of Remark~\ref{rem:conv}),
+$\ker L(a)$ (the $A^{\top}$-block code) is one of the four
 codes of $d_0$, and $x$ has at most $|G_A|$ nonzero positions, so
 $d(C(A^{\top}))\le |G_A| = [G_A:\gab]|\gab| \le 2|\gab|$ by \eqref{eq:ell2}.
 Hence $d_0\le 2|\gab| < 3|\gab| \le d_0$, a contradiction; so
@@ -667,10 +686,9 @@ Lemma~\ref{lem:lemma37}: at $m=1$ the reduced machinery is redundant for the bou
 \begin{theorem}[Conditional general bound (ICDT)]\label{thm:conditional}
 Assume (H1)--(H3) and, additionally, the hypothesis
 \begin{quote}
-\textbf{(G2) zero-extension (CHECK2).} \emph{For every admissible}
-$c\in\ker H_X$ \emph{with} $w_H(c) < \lfloor d_0/|\gab|\rfloor$ \emph{one has}
-$c\in\mathrm{row}(H_Z)$, \emph{and symmetrically for}
-$c\in\ker H_Z$, $c\in\mathrm{row}(H_X)$.
+\textbf{(G2) zero-extension.} \emph{For every admissible}
+$c\in\ker H_X$ \emph{one has} $c\in\mathrm{row}(H_Z)$, \emph{and symmetrically
+for admissible} $c\in\ker H_Z$, $c\in\mathrm{row}(H_X)$.
 \end{quote}
 Then \eqref{eq:bound} holds for all $m_A,m_B$ (and for $m=1$ without
 \eqref{eq:ell2}).
@@ -685,11 +703,13 @@ hence $D\ge\lfloor d_0/|\gab|\rfloor$.
 
 For completeness, here is how far the original proof gets \emph{without} (G2), with
 each step now proved: (i)~$c\in\ker H_X$ and $\mathrm{supp}(c)\subseteq\mathcal{J}$
+(with $\mathcal{J}:=\mathrm{supp}(c)$, the columns on which $c$ is nonzero)
 give $H_X[:,\mathcal{J}]\,c[\mathcal{J}]=0$ (physical by construction);
 (ii)~Theorem~\ref{thm:identification} identifies the reduced pair with the physical
 restriction, so $c[\mathcal{J}]\in\ker H_X[\mathcal{J}]$ (the original ``by
 construction'' step); (iii)~Lemma~\ref{lem:columns} gives the zero-dimension gate,
-and Lemma~\ref{lem:lemma37} yields $\dim LP=0$, i.e.\
+and Lemma~\ref{lem:lemma37} yields $\dim LP=0$, and the CSS dimension count then
+gives $\mathrm{row}(H_Z[\mathcal{J}])=\ker H_X[\mathcal{J}]$, so
 $c[\mathcal{J}]\in\mathrm{row}(H_Z[\mathcal{J}])$; (iv)~the final transfer
 $c[\mathcal{J}]\in\mathrm{row}(H_Z[\mathcal{J}]) \Rightarrow
 c\in\mathrm{row}(H_Z)$ is \emph{exactly} (G2) (the original manuscript obtains it
@@ -717,6 +737,7 @@ reproduce from the scripts committed alongside this manuscript
 \texttt{t20\_repair\_audit.py}, \texttt{t25\_zero\_extension\_audit.py},
 \texttt{t27\_zero\_extension\_proof.py}, \texttt{t30\_partf\_formula\_pin.py}, and the
 reports \texttt{T24--T29\_MATHEMATICAL\_REPORT.md}, \texttt{T30\_PART{A--F}\_*.md}).
+Table~\ref{tab:evidence} summarizes the deterministic verification.
 
 \begin{table}[t]
 \centering
@@ -739,7 +760,7 @@ Formula pin (this paper) & $16$ inversion/power conventions,
 Reduced CSS & $8$ nonempty $(I_A,I_B)$ configurations
  & $8/8$: $H_X[\mathcal{I}]H_Z[\mathcal{I}]^{\top}=0$ & \texttt{t30} Part C/D \\
 By-construction bridge & \texttt{TEST1} & $44/44$ & Parts C/D \\
-Suits & zero-extension criteria & T27 $112/112$; T28 $59/59$;
+Suites & zero-extension criteria & T27 $112/112$; T28 $59/59$;
  T29 $52/52$ & reports \\
 \bottomrule
 \end{tabular}
@@ -775,12 +796,16 @@ admissible nonzero $c$ at all), matching Lemma~\ref{lem:rankeq}'s predictions
 
 \section{Limitations and theorem status}\label{sec:status}
 
+Table~\ref{tab:status} records the exact status of every claim in this paper.
+
 \begin{table}[h]
 \centering
 \begin{tabular}{p{0.62\textwidth}c}
 \toprule
 Statement & Status \\
 \midrule
+Structure of $\Fq[\mathbb{Q}_8]$ (Theorem~\ref{thm:wedderburn}) &
+ \textbf{Proved} \\
 Identification of the reduced pair with the physical $H_X$
  (Theorem~\ref{thm:identification}, (H1)--(H3)) & \textbf{Proved} \\
 Column-independence gate (Lemma~\ref{lem:columns}, Def.~\ref{def:d0}) &
