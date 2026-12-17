@@ -59,15 +59,17 @@ author at submission and must not be invented here.]**
 
 ### Author contributions
 
-**[AUTHOR-CONFIRMATION REQUIRED — do not submit without completing.]**
-The provided author metadata contains a single author (name and affiliation) but no
-contribution statement; none has been invented here. Insert a CRediT-style statement
-before submission, e.g.:
+**[AUTHOR-CONFIRMATION REQUIRED — confirm or edit the proposed draft in
+`AUTHOR_FINAL_DECISION_SHEET.md` (Decision 2) before submission.]**
+A proposed CRediT statement for the sole author is on that sheet; once confirmed, keep
+the confirmed text here:
 
-> *CRediT authorship contribution statement:* **Arun Kumar Yadav**: Conceptualization,
-> Methodology, Formal analysis, Investigation, Writing – original draft, Writing –
-> review & editing, Software, Visualization. *(categories to be adjusted to the actual
-> contributions; the author must meet authorship criteria.)*
+> *CRediT authorship contribution statement (proposed — not yet approved):*
+> **Arun Kumar Yadav** — Conceptualization, Methodology, Software, Formal analysis,
+> Investigation, Validation, Data curation, Writing – original draft, Writing – review &
+> editing, Visualization, Project administration.
+> *(categories to be adjusted to the actual contributions; the author must meet
+> authorship criteria.)*
 
 ### Competing interests (conflict of interest)
 

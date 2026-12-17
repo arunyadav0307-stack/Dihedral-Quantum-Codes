@@ -1,7 +1,8 @@
 # Title, Abstract, Keywords, Contributions, Classification
 
-Source of record: `manuscript/main.tex` (commit `001d2b5`), PDF `manuscript/main.pdf`
-(13 pages). Text below is taken strictly from the final manuscript.
+Source of record: `manuscript/main.tex` → `manuscript/main.pdf` (13 pages; mathematics
+unchanged since commit `001d2b5`, title-page author metadata added later). Text below is
+taken strictly from the final manuscript.
 
 ---
 

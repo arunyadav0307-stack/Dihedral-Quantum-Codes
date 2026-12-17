@@ -62,17 +62,17 @@ changes). **Journal not selected; package is journal-neutral.**
    PDF and the publisher page; ready-to-use bibliography entry prepared. Source text
    left untouched pending the author's confirmation to cite.
 
-**Still open — listed in `REMAINING_AUTHOR_INPUT.md` (nothing invented):**
+**Still open — consolidated with drafts in `AUTHOR_FINAL_DECISION_SHEET.md`
+(plain list in `REMAINING_AUTHOR_INPUT.md`; nothing invented, nothing approved yet):**
 
 6. ⬜ **E-mail address** — required before submission (hard requirement).
 7. ⬜ **ORCID** — only if the chosen journal demands it.
-8. ⬜ **Author contribution (CRediT) statement** — required by many journals; template
-   retained in `COVER_LETTER.md`.
-9. ⬜ **Companion-citation confirmation** — confirm item 5 above and approve the
-   one-line bibliography addition.
-10. ⬜ **Journal selection** — not finalized (background comparison only in
-    `JOURNAL_SHORTLIST.md`); choose the target, then apply that journal's template and
-    submission-form requirements.
+8. ⬜ **Author contribution (CRediT) statement** — proposed sole-author draft on the
+   decision sheet (Decision 2) awaiting author confirmation.
+9. ⬜ **Companion-citation confirmation** — identified citation + ready LaTeX/BibTeX
+   entries on the decision sheet (Decision 3) awaiting approval.
+10. ⬜ **Journal selection** — pending (Decision 4; neutral comparison table on the
+    decision sheet, full facts in `JOURNAL_SHORTLIST.md`).
 
 ## E. Package contents
 
@@ -83,18 +83,20 @@ changes). **Journal not selected; package is journal-neutral.**
 - `submission/COVER_LETTER.md` — general cover letter + declarations (funding and COI
   finalized; repository URL filled; companion citation identified; placeholders only for
   e-mail and CRediT).
-- `submission/REMAINING_AUTHOR_INPUT.md` — the only items that still require the author.
+- `submission/AUTHOR_FINAL_DECISION_SHEET.md` — all outstanding decisions in one place,
+  with proposed drafts (CRediT, companion citation) and a neutral journal comparison.
+- `submission/REMAINING_AUTHOR_INPUT.md` — plain list of the missing inputs.
 - `submission/SUBMISSION_CHECKLIST.md` — this file.
 - Manuscript: `manuscript/main.tex`, `manuscript/main.pdf` (title-page author metadata
   only; mathematics unchanged).
 
 ## F. Final status
 
-- **BLOCKED — AUTHOR INPUT REQUIRED.** The generic package itself is complete,
-  journal-neutral, and internally consistent; the manuscript is unchanged except for the
-  title-page author block. Actual submission cannot proceed until the hard items in
-  `REMAINING_AUTHOR_INPUT.md` are supplied — at minimum the corresponding e-mail, plus
-  the CRediT statement and the companion-citation confirmation where the target journal
-  requires them — and a journal is selected.
+- **AUTHOR DECISIONS READY FOR CONFIRMATION.** The generic package is complete,
+  journal-neutral, internally consistent, and now consolidates every outstanding choice
+  in `AUTHOR_FINAL_DECISION_SHEET.md` (with proposed drafts clearly marked as not yet
+  approved). Actual submission still waits on the author's confirmations — at minimum
+  the e-mail (hard requirement), the CRediT confirmation, the companion-citation
+  approval (plus its one-line bibliography edit), and a journal selection.
 - No mathematical, structural, or bibliographic blockers remain (T31 decision A; T32
   Phase 3 checks all pass; finalization and readiness checks changed no results).

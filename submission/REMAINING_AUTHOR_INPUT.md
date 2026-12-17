@@ -1,5 +1,9 @@
 # Remaining Author Input — required before journal submission
 
+> **Consolidated for action in `AUTHOR_FINAL_DECISION_SHEET.md`** — that sheet holds
+> the proposed CRediT draft, the ready-made companion citation (LaTeX + BibTeX), and a
+> neutral journal comparison; this file remains the plain list of what is missing.
+
 This file lists **only** the information that cannot be completed without the author.
 Everything else in the package is finalized: author name/affiliation, funding and COI
 declarations, verified public repository URL, and the identified companion-manuscript
