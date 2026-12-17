@@ -10,6 +10,11 @@ Source of record: `manuscript/main.tex` (commit `001d2b5`), PDF `manuscript/main
 > **Lifted-Product Quantum Codes over Dihedral Group Algebras: Identification of the
 > Reduced Pair and the Status of the Distance Bound**
 
+**Author:** Arun Kumar Yadav
+**Affiliation:** School of Basic and Applied Sciences, K.R. Mangalam University,
+Gurugram, Haryana, India
+**(E-mail / ORCID: not provided — placeholder at submission; must not be invented.)**
+
 ## 2. Abstract (verbatim from the manuscript)
 
 Lifted-product (LP) quantum codes over group algebras were introduced in [Kovalev–Pryadko]
@@ -31,9 +36,7 @@ bound is therefore neither proved nor disproved; the printed proof's final
 zero-extension step fails as written. All claims are backed by deterministic
 computations over Q₈, D₈ and D₁₆ reproducible from committed scripts.
 
-(Approximate length: 233 words — within the 250-word limit of IEEE Trans. Inf. Theory if
-that venue is ever pursued, though that journal would additionally require removing
-abbreviations and itemization.)
+(Approximate length: 233 words.)
 
 ## 3. Keywords (7)
 
@@ -45,9 +48,9 @@ abbreviations and itemization.)
 6. distance bounds
 7. quaternion group
 
-Suggested IEEE-style index terms (if IEEE Trans. Inf. Theory is pursued; 5–10 words):
-Group codes; Quantum error correction; Dihedral groups; Lifted-product codes; CSS codes;
-Group algebras.
+Additional neutral index terms, in case the future journal requests a separate
+index-term list (5–10 words): Group codes; Quantum error correction; Dihedral groups;
+Lifted-product codes; CSS codes; Group algebras.
 
 ## 4. Short novelty / contribution statement
 

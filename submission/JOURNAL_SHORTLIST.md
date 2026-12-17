@@ -5,6 +5,10 @@ against publisher or journal official pages (December 2026). No impact factors,
 acceptance rates, or fees are stated unless they appear on an official page; items that
 could not be verified are marked as such.
 
+**Status: no journal has been selected.** This shortlist is retained as background
+research for a future journal-selection decision; the submission package is
+journal-neutral, and the cover letter is written in a general format.
+
 Manuscript profile: 13 pages, 21 references (all cited), algebraic coding theory
 (group algebras, dihedral/Q₈) + quantum CSS codes + a proved m=1 distance bound and an
 explicitly conditional general bound.
@@ -29,9 +33,9 @@ explicitly conditional general bound.
   page). Institution-based Read & Publish agreements may cover this.
 - **Timeliness:** Journal site states median time to first decision 112 days and an
   editorial target of a decision in about three months.
-- **Relative suitability:** **Highest — recommended first choice.** Best scope match of
-  the five, realistic tier for a careful, verification-heavy theory paper, SCIE/Scopus
-  indexed, manageable OA cost if desired.
+- **Relative suitability:** **Best scope match of the five (comparative observation —
+  no journal selected).** Realistic tier for a careful, verification-heavy theory paper,
+  SCIE/Scopus indexed, lowest verified optional OA cost on this list.
 
 ## 2. Designs, Codes and Cryptography
 
@@ -103,25 +107,25 @@ explicitly conditional general bound.
 - **Fees:** Traditional (subscription) submission: no fee. Optional OA APC listed as
   **$2,800 USD** on IEEE Xplore; the IEEE Information Society author page mentions a
   discounted $1,750 OA fee — confirm at submission.
-- **Relative suitability:** Ambitious/flagship option only. Not recommended as the first
-  attempt; consider only if the authors explicitly want a flagship submission and accept
-  the higher rejection risk and the exclusivity clause.
+- **Relative suitability:** Ambitious/flagship option of the list — to be weighed only
+  if the authors later decide to attempt a flagship submission and accept the higher
+  rejection risk and the exclusivity clause.
 
 ---
 
-## Recommendation
+## Status: no journal selected (comparison summary only)
 
-**First choice: Advances in Mathematics of Communications (AMC/AMC, AIMS).**
-Rationale: it is the only journal on this list whose official scope names both algebraic
-coding theory/finite fields *and* quantum error-correcting codes; it is SCIE- and
-Scopus-indexed; it is a realistic (not unnecessarily ambitious) target for a careful
-13-page theory paper whose headline results are an identification theorem, a proved
-m=1 distance bound, and an honestly conditional general theorem; and the optional OA
-cost (1,800 USD) is the lowest verified on this list.
+Journal selection has not been finalized; nothing below is a decision. Observations to
+weigh when selection resumes:
 
-Order of preference: **AMC > Designs, Codes and Cryptography > Quantum Information
-Processing > Finite Fields and Their Applications > IEEE Trans. Inf. Theory
-(ambitious only)**.
+- One journal on this list (Advances in Mathematics of Communications) has an official
+  scope that names both algebraic coding theory/finite fields *and* quantum
+  error-correcting codes; it also carries the lowest verified optional OA fee on the
+  list (1,800 USD).
+- Designs, Codes and Cryptography and Finite Fields and Their Applications address the
+  algebraic-coding audience; Quantum Information Processing addresses the quantum
+  audience; IEEE Trans. Inf. Theory is the ambitious flagship option with the strictest
+  stated submission requirements.
+- All five are SCIE- and/or Scopus-indexed (verified on official pages, December 2026).
 
-If AMC declines: DCC (algebraic audience) or QIP (quantum audience) are the natural
-second attempts; FFA is the algebraic fallback.
+The cover letter in `COVER_LETTER.md` stays general until a journal is chosen.

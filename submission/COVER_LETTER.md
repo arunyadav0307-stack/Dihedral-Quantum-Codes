@@ -3,9 +3,9 @@
 **Manuscript title:** Lifted-Product Quantum Codes over Dihedral Group Algebras:
 Identification of the Reduced Pair and the Status of the Distance Bound
 
-**Target journal (first choice):** Advances in Mathematics of Communications (AIMS) —
-see `JOURNAL_SHORTLIST.md` for the full shortlist; the letter is written generically so
-it can be adapted to any of the five.
+**Journal:** Not selected — this package is journal-neutral. The letter below is in a
+general format for any future target journal (background comparison only in
+`JOURNAL_SHORTLIST.md`).
 
 ---
 
@@ -13,13 +13,13 @@ it can be adapted to any of the five.
 
 Dear Editor,
 
-We are pleased to submit our manuscript entitled *"Lifted-Product Quantum Codes over
+I am pleased to submit my manuscript entitled *"Lifted-Product Quantum Codes over
 Dihedral Group Algebras: Identification of the Reduced Pair and the Status of the
 Distance Bound"* for consideration as an original research article in your journal.
 
 The paper studies lifted-product quantum codes built from two subgroups of the dihedral
 group and completes — honestly and with all conventions pinned — the distance claim
-D ≥ ⌊d₀/|G_AB|⌋ attached to this family. Our contributions are:
+D ≥ ⌊d₀/|G_AB|⌋ attached to this family. The contributions are:
 
 1. an **identification theorem** proving that the reduced pair of G_AB-matrices used in
    the distance proof equals the physical parity-check blocks of the code entrywise under
@@ -29,7 +29,7 @@ D ≥ ⌊d₀/|G_AB|⌋ attached to this family. Our contributions are:
 3. the **first proof of the distance bound in the case m_A = m_B = 1** with indices
    [G_A : G_AB], [G_B : G_AB] ≤ 2, via a rank-equality lemma; and
 4. a **conditional general theorem** showing that, for arbitrary block sizes, the bound
-   follows from one explicit hypothesis (G2), which we isolate precisely and which remains
+   follows from one explicit hypothesis (G2), which is isolated precisely and which remains
    open; the final zero-extension step of the printed proof is shown, with explicit
    counterexamples, to be false as written.
 
@@ -38,17 +38,20 @@ explicitly in the abstract, a status table, and the conclusion; every computatio
 is backed by deterministic, exactly reproducible scripts.
 
 The manuscript is original, has not been published previously, and is not under
-consideration elsewhere. We suggest the classification codes listed in the submission
+consideration elsewhere. I suggest the classification codes listed in the submission
 package (MSC 2020: 94B60, 94B05, 20C30, 16S34, 81P70) and the keywords "quantum
 error-correcting codes; lifted-product codes; group algebra codes; dihedral group; CSS
 codes; distance bounds; quaternion group".
 
-Thank you for your consideration. We look forward to the reviewers' reports.
+Thank you for your consideration.
 
 Sincerely,
 
-**[AUTHOR-CONFIRMATION REQUIRED: corresponding author name, affiliation, and e-mail —
-the manuscript source contains no author metadata; complete this block before submission.]**
+Arun Kumar Yadav
+School of Basic and Applied Sciences, K.R. Mangalam University, Gurugram, Haryana, India
+
+**[AUTHOR-CONFIRMATION REQUIRED: e-mail address — not provided; must be supplied by the
+author at submission and must not be invented here.]**
 
 ---
 
@@ -57,31 +60,26 @@ the manuscript source contains no author metadata; complete this block before su
 ### Author contributions
 
 **[AUTHOR-CONFIRMATION REQUIRED — do not submit without completing.]**
-The manuscript source contains no author list, affiliations, or contribution
-information. Once the author list is confirmed, insert a CRediT-style statement here, e.g.:
+The provided author metadata contains a single author (name and affiliation) but no
+contribution statement; none has been invented here. Insert a CRediT-style statement
+before submission, e.g.:
 
-> *CRediT authorship contribution statement:* **[Name]**: Conceptualization, Methodology,
-> Formal analysis, Investigation, Writing – original draft, Writing – review & editing,
-> Software, Visualization. **[Name]**: Supervision, Funding acquisition, …
-> *(all categories to be adjusted to the actual contributions; every listed author must
-> meet authorship criteria.)*
+> *CRediT authorship contribution statement:* **Arun Kumar Yadav**: Conceptualization,
+> Methodology, Formal analysis, Investigation, Writing – original draft, Writing –
+> review & editing, Software, Visualization. *(categories to be adjusted to the actual
+> contributions; the author must meet authorship criteria.)*
 
 ### Competing interests (conflict of interest)
 
-**[AUTHOR-CONFIRMATION REQUIRED.]** Draft declaration:
+> The author declares no conflict of interest.
 
-> The authors declare that they have no competing interests.
-
-Confirm and finalize before submission.
+(Provided declaration — finalize as is.)
 
 ### Funding
 
-**[AUTHOR-CONFIRMATION REQUIRED — no funding information exists anywhere in the
-manuscript or repository.]** Choose exactly one:
+> This research received no external funding.
 
-> - If unfunded: *This research received no external funding.*
-> - If funded: *This research was supported by [funder] under grant [number].*
->   **[insert grant numbers]**
+(Provided declaration — finalize as is.)
 
 ### Data and code availability
 

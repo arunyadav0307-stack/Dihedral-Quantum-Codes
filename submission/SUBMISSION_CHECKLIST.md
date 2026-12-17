@@ -1,10 +1,12 @@
 # Final Submission Check (T32 Phase 3) and Package Manifest
 
-Manuscript of record: `manuscript/main.tex` (982 lines) → `manuscript/main.pdf`
-(13 pages), commit `001d2b5`, CI-built (run 50000907881, success). Checks below were run
-against that exact version.
+Manuscript of record: `manuscript/main.tex` → `manuscript/main.pdf` (13 pages),
+CI-built on every push. Checks below were originally run against commit `001d2b5` and
+re-verified after the author-metadata finalization pass (which added only the title-page
+`\author` block and updated `submission/` documents — no proof, theorem, or scope
+changes). **Journal not selected; package is journal-neutral.**
 
-## A. Claim-scope checks (no proof text was modified in T32)
+## A. Claim-scope checks (no proof text was modified in T32 or the finalization pass)
 
 | Check | Result |
 |---|---|
@@ -22,54 +24,63 @@ against that exact version.
 | Check | Result |
 |---|---|
 | PDF readable and complete | ✅ 13 pages, 348,713 bytes; CI log: 0 lines starting `!`, 0 undefined references/citations. |
-| PDF ↔ source same version | ✅ `main.log` "Output written on main.pdf (13 pages, 348713 bytes)" matches committed PDF byte size; both from commit `001d2b5`. |
-| CI status | ✅ Runs 49999866218 and 50000907881: success (push-triggered pdflatex ×2 with error gate). |
-| No duplicate manuscript copies created | ✅ Manuscript kept in `manuscript/`; only the four submission documents added under `submission/`. |
-| Existing artifacts untouched | ✅ T32 modified no research files; only new files under `submission/`. |
+| PDF ↔ source same version | ✅ `main.log` "Output written on main.pdf" matches the committed PDF byte size; source and PDF are pushed together on every run. |
+| CI status | ✅ Push-triggered pdflatex ×2 with error gate; green on all runs of this branch (49999866218, 50000907881, and the finalization runs recorded in `gh run list`). |
+| No duplicate manuscript copies created | ✅ Manuscript kept in `manuscript/`; submission documents only under `submission/`. |
+| Existing artifacts untouched | ✅ Finalization changed only `submission/` documents plus the one-line title-page `\author` metadata in `manuscript/main.tex`. |
 
 ## C. LaTeX readiness for journal-template conversion
 
 - Standard `article` class, `amsmath/amssymb/amsthm`, `booktabs`, `hyperref`;
   numbered theorem/lemma/proposition/definition/remark environments with stable labels —
-  straightforward to port to any journal class (Springer `svjour3`/`sn-jnl`, AIMS
-  template, IEEE `IEEEtran`).
-- Conversion notes: (1) remove `\date{\today}` if the journal forbids a date;
-  (2) bibliography is a manual `thebibliography` (21 items) — optional conversion to
-  BibTeX; (3) for IEEE: restyle the abstract to one paragraph without abbreviations
-  (≤250 words), add 5–10 index terms, and produce a single-column review copy;
-  (4) for Springer (DCC/QIP): the submission form requires 4–6 keywords (we have 7 —
-  trim to 6 if needed), MSC codes, and a data-availability statement (all provided).
-- No proof text was rewritten in T32.
+  straightforward to port to whichever journal class is chosen later.
+- Conversion notes (apply only after a journal is selected): (1) remove `\date{\today}`
+  if the journal forbids a date; (2) bibliography is a manual `thebibliography`
+  (21 items) — optional conversion to BibTeX; (3) any journal-specific abstract length,
+  keyword-count, index-term, or file-format requirements are applied at that point —
+  nothing journal-specific has been pre-applied.
+- No proof text was rewritten in T32 or the finalization pass.
 
-## D. Author-confirmation items (must be completed before actual submission)
+## D. Author-confirmation items
 
-1. **Author list, affiliations, corresponding e-mail, ORCID** — absent from the
-   manuscript source (no `\author` field) and repository README; required by every
-   target journal (IEEE requires ORCID for all authors).
-2. **Author contribution statement** — draft/template provided in `COVER_LETTER.md`;
-   must be filled in CRediT form.
-3. **Competing-interests declaration** — draft provided; confirm wording.
-4. **Funding statement** — no funding data exists anywhere; choose the unfunded or
-   funded wording in `COVER_LETTER.md`.
-5. **Public repository URL / archival DOI** for the data-and-code statement — confirm
-   the GitHub repository will be publicly accessible (and consider Zenodo archiving).
-6. **"Accompanying manuscript" citation** — the paper refers throughout to an
-   accompanying manuscript not in the bibliography; supply its citation/preprint ID or a
+**Provided and incorporated (finalization pass):**
+
+1. ✅ **Author name and affiliation** — Arun Kumar Yadav, School of Basic and Applied
+   Sciences, K.R. Mangalam University, Gurugram, Haryana, India — added to the cover
+   letter signature, `ABSTRACT_KEYWORDS.md`, and the manuscript title page (`\author`).
+2. ✅ **Funding declaration** — "This research received no external funding."
+3. ✅ **Conflict-of-interest declaration** — "The author declares no conflict of interest."
+
+**Still open (placeholders retained — nothing invented):**
+
+4. ⬜ **E-mail address and ORCID** — not provided; required by journals at submission.
+5. ⬜ **Author contribution (CRediT) statement** — not provided; template retained in
+   `COVER_LETTER.md`.
+6. ⬜ **Public repository URL / archival DOI** for the data-and-code statement — confirm
+   public accessibility (and consider Zenodo archiving).
+7. ⬜ **"Accompanying manuscript" citation** — supply its citation/preprint ID or a
    supplementary copy for the referees.
-7. **Journal choice sign-off** — first choice AMC (`JOURNAL_SHORTLIST.md`); confirm
-   target before formatting the final template pass.
+8. ⬜ **Journal selection** — not finalized (background comparison only in
+   `JOURNAL_SHORTLIST.md`); choose the target, then apply that journal's template and
+   submission-form requirements.
 
 ## E. Package contents
 
-- `submission/JOURNAL_SHORTLIST.md` — 5 verified journals + recommendation.
-- `submission/ABSTRACT_KEYWORDS.md` — title, abstract, keywords, contributions, MSC.
-- `submission/COVER_LETTER.md` — cover letter + declarations (with placeholders).
+- `submission/JOURNAL_SHORTLIST.md` — 5 verified journals; comparison only, **no
+  journal selected**.
+- `submission/ABSTRACT_KEYWORDS.md` — title, author block, abstract, keywords,
+  contributions, MSC.
+- `submission/COVER_LETTER.md` — general cover letter + declarations (finalized funding
+  and COI; placeholders for e-mail, CRediT, repository link, companion citation).
 - `submission/SUBMISSION_CHECKLIST.md` — this file.
-- Manuscript (unchanged): `manuscript/main.tex`, `manuscript/main.pdf`.
+- Manuscript: `manuscript/main.tex`, `manuscript/main.pdf` (title-page author metadata
+  only; mathematics unchanged).
 
 ## F. Final status
 
-- **Decision: ready for journal-specific formatting and submission once the seven
-  author-confirmation items in section D are supplied.**
-- No mathematical, structural, or bibliographic blockers remain (T31 decision A;
-  T32 Phase 3 checks all pass).
+- **READY WITH PLACEHOLDERS** — the generic submission package is complete and
+  consistent with the provided author metadata; the five open items in section D
+  (e-mail/ORCID, CRediT, repository link, companion-manuscript citation, journal
+  selection) remain before an actual journal submission.
+- No mathematical, structural, or bibliographic blockers remain (T31 decision A; T32
+  Phase 3 checks all pass; finalization changed no results).
