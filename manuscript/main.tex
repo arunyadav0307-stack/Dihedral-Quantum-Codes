@@ -57,65 +57,82 @@ computations over $\mathbb{Q}_8$, $D_8$ and $D_{16}$ reproducible from committed
 
 Quantum low-density parity-check codes with asymptotically good parameters
 \cite{PanKal21,PanKal22} revived the study of algebraic code constructions and
-efficient decoding \cite{LemZem23,GonCamRen24}; quantum codes more generally
-also feature in code-based public-key cryptosystem proposals \cite{Fuj12}.
-Group-algebra codes \cite{BarCha12,BarMat22,KovPry13,LinPry23,WanLinPry23,Zim94} build parity checks
-from the regular representation of a finite group $G$; the \emph{lifted product}
-\cite{KovPry13} of two matrices $A\in\mathrm{Mat}_{m_A}(\Fq[G_A])$ and
+efficient decoding \cite{LemZem23,GonCamRen24}, and quantum codes more generally
+feature in code-based public-key cryptosystem proposals \cite{Fuj12}.
+Group-algebra codes \cite{BarCha12,BarMat22,LinPry23,WanLinPry23,Zim94} build
+parity checks from the regular representation of a finite group $G$; the lifted
+product \cite{KovPry13} of two matrices $A\in\mathrm{Mat}_{m_A}(\Fq[G_A])$ and
 $B\in\mathrm{Mat}_{m_B}(\Fq[G_B])$ over subgroups $G_A,G_B\le G$ produces CSS-type
-quantum codes whose parameters depend on the interaction of $G_A$ and $G_B$ through
-their intersection $\gab = G_A\cap G_B$.
+quantum codes whose parameters depend on the interaction of $G_A$ and $G_B$
+through their intersection $\gab = G_A\cap G_B$.
 
 The dihedral group algebra $\Fq[\dih]$ has a particularly explicit structure
 \cite{Bro15,VedDeu19,VedDeu20,BorJam21}, and the accompanying manuscript
-\cite{WillBorHorIsl25} proposes a
-distance bound for lifted products built from two \emph{proper} subgroups
-$G_A,G_B\subseteq\dih$ whose intersection $\gab$ is abelian and normal in both, with
-index product $[G_A:\gab]\,[G_B:\gab]\,|\gab| = 2n$:
+\cite{WillBorHorIsl25} studies lifted products built from two \emph{proper}
+subgroups $G_A,G_B\subseteq\dih$ whose intersection $\gab$ is abelian and normal in
+both, with index product $[G_A:\gab]\,[G_B:\gab]\,|\gab| = 2n$, proposing the
+distance bound
 \begin{equation}\label{eq:bound}
 D \;\ge\; \big\lfloor d_0/|\gab| \big\rfloor ,
 \qquad
 d_0 := \min\{\, d(C(A)),\, d(C(B)),\, d(C(A^{\top})),\, d(C(B^{\top})) \,\}.
 \end{equation}
+
 The proof of~\eqref{eq:bound} in the original manuscript runs through a
-\emph{reduced pair}: the input matrices are compressed to $\gab$-matrices, the code is
-restricted to the columns incident to a putative low-weight codeword $c$, a
-zero-dimension lemma for the reduced pair is invoked, and a final zero-extension step is
-supposed to transfer the conclusion back to the physical code.
+\emph{reduced pair}: the input matrices are compressed to $\gab$-matrices, the code
+is restricted to the columns incident to a putative low-weight codeword $c$, a
+zero-dimension lemma for the reduced pair is invoked, and a final zero-extension
+step is supposed to transfer the conclusion back to the physical code.
 
-This paper completes that program with the following contributions.
-\begin{enumerate}
-\item \textbf{Identification theorem} (Theorem~\ref{thm:identification}): the reduced
-pair, under an explicit coordinate bijection $\psi$ and the pinned conventions of
-Section~\ref{sec:identification}, equals the physical parity-check blocks of $H_X$
-entrywise.  Three defects in the original write-up are repaired without changing the
-statement (Section~\ref{sec:identification}, Remark~\ref{rem:repairs}).
-\item \textbf{Column-independence lemma} (Lemma~\ref{lem:columns}): the zero-dimension
-gate $\dim C(\sharp A[I_A]) = \dim C(B\sharp[I_B]) = 0$ used in the proof of
-\eqref{eq:bound} is proved once the four codes of $d_0$ are defined, explicitly, as the
-kernel codes of the four parity-check blocks (Definition~\ref{def:d0}).
-\item \textbf{Distance bound at $m=1$} (Theorem~\ref{thm:m1}): for $m_A=m_B=1$ and
-$[G_A:\gab],[G_B:\gab]\le 2$, \eqref{eq:bound} is \emph{proved}.  The proof bypasses
-the reduced pair entirely, using a rank-equality lemma (Lemma~\ref{lem:rankeq}).
-\item \textbf{Conditional general theorem} (Theorem~\ref{thm:conditional}): for arbitrary
-$m_A,m_B$ (and for $m=1$ with larger indices), \eqref{eq:bound} follows from one
-explicit hypothesis (G2), a zero-extension statement proved at $m=1$ and open in
-general.  The general bound is thus neither proved nor disproved
-(Section~\ref{sec:status}).
-\item \textbf{Computational evidence} (Section~\ref{sec:examples}): deterministic
-verifications over $\mathbb{Q}_8$, $D_8$, $D_{16}$, all reproducible from scripts
-committed in the repository.
-\end{enumerate}
+This program was not completed as written.  The reduced pair enters the argument as
+if it were the physical parity-check structure of the lifted-product code, but the
+required identification was never established with pinned conventions --- the
+original write-up contains three defects in this passage --- the zero-dimension
+gate silently presupposes a definition of the four codes entering $d_0$, and the
+final zero-extension step fails as written.  The general bound \eqref{eq:bound} is
+therefore neither proved nor disproved: it remains conditional on an explicit
+hypothesis, and the zero-extension statement itself is open in general.
 
-Section~\ref{sec:prelim} fixes notation and recalls the $\mathbb{Q}_8$ algebra;
-Section~\ref{sec:quaternion} gives the quaternionic matrix representation and the
-character decomposition of $\Fq[\mathbb{Q}_8]$;
-Section~\ref{sec:css} states the CSS construction with its rank/dimension theorem;
-Section~\ref{sec:identification} proves the identification theorem;
-Section~\ref{sec:distance} proves the distance results;
-Section~\ref{sec:examples} collects the computations;
-Section~\ref{sec:status} lists limitations and the exact theorem status;
-Section~\ref{sec:conclusion} concludes.
+The present paper completes this program honestly.  We pin all conventions, prove
+the statements that can be proved, and isolate the exact hypothesis under which the
+general bound follows, without upgrading any conditional, restricted, or open
+statement beyond what is established.
+
+The approach is to rebuild the argument in a concrete computational framework.  We
+represent $\Fq[\mathbb{Q}_8]$ by explicit quaternionic matrices and decompose it
+via its irreducible characters, derive the CSS rank/dimension statements the
+argument needs, and connect the reduced matrices to the physical parity-check
+blocks through an explicit coordinate bijection $\psi$; the case $m_A=m_B=1$ is
+settled directly, bypassing the reduced pair, via a rank-equality lemma
+(Lemma~\ref{lem:rankeq}).  Deterministic computations over $\mathbb{Q}_8$, $D_8$
+and $D_{16}$ check every instance used in the paper and are reported as supporting
+evidence, never as substitutes for mathematical proof.
+
+In detail, the paper proves an identification theorem
+(Theorem~\ref{thm:identification}): under the standing hypotheses (H1)--(H3) and
+the coordinate bijection $\psi$, the reduced pair equals the physical parity-check
+blocks of $H_X$ entrywise, repairing the three defects without changing the
+statement (Remark~\ref{rem:repairs}).  It proves the column-independence lemma
+(Lemma~\ref{lem:columns}) under (H1)--(H3), once the four codes of $d_0$ are
+defined explicitly as the kernel codes of the four parity-check blocks
+(Definition~\ref{def:d0}), and it proves~\eqref{eq:bound} for $m_A=m_B=1$ with
+$[G_A:\gab],[G_B:\gab]\le 2$ under (H1)--(H2) (Theorem~\ref{thm:m1}) via a
+rank-equality lemma (Lemma~\ref{lem:rankeq}).  For arbitrary $m_A,m_B$ the bound
+follows under (H1)--(H3) from one additional explicit hypothesis (G2), the
+zero-extension statement that is proved at $m=1$ under the index hypothesis
+\eqref{eq:ell2} and remains open in general (Theorem~\ref{thm:conditional},
+Remark~\ref{rem:status}); the computational verifications are collected in
+Section~\ref{sec:examples}.
+
+The remainder of the paper is organized as follows.  Section~\ref{sec:prelim} fixes
+notation and recalls the $\mathbb{Q}_8$ algebra,
+Section~\ref{sec:quaternion} develops the quaternionic matrix representation and
+the character decomposition of $\Fq[\mathbb{Q}_8]$, and Section~\ref{sec:css}
+states the CSS construction with its rank/dimension theorem.
+Sections~\ref{sec:identification} and~\ref{sec:distance} prove the identification
+theorem and the distance results, Section~\ref{sec:examples} collects the
+computations, Section~\ref{sec:status} records the limitations and the exact
+theorem status, and Section~\ref{sec:conclusion} concludes.
 
 \section{Preliminaries and the $\mathbb{Q}_8$ algebra}\label{sec:prelim}
 
