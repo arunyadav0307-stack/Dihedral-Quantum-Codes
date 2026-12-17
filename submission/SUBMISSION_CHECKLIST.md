@@ -51,18 +51,28 @@ changes). **Journal not selected; package is journal-neutral.**
 2. ✅ **Funding declaration** — "This research received no external funding."
 3. ✅ **Conflict-of-interest declaration** — "The author declares no conflict of interest."
 
-**Still open (placeholders retained — nothing invented):**
+**Resolved at readiness check:**
 
-4. ⬜ **E-mail address and ORCID** — not provided; required by journals at submission.
-5. ⬜ **Author contribution (CRediT) statement** — not provided; template retained in
-   `COVER_LETTER.md`.
-6. ⬜ **Public repository URL / archival DOI** for the data-and-code statement — confirm
-   public accessibility (and consider Zenodo archiving).
-7. ⬜ **"Accompanying manuscript" citation** — supply its citation/preprint ID or a
-   supplementary copy for the referees.
-8. ⬜ **Journal selection** — not finalized (background comparison only in
-   `JOURNAL_SHORTLIST.md`); choose the target, then apply that journal's template and
-   submission-form requirements.
+4. ✅ **Public repository URL** — verified **public** via the GitHub API and filled into
+   the data-availability statement: `https://github.com/arunyadav0307-stack/Dihedral-Quantum-Codes`
+   (archival DOI remains optional).
+5. ✅ **"Accompanying manuscript" identified** — Willenborg–Borello–Horlemann–Islam,
+   *Dihedral quantum codes*, J. Algebra Appl. 24 (2025), no. 13–14, 2541028,
+   DOI 10.1142/S0219498825410282 (arXiv:2310.15092), verified from the project source
+   PDF and the publisher page; ready-to-use bibliography entry prepared. Source text
+   left untouched pending the author's confirmation to cite.
+
+**Still open — listed in `REMAINING_AUTHOR_INPUT.md` (nothing invented):**
+
+6. ⬜ **E-mail address** — required before submission (hard requirement).
+7. ⬜ **ORCID** — only if the chosen journal demands it.
+8. ⬜ **Author contribution (CRediT) statement** — required by many journals; template
+   retained in `COVER_LETTER.md`.
+9. ⬜ **Companion-citation confirmation** — confirm item 5 above and approve the
+   one-line bibliography addition.
+10. ⬜ **Journal selection** — not finalized (background comparison only in
+    `JOURNAL_SHORTLIST.md`); choose the target, then apply that journal's template and
+    submission-form requirements.
 
 ## E. Package contents
 
@@ -70,17 +80,21 @@ changes). **Journal not selected; package is journal-neutral.**
   journal selected**.
 - `submission/ABSTRACT_KEYWORDS.md` — title, author block, abstract, keywords,
   contributions, MSC.
-- `submission/COVER_LETTER.md` — general cover letter + declarations (finalized funding
-  and COI; placeholders for e-mail, CRediT, repository link, companion citation).
+- `submission/COVER_LETTER.md` — general cover letter + declarations (funding and COI
+  finalized; repository URL filled; companion citation identified; placeholders only for
+  e-mail and CRediT).
+- `submission/REMAINING_AUTHOR_INPUT.md` — the only items that still require the author.
 - `submission/SUBMISSION_CHECKLIST.md` — this file.
 - Manuscript: `manuscript/main.tex`, `manuscript/main.pdf` (title-page author metadata
   only; mathematics unchanged).
 
 ## F. Final status
 
-- **READY WITH PLACEHOLDERS** — the generic submission package is complete and
-  consistent with the provided author metadata; the five open items in section D
-  (e-mail/ORCID, CRediT, repository link, companion-manuscript citation, journal
-  selection) remain before an actual journal submission.
+- **BLOCKED — AUTHOR INPUT REQUIRED.** The generic package itself is complete,
+  journal-neutral, and internally consistent; the manuscript is unchanged except for the
+  title-page author block. Actual submission cannot proceed until the hard items in
+  `REMAINING_AUTHOR_INPUT.md` are supplied — at minimum the corresponding e-mail, plus
+  the CRediT statement and the companion-citation confirmation where the target journal
+  requires them — and a journal is selected.
 - No mathematical, structural, or bibliographic blockers remain (T31 decision A; T32
-  Phase 3 checks all pass; finalization changed no results).
+  Phase 3 checks all pass; finalization and readiness checks changed no results).

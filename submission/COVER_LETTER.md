@@ -88,13 +88,22 @@ before submission, e.g.:
 > committed to the project repository alongside the manuscript
 > (`verification/` and root-level `T2x`/`T30` reports; entry points include
 > `t19_identification_audit.py`, `t30_partf_formula_pin.py`, `t27_zero_extension_proof.py`,
-> and the T24–T30 report series). The repository link/archival DOI to be made public at
-> submission: **[AUTHOR-CONFIRMATION REQUIRED: confirm the public repository URL and, if
-> desired, archive it (e.g., Zenodo) to obtain a citable DOI before submission.]**
+> and the T24–T30 report series). The repository is public at
+> **https://github.com/arunyadav0307-stack/Dihedral-Quantum-Codes** (visibility verified
+> as public at package finalization). Optional: **[AUTHOR-CONFIRMATION: an archival DOI
+> (e.g., Zenodo) may be added for long-term citability — not required for submission.]**
 
 ### Additional note for the editors (optional, may be moved to the cover letter)
 
 The manuscript analyzes and completes a distance claim made in an accompanying
-manuscript, which is referred to throughout as "the accompanying manuscript".
-**[AUTHOR-CONFIRMATION REQUIRED: provide a citation, preprint identifier (e.g., arXiv),
-or supplementary copy of that manuscript so referees can consult it.]**
+manuscript, referred to throughout as "the accompanying manuscript". That manuscript has
+been identified from the project source files and verified against the publisher's page:
+
+> N. Willenborg, M. Borello, A.-L. Horlemann, and H. Islam, *Dihedral quantum codes*,
+> Journal of Algebra and Its Applications **24** (2025), no. 13–14, 2541028,
+> DOI 10.1142/S0219498825410282 (preprint: arXiv:2310.15092 [quant-ph]).
+
+**[AUTHOR-CONFIRMATION REQUIRED: confirm this is the intended manuscript and approve
+adding it to the manuscript's bibliography — a ready-to-use entry is in
+`REMAINING_AUTHOR_INPUT.md`. The phrase "the accompanying manuscript" was left
+untouched in the source.]**
