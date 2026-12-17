@@ -1,0 +1,20 @@
+combo (e,f,g,p) -> A-pass B-pass   [e:psi lam-power, f:sharpA mu-power,
+ g:Bsharp nu-power, p:expand power]
+  (+1,+1,+1,+1) -> A:PASS B:PASS <== BOTH
+  (+1,+1,+1,-1) -> A:PASS B:PASS <== BOTH
+  (+1,+1,-1,+1) -> A:PASS B:PASS <== BOTH
+  (+1,+1,-1,-1) -> A:PASS B:PASS <== BOTH
+  (+1,-1,+1,+1) -> A:PASS B:PASS <== BOTH
+  (+1,-1,+1,-1) -> A:PASS B:PASS <== BOTH
+  (+1,-1,-1,+1) -> A:PASS B:PASS <== BOTH
+  (+1,-1,-1,-1) -> A:PASS B:PASS <== BOTH
+  (-1,+1,+1,+1) -> A:PASS B:PASS <== BOTH
+  (-1,+1,+1,-1) -> A:PASS B:PASS <== BOTH
+  (-1,+1,-1,+1) -> A:PASS B:PASS <== BOTH
+  (-1,+1,-1,-1) -> A:PASS B:PASS <== BOTH
+  (-1,-1,+1,+1) -> A:PASS B:PASS <== BOTH
+  (-1,-1,+1,-1) -> A:PASS B:PASS <== BOTH
+  (-1,-1,-1,+1) -> A:PASS B:PASS <== BOTH
+  (-1,-1,-1,-1) -> A:PASS B:PASS <== BOTH
+ALL-PASS combo exists: True
+DONE
