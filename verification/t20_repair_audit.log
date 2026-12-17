@@ -1,0 +1,208 @@
+========================================================================
+PART A -- exact physical restrictions from Def 2.10, reduced-HZ question
+========================================================================
+  [OK ] A: corrected HX == Def 2.10 HX entrywise (m=1, seed 2001)  (diffs=0)
+  [OK ] A: corrected HZ == Def 2.10 HZ entrywise (m=1, seed 2001)  (diffs=0)
+  [OK ] A: corrected HX == Def 2.10 HX entrywise (m=2, seed 2002)  (diffs=0)
+  [OK ] A: corrected HZ == Def 2.10 HZ entrywise (m=2, seed 2002)  (diffs=0)
+
+  Block dimensions before concatenation (m=1 instance, seed 2001):
+  (physical row sets are never restricted by I; only columns are)
+    IA full, IB empty: |I_A|=2 |I_B|=0 -> A-cols 8 (expect 8), B-cols 0 (expect 0) | HX[:,I] blocks: rows 8 x 8  +  8 x 0 -> 8 x 8 | HZ[:,I] blocks: rows 8 x 8  +  8 x 0  -> 8 x 8
+  [OK ] A: column counts match |I_mu|*m*|G|/l formula (IA full, IB empty)
+    IA empty, IB full: |I_A|=0 |I_B|=2 -> A-cols 0 (expect 0), B-cols 8 (expect 8) | HX[:,I] blocks: rows 8 x 0  +  8 x 8 -> 8 x 8 | HZ[:,I] blocks: rows 8 x 0  +  8 x 8  -> 8 x 8
+  [OK ] A: column counts match |I_mu|*m*|G|/l formula (IA empty, IB full)
+    IA full, IB full: |I_A|=2 |I_B|=2 -> A-cols 8 (expect 8), B-cols 8 (expect 8) | HX[:,I] blocks: rows 8 x 8  +  8 x 8 -> 8 x 16 | HZ[:,I] blocks: rows 8 x 8  +  8 x 8  -> 8 x 16
+  [OK ] A: column counts match |I_mu|*m*|G|/l formula (IA full, IB full)
+    IA partial, IB partial: |I_A|=1 |I_B|=1 -> A-cols 4 (expect 4), B-cols 4 (expect 4) | HX[:,I] blocks: rows 8 x 4  +  8 x 4 -> 8 x 8 | HZ[:,I] blocks: rows 8 x 4  +  8 x 4  -> 8 x 8
+  [OK ] A: column counts match |I_mu|*m*|G|/l formula (IA partial, IB partial)
+    IA empty, IB empty: |I_A|=0 |I_B|=0 -> A-cols 0 (expect 0), B-cols 0 (expect 0) | HX[:,I] blocks: rows 8 x 0  +  8 x 0 -> 8 x 0 | HZ[:,I] blocks: rows 8 x 0  +  8 x 0  -> 8 x 0
+  [OK ] A: column counts match |I_mu|*m*|G|/l formula (IA empty, IB empty)
+
+  Entrywise: corrected formula (explicit permutation) == physical
+  [OK ] A: corrected HX[:,I] == physical (IA full, IB empty)
+  [OK ] A: corrected HZ[:,I] == physical (IA full, IB empty)
+  [OK ] A: corrected HX[:,I] == physical (IA empty, IB full)
+  [OK ] A: corrected HZ[:,I] == physical (IA empty, IB full)
+  [OK ] A: corrected HX[:,I] == physical (IA full, IB full)
+  [OK ] A: corrected HZ[:,I] == physical (IA full, IB full)
+  [OK ] A: corrected HX[:,I] == physical (IA partial, IB partial)
+  [OK ] A: corrected HZ[:,I] == physical (IA partial, IB partial)
+  [OK ] A: corrected HX[:,I] == physical (IA empty, IB empty)
+  [OK ] A: corrected HZ[:,I] == physical (IA empty, IB empty)
+  [OK ] A: sigma_A injective on the selected A-columns (m=1)  (|image|=8 (script 2 x free 2 x Z 2 = 8))
+
+  Reduced-HZ candidates vs physical rowspace (m=1, seed 2001):
+  R1 = paper's printed  HZ[I] = [I_|IA| (x) B#^T[IB], #A^T[IA] (x) I_|IB|]
+  R3 = F_q[Z]-contraction of the physical restriction (row+column
+       Z-orbits along sigma), re-expanded -- tests the identification
+    IA full, IB empty: R1 rowspace==physical: False (ranks 0,8,union 8); R3 rowspace==physical: True (ranks 8,8,union 8)
+  [OK ] A: R1 fails for one-sided I (IA full, IB empty)  (ranks 0,8,union 8)
+  [OK ] A: R3 (Z-contraction) exists and rowspace matches physical (IA full, IB empty)  (ranks 8,8,union 8)
+    IA empty, IB full: R1 rowspace==physical: False (ranks 0,8,union 8); R3 rowspace==physical: True (ranks 8,8,union 8)
+  [OK ] A: R1 fails for one-sided I (IA empty, IB full)  (ranks 0,8,union 8)
+  [OK ] A: R3 (Z-contraction) exists and rowspace matches physical (IA empty, IB full)  (ranks 8,8,union 8)
+    IA full, IB full: R1 rowspace==physical: False (ranks 8,8,union 9); R3 rowspace==physical: True (ranks 8,8,union 8)
+  [OK ] A: R1 (paper's printed) rowspace differs from physical even for full I (T19 genuine gap)  (ranks 8,8,union 9)
+  [OK ] A: R3 (Z-contraction) exists and rowspace matches physical (IA full, IB full)  (ranks 8,8,union 8)
+    IA partial, IB partial: R1 rowspace==physical: False (ranks 2,6,union 7); R3 rowspace==physical: True (ranks 6,6,union 6)
+  [OK ] A: R1 rowspace differs from physical for partial I  (ranks 2,6,union 7)
+  [OK ] A: R3 (Z-contraction) exists and rowspace matches physical (IA partial, IB partial)  (ranks 6,6,union 6)
+    IA empty, IB empty: R1 rowspace==physical: True (empty I); R3 rowspace==physical: True (empty I)
+  [OK ] A: R3 (Z-contraction) exists and rowspace matches physical (IA empty, IB empty)  (empty I)
+  [OK ] A: full HX HZ^T = 0 (Prop 2.9)
+    restricted pairing HX[:,I] HZ[:,I]^T == 0 for 'IA full, IB empty': False (entries nonzero: 1)
+    restricted pairing HX[:,I] HZ[:,I]^T == 0 for 'IA empty, IB full': False (entries nonzero: 1)
+    restricted pairing HX[:,I] HZ[:,I]^T == 0 for 'IA full, IB full': True (entries nonzero: 0)
+
+  Which original-proof step fails (Part A conclusion):
+    - The paper's printed HZ[I] is NOT the column restriction H_Z[:,I]:
+      for one-sided I it has 0 rows (rowspace {0}) while the physical
+      restriction has positive rank; for partial I its column count
+      disagrees with the corrected HX[I]; it equals the physical
+      rowspace only when both I_A, I_B are full.
+    - The zero-extension step 'c[I] in rowspace(HZ[I]) => c in
+      rowspace(H_Z)' is a separate gap (tested in Part D).
+    - A reduced HZ WITH matching rowspace does exist (R3: the
+      F_q[Z]-contraction of the physical restriction along the
+      explicit sigma above), but it is not the paper's matrix and
+      the paper never states sigma.
+
+========================================================================
+PART B -- rectangular Lemma 3.7
+========================================================================
+  (a) well-formedness of the paper's pair, all (|IA|, |IB|) configs,
+      l-corrected HX (m=1: r=t=2):
+    |IA|=0, |IB|=0: row mismatch HX 4 vs HZ 0 (ill-formed CSS); dims {'HX_rows': 4, 'HX_cols': 0, 'HZ1_rows': 0, 'HZ1_cols': 0, 'HZ2_rows': 0, 'HZ2_cols': 0, 'HZ_stack': True, 'HZ_cols': 0}
+    |IA|=0, |IB|=1: row mismatch HX 4 vs HZ 0 (ill-formed CSS); dims {'HX_rows': 4, 'HX_cols': 2, 'HZ1_rows': 0, 'HZ1_cols': 0, 'HZ2_rows': 0, 'HZ2_cols': 2, 'HZ_stack': True, 'HZ_cols': 2}
+    |IA|=0, |IB|=2: row mismatch HX 4 vs HZ 0 (ill-formed CSS); dims {'HX_rows': 4, 'HX_cols': 4, 'HZ1_rows': 0, 'HZ1_cols': 0, 'HZ2_rows': 0, 'HZ2_cols': 4, 'HZ_stack': True, 'HZ_cols': 4}
+    |IA|=1, |IB|=0: row mismatch HX 4 vs HZ 0 (ill-formed CSS); dims {'HX_rows': 4, 'HX_cols': 2, 'HZ1_rows': 0, 'HZ1_cols': 2, 'HZ2_rows': 0, 'HZ2_cols': 0, 'HZ_stack': True, 'HZ_cols': 2}
+    |IA|=1, |IB|=1: row mismatch HX 4 vs HZ 1 (ill-formed CSS); dims {'HX_rows': 4, 'HX_cols': 4, 'HZ1_rows': 1, 'HZ1_cols': 2, 'HZ2_rows': 1, 'HZ2_cols': 2, 'HZ_stack': True, 'HZ_cols': 4}
+    |IA|=1, |IB|=2: row mismatch HX 4 vs HZ 2 (ill-formed CSS); dims {'HX_rows': 4, 'HX_cols': 6, 'HZ1_rows': 2, 'HZ1_cols': 2, 'HZ2_rows': 2, 'HZ2_cols': 4, 'HZ_stack': True, 'HZ_cols': 6}
+    |IA|=2, |IB|=0: row mismatch HX 4 vs HZ 0 (ill-formed CSS); dims {'HX_rows': 4, 'HX_cols': 4, 'HZ1_rows': 0, 'HZ1_cols': 4, 'HZ2_rows': 0, 'HZ2_cols': 0, 'HZ_stack': True, 'HZ_cols': 4}
+    |IA|=2, |IB|=1: row mismatch HX 4 vs HZ 2 (ill-formed CSS); dims {'HX_rows': 4, 'HX_cols': 6, 'HZ1_rows': 2, 'HZ1_cols': 4, 'HZ2_rows': 2, 'HZ2_cols': 2, 'HZ_stack': True, 'HZ_cols': 6}
+    |IA|=2, |IB|=2: ok; dims {'HX_rows': 4, 'HX_cols': 8, 'HZ1_rows': 4, 'HZ1_cols': 4, 'HZ2_rows': 4, 'HZ2_cols': 4, 'HZ_stack': True, 'HZ_cols': 8}
+  [OK ] B: paper's pair is CSS-well-formed exactly for full I (both |I_mu| = m_mu l_mu)  (configs: [(0, 0, False), (0, 1, False), (0, 2, False), (1, 0, False), (1, 1, False), (1, 2, False), (2, 0, False), (2, 1, False), (2, 2, True)])
+  (b) literal L25 (missing l-factors) dims vs l-corrected:
+    literal:  col mismatch HX 4 vs HZ 8 (ill-formed CSS); HX (4, 8); dims {'HX_rows': 2, 'HX_cols': 4, 'HZ1_rows': 4, 'HZ1_cols': 4, 'HZ2_rows': 4, 'HZ2_cols': 4, 'HZ_stack': True, 'HZ_cols': 8}
+    corrected:ok; HX (8, 16), HZ (8, 16); dims {'HX_rows': 4, 'HX_cols': 8, 'HZ1_rows': 4, 'HZ1_cols': 4, 'HZ2_rows': 4, 'HZ2_cols': 4, 'HZ_stack': True, 'HZ_cols': 8}
+    physical full HX for comparison: (8, 16)
+  (c) lemma claim (dim ker HX - rank HZ = 0) where the pair is
+      well-formed (full I), random full-column-rank #A, B#:
+  [OK ] B: CSS + LP = dim ker HX - rank HZ = 0 on all well-formed full-I pairs (full column rank)  (16/16)
+  (d) square cross-check (Lemma 3.7 as stated, mA=mB=2, full I):
+  [OK ] B: square Lemma 3.7 cross-check (LP = dim ker HX - rank HZ = 0)  (8/8)
+  (e) zero-column matrices (s=0 or u=0): paper's pair is
+      ill-formed (shown above); substantive claim tested directly:
+    s=0, u=2: pair status 'row mismatch HX 4 vs HZ 0 (ill-formed CSS)'; dim ker HX = 0
+    s=2, u=0: pair status 'row mismatch HX 4 vs HZ 0 (ill-formed CSS)'; dim ker HX = 0
+    s=0, u=0: pair status 'row mismatch HX 4 vs HZ 0 (ill-formed CSS)' (HX has no columns)
+  [OK ] B: zero-column cases: ker HX = {0} when the other factor has full column rank (LP = 0)
+  (f) negative control: rank-deficient #A[I_A] -> dim ker HX > 0:
+    trial 0: #A[I_A] rank-deficient, dim ker HX = 8 > 0
+  [OK ] B: full-column-rank hypothesis is necessary (rank-deficient selection gives nontrivial kernel)
+  (g) in-regime full instance (seed 2001): dim ker HX - rank HZ
+    dim ker HX - rank HZ = 0; dim(ker HX & ker HZ) = 6; CSS = True
+  [OK ] B: in-regime full instance: CSS holds and LP = dim ker HX - rank HZ = 0 (lemma consequence)  (d1=0, css=True, CSS-code dim=6)
+
+========================================================================
+PART C -- classical column-count inequality (in-regime)
+========================================================================
+  [OK ] C: a in F_q[G_A] (support in G_A)
+  [OK ] C: b in F_q[G_B] (support in G_B)
+  d0 (Thm 3.8 factor codes) = 4; floor(d0/|G_AB|) = 2
+  [OK ] C: d0 = 4 (both factor codes have d = 4)  (d0=4)
+  [OK ] C: H_X c = 0 (exact)  (nonzero rows=0)
+  [OK ] C: w_H(c) = 1 (one nonzero |G|-block)  (w_H=1)
+  selected I_A = [(0, 0), (0, 1)], I_B = [], physical |I| = 8
+  [OK ] C: |I_A| = 2 > w_H(c) = 1  ->  |I_A| <= w_H(c) FALSE (in-regime)  (|I_A|=2, w_H=1)
+  [OK ] C: proof's live premise holds: w_H < floor(d0/|G_AB|)  (1 < 2)
+  #A[I_A] expanded shape (4, 4), rank 3
+  [OK ] C: #A[I_A] is NOT full column rank (Lemma 3.7 hypothesis fails for this c)  (rank 3/4)
+  D(LP) on this instance (weight search, max 4) = 4
+  [OK ] C: theorem statement unrefuted here (D >= floor(d0/|G_AB|) = 2)  (D=4)
+  Random in-regime instances: check |I_mu| <= l_mu * w_H(c)
+  [OK ] C: |I_mu| <= l_mu * w_H(c) holds on all random in-regime tests  (tested 16, violations 0)
+  paper's |I_mu| <= w_H(c): violated on 3/11 random in-regime kernel vectors
+
+========================================================================
+PART D -- zero-extension implication (in-regime)
+========================================================================
+  Case 1: Part C instance (a=4+i, b=4+j), one-sided I_A
+    one-sided A: |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=6, aug=7) zero-ext in rowspace HZ=False
+  [OK ] D: premise c[I] in ker HX[:,I] for the Part C c (supp subset I)
+  [OK ] D: implication DISPROVED by the Part C c (premise holds, conclusion fails) -- in-regime counterexample  (prem=True, concl=False, zext=False)
+  [OK ] D: paper's zero-extension step DISPROVED by the Part C c  (zext=False)
+  Random in-regime instances (seed 2030ff):
+    trial 0 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=5, aug=5) zero-ext in rowspace HZ=True
+    trial 1 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 2 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 3 (both): |I|=12 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 4 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 5 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 6 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=5, aug=5) zero-ext in rowspace HZ=True
+    trial 7 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=4, aug=5) zero-ext in rowspace HZ=False
+    trial 8 (both): |I|=16 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=6, aug=7) zero-ext in rowspace HZ=False
+    trial 10 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=6, aug=7) zero-ext in rowspace HZ=False
+    trial 11 (one-sided): |I|=4 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=2, aug=3) zero-ext in rowspace HZ=False
+    trial 12 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 13 (both): |I|=12 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 14 (both): |I|=16 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=7, aug=8) zero-ext in rowspace HZ=False
+    trial 15 (one-sided): |I|=4 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=3, aug=4) zero-ext in rowspace HZ=False
+    trial 16 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 19 (one-sided): |I|=4 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=2, aug=3) zero-ext in rowspace HZ=False
+    trial 20 (both): |I|=12 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 21 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 22 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 23 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=6, aug=7) zero-ext in rowspace HZ=False
+  [OK ] D: premise c[I] in ker HX[:,I] holds on all random in-regime c (supp subset I)  (both=12, one-sided=9)
+  [OK ] D: implication conclusion c[I] in rowspace HZ[:,I] DISPROVED on random in-regime tests (counterexamples found)  (see per-trial printout)
+  [OK ] D: paper's zero-extension step DISPROVED on random in-regime tests (counterexamples found)  (see per-trial printout)
+
+========================================================================
+PART E -- verdicts
+========================================================================
+
+E1. Physical restriction of HZ from Def 2.10: PROVED analytically
+    (block derivation, explicit sigma permutation) and COMPUTATIONALLY
+    SUPPORTED (entrywise vs def210, m=1 and m=2, 5 index-set cases,
+    0 differing entries).
+E2. Reduced HZ with rowspace(HZ_red) = rowspace(H_Z[:,I]) under an
+    explicit identification: EXISTS (R3, the F_q[Z]-contraction along
+    sigma; PROVED for the identification by construction + entrywise
+    verification), but the PAPER'S printed HZ[I] is NOT it: DISPROVED as
+    the bridge matrix (0 rows / wrong columns for one-sided and partial
+    I; equals physical only when both I_A, I_B full).  The proof step
+    'c[I] in C(HZ[I])^⊥' with zero-extension to C(H_Z)^⊥: DISPROVED in
+    general and tested per-instance in Part D.
+E3. Rectangular Lemma 3.7 (A r x s, B t x u over F_q[Z], full column
+    rank): COMPUTATIONALLY SUPPORTED ONLY here (well-formed full-I pairs:
+    16/16 with CSS + LP = 0; square cross-check
+    8/8; zero-column edges ker HX = 0: True;
+    rank-deficient control gives nontrivial kernel: True) -- the
+    analytic proof (semisimplicity of F_q[Z], q odd; character splitting;
+    injective maps => vanishing H_1 by Kueneth) is recorded in the report
+    and is not machine-checked.  The paper's printed pair (proof L25-27)
+    is CSS-ill-typed unless both I_A, I_B are full (measured table,
+    Part B(a)), so the proof's application to the partial/one-sided I of
+    an actual weight-w_H vector is not well-defined as printed.
+E4. Classical bound |I_mu| <= w_H(c): DISPROVED by an in-regime
+    counterexample (q=5, a=4+i, b=4+j; d0=4, w_H=1, |I_A|=2; live
+    premise w_H < floor(d0/|G_AB|) = 2 holds; #A[I_A] not full column
+    rank so Lemma 3.7's hypothesis fails too).  The corrected bound
+    |I_mu| <= l_mu * w_H(c): COMPUTATIONALLY SUPPORTED ONLY (16 random
+    in-regime instances, 0 violations; the paper's unweighted bound was
+    violated on 3/11 random in-regime kernel vectors) + analytic support
+    in the report.
+E5. Zero-extension implication c[I] in ker HX[:,I] => c[I] in rowspace
+    HZ[:,I]: see Part D results above -- DISPROVED by in-regime counterexample.
+    The paper's further step (zero-extension into rowspace(H_Z)):
+    DISPROVED by in-regime counterexample.
+E6. General Q8 distance bound D >= floor(d0/|G_AB|): UNRESOLVED --
+    statement unrefuted (T17 scan + Part C instance), but the proof
+    chain contains a DISPROVED step (E4) and an identification gap (E2),
+    so it is NOT claimed as proved.
+
+========================================================================
+=== SUMMARY: 52 OK, 0 FAIL ===
+T20 DONE

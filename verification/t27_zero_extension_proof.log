@@ -1,0 +1,433 @@
+========================================================================
+SECTION 0 -- foundations loaded from prior audited scripts
+========================================================================
+  [REPLAY] t17 prefix loaded (0..278); whitelisted names injected
+  [REPLAY] t20 phys_cols, t22 convH/invH/factor_ds, t23 crafts+MITM
+  [REPLAY] t24 function definitions + constants extracted
+
+========================================================================
+SECTION 0 -- foundations loaded (t25 prefix: t17/t20/t22/t23/t24)
+========================================================================
+  [REPLAY] t25 prefix loaded (check/tag, my_def210, my_lab, my_build_I, my_solve, my_rank, crafts, constants)
+
+========================================================================
+PART A -- exact affine-certificate criterion
+========================================================================
+
+A.0  COORDINATE CONVENTIONS AND DIMENSIONS.
+     q = 5 (prime), F = F_q.  H_Z in F^{r x N} with
+        r = 8 n_A n_B          (rows, Def 2.10; square crafts n_A=m_A,
+                                n_B=m_B so r = 8 m_A m_B),
+        N = 8 (n_A m_B + m_A n_B)   (columns = length of c).
+     I subset [N] is the index set built by my_build_I (Thm 3.8 proof);
+     c in F^N with supp(c) subset I (verified by construction, B.2).
+     Row-space membership means: exists y in F^r with H_Z^T y = c
+     (columns of H_Z are the coordinates of the combination).
+       S = { y in F^r : H_Z[:,I]^T y = c[I] }   affine, dimension
+           r - rank(H_Z[:,I]^T) when nonempty (stmt2);
+       K = ker( H_Z[:,I^c]^T ) = { y in F^r : H_Z[:,I^c]^T y = 0 }
+           a linear subspace of dimension r - rank(H_Z[:,I^c]^T).
+     The block identity (columns split [N] = I u I^c):
+       H_Z^T y = c    <=>    H_Z[:,I]^T y = c[I]  AND  H_Z[:,I^c]^T y = c[I^c].
+     With supp(c) subset I we have c[I^c] = 0, so the right side reads
+     "y in S AND y in K".
+
+A.1  THEOREM (criterion).  Assume supp(c) subset I.  Then
+         c in rowspace(H_Z)    <=>    S intersect K != empty.
+     PROOF.
+       (=>) Let y satisfy H_Z^T y = c.  Restricting the block identity to
+       I gives H_Z[:,I]^T y = c[I], so y in S; restricting to I^c gives
+       H_Z[:,I^c]^T y = c[I^c] = 0 (support containment), so y in K.
+       Hence y in S intersect K.
+       (<=) Let y in S intersect K.  Then H_Z[:,I]^T y = c[I] and
+       H_Z[:,I^c]^T y = 0 = c[I^c]; stacking the two blocks (the block
+       identity in reverse) yields H_Z^T y = c, i.e. c in rowspace(H_Z).
+       Both directions are equivalences of statements about the SAME
+       vector y; dimensions match (y in F^r throughout).  QED.
+
+A.2  WHAT THE CRITERION DOES AND DOES NOT GIVE.
+       * stmt2 (S nonempty) is strictly weaker: T25 A.3's counterexample
+         H_Z = [1 1], I = {0}, c = (1,0) has supp(c) subset I, S = {1}
+         nonempty, but K = {0}, S intersect K = empty, and c not in
+         rowspace(H_Z).  Replayed below.
+       * The canonical restricted certificate y0 (free variables = 0 of
+         the rref of H_Z[:,I]^T) lies in K only by accident of the
+         instance -- that is instance data, not an implication (recorded
+         per instance in B, never used as a proof step).
+       * Therefore a successful restricted solve is NEVER treated as
+         proof of full membership: full membership is recorded only via
+         an independent full-system solve / rank test (B, items 4 and 6).
+  [INDEP] A.2 T25 A.3 replay: supp subset I=True stmt2(S nonempty)=True S n K nonempty=False stmt3=False (S=[1] K=[0])
+[OK  ] A.2 criterion sanity: support containment + stmt2 do NOT imply stmt3 (exact counterexample; S n K empty while S nonempty)
+
+========================================================================
+PART B -- audit of all existing eligible examples
+========================================================================
+[OK  ] B.1 cohort 1: exactly the 13 T23 examples replayed (seed 2301) | got 13
+[OK  ] B.2 cohort 2: exactly the 69 T25 fresh eligible instances reproduced (seeds 2511-2515) | got 69
+[OK  ] B.3 cohort 3: the 30 T26 fresh analyzed instances reproduced (seeds 2601-2605, first 30 eligible) | eligible=67 analyzed=30
+
+-- B.4 per-instance records (112 rows: six required fields + candidate conditions) --
+  [B] X-(1,3)#0 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] X-(3,1)#1 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] X-(3,3)#2 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] X-(3,2)#3 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] X-(2,3)#4 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] X-(1,3)#5 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] X-(3,1)#6 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] X-(3,3)#7 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] X-(3,2)#8 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] X-(2,3)#9 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] Y-(1,3)#0 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] Y-(3,1)#1 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] Y-(3,3)#2 cohort=T23-13 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=6 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(1,3)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,1)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,3)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=6 w=2 supp=[0, 72] |I|=24 rankHZ_I=21/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,2)#s2511 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=6 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=21/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(1,3)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=12/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,1)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,3)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=6 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,2)#s2512 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=6 w=2 supp=[0, 48] |I|=20 rankHZ_I=16/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(1,3)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,1)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,3)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=6 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,2)#s2513 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=6 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=21/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(1,3)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,1)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=12/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,2)#s2514 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=6 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(1,3)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,1)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,3)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(3,2)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F1(2,3)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(1,3)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,1)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,3)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=6 w=2 supp=[0, 72] |I|=24 rankHZ_I=20/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T25F2(3,2)#s2515 cohort=T25-69 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=6 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(1,3)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,1)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,3)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=21/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,2)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(2,3)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(1,3)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,1)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,3)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=21/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,2)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(2,3)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F2(1,3)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F2(3,2)#s2601 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=6 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(1,3)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,1)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,3)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=21/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,2)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(2,3)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(1,3)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,1)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,3)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,2)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=17/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(2,3)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,2,2,3,3) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F2(1,3)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F2(3,1)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=6 w=2 supp=[0, 24] |I|=16 rankHZ_I=12/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F2(3,3)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=6 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F2(3,2)#s2602 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=6 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(1,3)#s2603 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,1,1,3,3) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=13/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,1)#s2603 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,1,1) d0=8 w=2 supp=[0, 24] |I|=16 rankHZ_I=14/24 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,3)#s2603 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,3,3) d0=8 w=2 supp=[0, 72] |I|=24 rankHZ_I=22/72 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [B] T26F1(3,2)#s2603 cohort=T26-30 dims(q,mA,nA,mB,nB)=(5,3,3,2,2) d0=8 w=2 supp=[0, 48] |I|=20 rankHZ_I=18/48 S=True SxCapK=True y0inK=True full=True agree=True supp<=I=True zstab=True HZ[Ic]=0:False single=(0, 1) czinv=False
+  [SUMMARY] B.5 aggregates over 112 instances: stmt2(S)=112  SxCapK=112  y0inK=112  full=112  paths-agree=112  supp<=I=112  I-z-stable=112  HZ[Ic]=0:0  single-row=112  c-z-invariant=0  single-thm-ok=112
+[OK  ] B.6 support containment supp(c) subset I holds on all 112 instances (build_I by construction) | 112/112
+[OK  ] B.7 stmt2 (S nonempty) on all 112 instances -- recorded, NEVER used as proof of full membership | 112/112
+[OK  ] B.8 S n K nonempty (= full membership by Theorem A.1) on all 112 instances | 112/112
+[OK  ] B.9 the three membership paths (stacked rank test, full-system solve) agree on all 112 instances | 112/112
+[OK  ] B.10 full-system row-space solve independently confirms c in rowspace(H_Z) on all 112 instances | 112/112
+
+========================================================================
+PART C -- candidate sufficient conditions (tested separately)
+========================================================================
+
+C.1  SUPPORT CONTAINMENT ALONE (supp(c) subset I): INSUFFICIENT.
+     Exact counterexample (T25 A.3, replayed in A.2): H_Z = [1 1],
+     I = {0}, c = (1, 0): supp subset I, S = {1} nonempty, K = {0},
+     S n K empty, c not in rowspace(H_Z).  DISPROVED as a condition.
+
+C.2  THE TRIVIAL STRUCTURAL CONDITION H_Z[:, I^c] = 0 (every row
+     supported inside I): sufficient trivially (every representative then
+     has zero leakage), but measured below -- it fails wherever the
+     leakage question is interesting.  Recorded per instance.
+
+C.3  Z-STABILITY OF I: automatic for the Thm 3.8 index set (the ABH
+     coordinates pa, qa are invariant under g -> gz and build_I tests
+     only pa/qa; T26 A.3).  Since it holds on 100% of instances it
+     cannot discriminate successes from failures -- it is NOT sufficient
+     by itself (it is compatible with both outcomes of the criterion);
+     whether z-stability + stmt2 + supp-containment implies stmt3 is
+     exactly the content of the Part D search (UNRESOLVED unless a
+     general proof appears).
+
+C.4  SINGLE-ROW CERTIFICATE (candidate sufficient condition):
+         (a) c = lambda * H_Z[k, :] for some row k and lambda != 0,
+         (b) supp(c) subset I.
+     THEOREM (PROVED, arbitrary matrices over any field): (a)+(b)
+     => S n K != empty, hence c in rowspace(H_Z).
+     PROOF: (a) gives H_Z[:,I]^T (lambda e_k) = lambda H_Z[k,I]^T = c[I]
+     and H_Z[:,I^c]^T (lambda e_k) = lambda H_Z[k,I^c]^T = c[I^c]/1 = 0
+     by (b) (since c[I^c] = 0 and c = lambda H_Z[k,.]).  Thus
+     lambda e_k in S n K.  QED.
+     The antecedent (a) is construction-specific evidence (verified
+     below), not a general fact about admissible matrices.
+
+C.5  CANONICAL y0 IN K: instance data (recorded in B), never used as a
+     proof step; it implies S n K constructively but need not hold.
+[OK  ] C.2 the trivial structural condition H_Z[:,I^c] = 0 fails on the main instance X-(1,3)#0 (recorded on all 112) | hz_i_zero=False
+  [C] C.2 H_Z[:,I^c] = 0 holds on 0/112 instances
+[OK  ] C.3 z-stability of I holds on all 112 instances (automatic -- therefore non-discriminating, not a sufficient explanation by itself) | 112/112
+[OK  ] C.4a single-row certificate c = lambda H_Z[k,.] holds on all 13 T23 examples (T24 |supp y|=1 evidence) | [(0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1)]
+[OK  ] C.4b wherever the single-row antecedent holds, lambda e_k really solves BOTH blocks (Theorem C.4 constructive verification) | 112 instances
+  [C] C.4 single-row certificate holds on 112/112 instances; canonical y0 in K on 112/112; c z-invariant on 0/112
+
+========================================================================
+PART D -- counterexample search (fresh seeds 2701-2710)
+========================================================================
+
+D.1  TARGET: an admissible Q8 instance with finite d0, scalar
+     w_H(c) < floor(d0/2), c in ker H_X (min_scalar_weight searches
+     ker H_X exactly), supp(c) subset I, c[I] in rowspace(H_Z[:,I]),
+     but c NOT in rowspace(H_Z).  Scalar Hamming weight convention;
+     matrices exactly from Def 2.10 (my_def210).  Note: such an object
+     would be a nontrivial logical X below floor(d0/2) -- i.e. it would
+     ALSO contradict the distance bound -- so absence is reported as
+     evidence only, never as a proof of the bound.
+  [D] D1(1,3)#s2701 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2701 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2701 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2701 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2701 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2701 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2701 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2701 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2701 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2701 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(1,3)#s2701 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,3)#s2701 d0=6 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2702 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2702 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2702 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2702 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2702 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2702 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2702 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2702 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2702 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2702 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(1,3)#s2702 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,1)#s2702 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,3)#s2702 d0=6 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D2(3,2)#s2702 d0=6 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2703 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2703 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2703 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2703 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2703 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2703 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2703 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2703 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2703 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2703 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(1,3)#s2703 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,1)#s2703 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,3)#s2703 d0=6 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2704 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2704 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2704 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2704 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2704 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2704 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2704 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2704 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2704 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2704 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(1,3)#s2704 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,1)#s2704 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,3)#s2704 d0=6 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D2(3,2)#s2704 d0=6 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2705 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2705 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2705 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2705 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2705 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2705 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2705 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2705 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2705 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2705 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(1,3)#s2705 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,3)#s2705 d0=6 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D2(3,2)#s2705 d0=6 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2706 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2706 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2706 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2706 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2706 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2706 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2706 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2706 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2706 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2706 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(3,1)#s2706 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,3)#s2706 d0=6 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2707 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2707 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2707 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2707 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2707 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2707 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2707 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2707 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2707 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2707 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(1,3)#s2707 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,1)#s2707 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2708 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2708 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2708 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2708 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2708 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2708 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2708 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2708 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2708 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2708 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(3,1)#s2708 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,3)#s2708 d0=6 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2709 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2709 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2709 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2709 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2709 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2709 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2709 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2709 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2709 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2709 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(1,3)#s2709 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,1)#s2709 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,3)#s2709 d0=6 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D2(3,2)#s2709 d0=6 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2710 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2710 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2710 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2710 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2710 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(1,3)#s2710 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,1)#s2710 d0=8 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D1(3,3)#s2710 d0=8 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D1(3,2)#s2710 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D1(2,3)#s2710 d0=8 w=2 |I|=20 S=True full=True single=(0, 1)
+  [D] D2(1,3)#s2710 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,1)#s2710 d0=6 w=2 |I|=16 S=True full=True single=(0, 1)
+  [D] D2(3,3)#s2710 d0=6 w=2 |I|=24 S=True full=True single=(0, 1)
+  [D] D2(3,2)#s2710 d0=6 w=2 |I|=20 S=True full=True single=(0, 1)
+  [SUMMARY] D.2 search scope: 10 seeds (2701-2710) x 14 recipes = 140 candidates, 130 eligible (finite d0, scalar w < floor(d0/2), c in ker H_X); w>=3 eligible: 0; stmt2+supp-package counterexamples: 0; plain stmt3 failures: 0
+[OK  ] D.3 counterexample search ran with a positive scope (>= 60 eligible instances audited) | eligible=130
+[OK  ] D.4 NO counterexample in scope: every searched eligible instance has supp(c) subset I, stmt2 true, and c in rowspace(H_Z) (absence is evidence ONLY, not a theorem) | package=0 plain=0 of 130
+
+========================================================================
+PART E -- final mathematical decision
+========================================================================
+
+E.1  The affine-certificate criterion
+     (c in rowspace(H_Z) <=> S n K != empty, given supp(c) subset I):
+     PROVED.  Complete proof in A.1 (block identity, both directions,
+     same vector y, dimensions checked); exact counterexample A.2 shows
+     the hypothesis supp(c) subset I + stmt2 alone is not enough, so the
+     criterion is also SHARP.  Numerically: the rank path and the
+     full-system solve agree on all 112 audited instances.
+
+E.2  Zero-extension for ALL admissible Q8 instances: UNRESOLVED.
+     No counterexample in 130 fresh eligible instances (D) plus the 112
+     audited (B), but no general proof either: a general proof would
+     essentially establish the distance bound, and the only sufficient
+     condition found (C.4, single-row certificate) is construction
+     evidence, not a theorem about all admissible matrices.  Finite
+     absence is never promoted to a theorem (standing rule).
+
+E.3  Zero-extension for the Task 23 low-weight construction:
+     UNRESOLVED as a statement about the whole construction family,
+     with STRONG CONSTRUCTION-SPECIFIC EVIDENCE: the single-row
+     certificate holds on 112/112 audited instances (including all 13 T23,
+     matching T24's |supp y| = 1), and Theorem C.4 turns it into
+     S n K != empty wherever it holds.  What is PROVED: the conditional
+     theorem (single-row + supp containment => zero-extension) and the
+     verification of its antecedent on every tested instance of the
+     recipe.  What is missing: an algebraic proof that the recipe always
+     produces a single-row c (random draws not exhaustively provable by
+     testing).
+
+E.4  A general sufficient condition for zero-extension: PROVED as a
+     theorem (C.4: c proportional to one row of H_Z with support inside
+     I suffices -- exact proof, arbitrary matrices), but whether this
+     condition -- or any structural condition from the Q8 subgroup
+     setup (centrality of z, z-stability of I) -- holds for ALL
+     admissible instances is UNRESOLVED (z-stability is automatic and
+     therefore non-discriminating; support containment alone is
+     DISPROVED by A.2).
+
+E.5  The Q8 distance bound D >= floor(d0/2): NEITHER PROVED NOR
+     DISPROVED.  Its zero-extension step now rests on E.2/E.3
+     (unresolved); no counterexample was found, but by D.1 a
+     counterexample would have contradicted the bound, so the absence of
+     one is evidence for, not proof of, the bound.  Every logical
+     implication in the proof chain is NOT yet established (restricted
+     CSS fails, T26; zero-extension general case open), so no claim is
+     made either way.
+
+========================================================================
+checks: 15/15 OK, 0 FAIL
+RESULT: ALL 15 CHECKS PASSED
+========================================================================

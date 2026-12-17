@@ -1,0 +1,134 @@
+========================================================================
+PART A — restricted CSS orthogonality H_X[:,I] H_Z[:,I]^T
+========================================================================
+  special (cell-structured) nonempty I for m=1: 15
+
+-- instance: main a=b=1+z --
+  [OK ] main a=b=1+z: full CSS H_X H_Z^T = 0
+  [OK ] main a=b=1+z: no zero column of H_X (=> no weight-1 c in ker H_X)
+    d0 = 2; floor(d0/2) = 1
+    special I with NONZERO restricted product: 14/15; zero only for I = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]]
+  [OK ] main a=b=1+z: entrywise condition formula matches product on all 15 I
+
+-- instance: non-central a=1+i,b=1+j --
+  [OK ] non-central a=1+i,b=1+j: full CSS H_X H_Z^T = 0
+  [OK ] non-central a=1+i,b=1+j: no zero column of H_X (=> no weight-1 c in ker H_X)
+    d0 = 4; floor(d0/2) = 2
+    special I with NONZERO restricted product: 14/15; zero only for I = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]]
+  [OK ] non-central a=1+i,b=1+j: entrywise condition formula matches product on all 15 I
+
+-- instance: mixed a=1+z,b=1+j --
+  [OK ] mixed a=1+z,b=1+j: full CSS H_X H_Z^T = 0
+  [OK ] mixed a=1+z,b=1+j: no zero column of H_X (=> no weight-1 c in ker H_X)
+    d0 = 2; floor(d0/2) = 1
+    special I with NONZERO restricted product: 14/15; zero only for I = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]]
+  [OK ] mixed a=1+z,b=1+j: entrywise condition formula matches product on all 15 I
+
+-- (alpha) reproduction (main instance, I-hat = {0,1,4,5}) --
+  c = 4*delta_0 + delta_1; I_A = [0], I_B = [], I-hat = [0, 1, 4, 5]
+  [OK ] alpha: c in ker H_X
+  restricted product H_X[:,I-hat] H_Z[:,I-hat]^T (8x8, mod 5):
+     2  2  0  0  0  0  0  0
+     2  2  0  0  0  0  0  0
+     0  0  0  0  0  0  0  0
+     0  0  0  0  0  0  0  0
+     0  0  0  0  2  2  0  0
+     0  0  0  0  2  2  0  0
+     0  0  0  0  0  0  0  0
+     0  0  0  0  0  0  0  0
+  [OK ] alpha: restricted CSS FAILS (product nonzero)
+    explicit nonzero entry: position (0,0) = 2 (mod 5)
+  [OK ] alpha: full product is 0 while restricted is not (full identity does NOT imply restricted)
+    rank H_X[:,I] = 2, rank H_Z[:,I] = 2, K_red = 0
+    dim ker(H_X[:,I]) = 2, dim rowspace(H_Z[:,I]) = 2 (equal dims: True)
+  [OK ] alpha: c[I-hat] in ker(H_X[:,I])
+  [OK ] alpha: c[I-hat] NOT in rowspace(H_Z[:,I]) (augmented rank exceeds) (3 > 2)
+  [OK ] alpha: rowspace(H_Z[:,I]) NOT subset ker(H_X[:,I]) (4 of 8 rows violate)
+  => precisely failing implication: 'c[I] in C(H_X[I]) Hence c[I] in C(H_Z[I])^perp'
+     (i.e. restricted CSS / rowspace inclusion) is INVALID.
+
+-- K_red over special I (main instance) --
+    I=[8, 9, 10, 11]: K_red=0, restricted_CSS=NO
+    I=[12, 13, 14, 15]: K_red=0, restricted_CSS=NO
+    I=[8, 9, 10, 11, 12, 13, 14, 15]: K_red=0, restricted_CSS=NO
+    I=[0, 1, 4, 5]: K_red=0, restricted_CSS=NO
+    I=[0, 1, 4, 5, 8, 9, 10, 11]: K_red=2, restricted_CSS=NO
+    I=[0, 1, 4, 5, 12, 13, 14, 15]: K_red=2, restricted_CSS=NO
+    I=[0, 1, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15]: K_red=4, restricted_CSS=NO
+    I=[2, 3, 6, 7]: K_red=0, restricted_CSS=NO
+    I=[2, 3, 6, 7, 8, 9, 10, 11]: K_red=2, restricted_CSS=NO
+    I=[2, 3, 6, 7, 12, 13, 14, 15]: K_red=2, restricted_CSS=NO
+    I=[2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: K_red=4, restricted_CSS=NO
+    I=[0, 1, 2, 3, 4, 5, 6, 7]: K_red=0, restricted_CSS=NO
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]: K_red=4, restricted_CSS=NO
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15]: K_red=4, restricted_CSS=NO
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: K_red=8, restricted_CSS=yes
+    K_red = 0 for 6/15 special I; of those, restricted CSS holds for 0 (equality needs BOTH); equality C(H_X[I]) = C(H_Z[I])^perp holds for 0/15
+  [OK ] K_red=0 does not imply restricted CSS (some I has K_red=0 and product nonzero)
+
+-- A5: Def-mirror reduced pair (over G_AB) vs physical restricted pair --
+    I=[8, 9, 10, 11]: Def-mirror CSS=True, k_def=2
+    I=[8, 9, 10, 11]: X match=True, Z match=False
+    I=[12, 13, 14, 15]: Def-mirror CSS=True, k_def=2
+    I=[12, 13, 14, 15]: X match=True, Z match=False
+    I=[8, 9, 10, 11, 12, 13, 14, 15]: Def-mirror CSS=True, k_def=4
+    I=[8, 9, 10, 11, 12, 13, 14, 15]: X match=True, Z match=False
+    I=[0, 1, 4, 5]: Def-mirror CSS=True, k_def=2
+    I=[0, 1, 4, 5]: X match=True, Z match=False
+    I=[0, 1, 4, 5, 8, 9, 10, 11]: Def-mirror CSS=True, k_def=4
+    I=[0, 1, 4, 5, 8, 9, 10, 11]: X match=True, Z match=False
+    I=[0, 1, 4, 5, 12, 13, 14, 15]: Def-mirror CSS=True, k_def=4
+    I=[0, 1, 4, 5, 12, 13, 14, 15]: X match=True, Z match=False
+    I=[0, 1, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15]: Def-mirror CSS=True, k_def=6
+    I=[0, 1, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15]: X match=True, Z match=False
+    I=[2, 3, 6, 7]: Def-mirror CSS=True, k_def=2
+    I=[2, 3, 6, 7]: X match=True, Z match=False
+    I=[2, 3, 6, 7, 8, 9, 10, 11]: Def-mirror CSS=True, k_def=4
+    I=[2, 3, 6, 7, 8, 9, 10, 11]: X match=True, Z match=False
+    I=[2, 3, 6, 7, 12, 13, 14, 15]: Def-mirror CSS=True, k_def=4
+    I=[2, 3, 6, 7, 12, 13, 14, 15]: X match=True, Z match=False
+    I=[2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: Def-mirror CSS=True, k_def=6
+    I=[2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: X match=True, Z match=False
+    I=[0, 1, 2, 3, 4, 5, 6, 7]: Def-mirror CSS=True, k_def=4
+    I=[0, 1, 2, 3, 4, 5, 6, 7]: X match=True, Z match=False
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]: Def-mirror CSS=True, k_def=6
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]: X match=True, Z match=False
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15]: Def-mirror CSS=True, k_def=6
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15]: X match=True, Z match=False
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: Def-mirror CSS=True, k_def=8
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: X match=True, Z match=True
+    Def-mirror == physical (row+col mapped) for 1/15 special I (X-side alone: all 15; Z-side only when I is full)
+    Def-mirror CSS + k_def = 0: printed above only if violated
+  [OK ] alignment bridge: report complete (0 means bridge fails as identity)
+
+-- A6: dim C(sharpA[I_A]) = dim C(Bsharp[I_B]) = 0 on reduced matrices --
+    non-central (d0=4) in-regime I (|I_A|,|I_B| <= 1): 8/8 have dim C = 0 on both reduced matrices; fails: []
+  [OK ] Lemma 3.7 hypothesis dim C = 0 holds on all in-regime reduced matrices (d0=4)
+    main instance (d0=2, OUT of regime): dim C(sharpA[I_A]) = 0 ? False (rank-deficient; regime vacuous so no impact on the theorem)
+
+========================================================================
+PART B — Lemma 3.7 (square) and its rectangular extension
+========================================================================
+
+-- B1: square Lemma 3.7 (A,B in Mat(F_q[C_2]), dim C = 0 => dim LP = 0) --
+  [OK ] square Lemma 3.7 holds in all valid trials (15/15 k=0)
+
+-- B2: corrected statement: (dim C=0) & (A square OR B square) => dim LP = 0 --
+  [OK ] corrected statement holds in all valid trials (34/34)
+
+-- B3: naive rectangular extension (neither A nor B square, dim C = 0) --
+    shapes tested: [(2, 1, 2, 1), (3, 1, 3, 1), (3, 2, 3, 2), (3, 2, 3, 1), (3, 1, 3, 2), (4, 2, 4, 2), (3, 2, 2, 1), (2, 1, 3, 2), (4, 3, 4, 3), (4, 1, 2, 1)]
+    valid instances: 60; instances with k != 0: 0
+    no counterexample: naive rectangular statement holds on all tested (m,n,m',n') with n<=m, n'<=m', neither square
+  [OK ] naive rectangular: k = 0 on all tested valid instances (statement not refuted; proof attempted in deliverable)
+    explicit naive-rect sample (A 2x1, B 2x1 over F_5[C2]):
+      A = [['4+3z'], ['2+2z']]
+      B = [['0+4z'], ['2+4z']]
+      expanded: HX (8, 8) rank 6, HZ (2, 8) rank 2, cols = 8, k = 0
+  [OK ] explicit naive-rect sample: k computed (value reported above)
+
+-- B4: reduced pair (columns reading) = physical restricted pair; see Part A table --
+
+========================================================================
+T14 AUDIT DONE
+========================================================================

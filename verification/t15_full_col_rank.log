@@ -1,0 +1,376 @@
+========================================================================
+========================================================================
+PART A/B — admissible-instance full-column-rank checks
+========================================================================
+
+-- constructive adversarial m=1 (fiber left-kernel lambda, target d0=4) --
+    q=5: lambda on fiber [(1, 0, 0, 0), (-1, 0, 0, 0), (0, 0, 1, 0), (0, 0, -1, 0)], |lambda|=4, d0=4, w_H=1, |I|=4, rank=3
+    q=7: lambda on fiber [(1, 0, 0, 0), (-1, 0, 0, 0), (0, 0, 1, 0), (0, 0, -1, 0)], |lambda|=4, d0=4, w_H=1, |I|=4, rank=3
+    q=11: lambda on fiber [(0, 1, 0, 0), (0, -1, 0, 0), (0, 0, 0, 1), (0, 0, 0, -1)], |lambda|=4, d0=4, w_H=1, |I|=4, rank=3
+
+-- m1 structured a=1+i,b=1+j (q=5, mA=1, mB=1): rank HX=7, rank HZ=7, K=2, d0=4
+    admissible c: 6; full col rank: 0/6; with |I|<d0: 0
+    rank FAILURE: w_H_paper=1, w_H_T13=2, |I|=8, rank=6, |I|<d0=False
+
+-- m1 central a=b=1+z (q=5, mA=1, mB=1): rank HX=4, rank HZ=4, K=8, d0=2
+    admissible c: 0; full col rank: 0/0; with |I|<d0: 0
+
+-- m1 random #1 (q=5, mA=1, mB=1): rank HX=7, rank HZ=7, K=2, d0=4
+    admissible c: 12; full col rank: 0/12; with |I|<d0: 0
+    rank FAILURE: w_H_paper=1, w_H_T13=2, |I|=8, rank=5, |I|<d0=False
+
+-- m1 random #2 (q=5, mA=1, mB=1): rank HX=8, rank HZ=8, K=0, d0=6
+    admissible c: 37; full col rank: 0/37; with |I|<d0: 0
+    rank FAILURE: w_H_paper=1, w_H_T13=4, |I|=8, rank=7, |I|<d0=False
+
+-- m1 structured a=1+i,b=1+j (q=7, mA=1, mB=1): rank HX=7, rank HZ=7, K=2, d0=4
+    admissible c: 6; full col rank: 0/6; with |I|<d0: 0
+    rank FAILURE: w_H_paper=1, w_H_T13=2, |I|=8, rank=6, |I|<d0=False
+
+-- m1 central a=b=1+z (q=7, mA=1, mB=1): rank HX=4, rank HZ=4, K=8, d0=2
+    admissible c: 0; full col rank: 0/0; with |I|<d0: 0
+
+-- m1 random #1 (q=7, mA=1, mB=1): rank HX=8, rank HZ=8, K=0, d0=5
+    admissible c: 0; full col rank: 0/0; with |I|<d0: 0
+
+-- m1 random #2 (q=7, mA=1, mB=1): rank HX=8, rank HZ=8, K=0, d0=4
+    admissible c: 6; full col rank: 0/6; with |I|<d0: 0
+    rank FAILURE: w_H_paper=1, w_H_T13=3, |I|=8, rank=6, |I|<d0=False
+
+-- m1 structured a=1+i,b=1+j (q=11, mA=1, mB=1): rank HX=7, rank HZ=7, K=2, d0=4
+    admissible c: 6; full col rank: 0/6; with |I|<d0: 0
+    rank FAILURE: w_H_paper=1, w_H_T13=2, |I|=8, rank=6, |I|<d0=False
+
+-- m1 central a=b=1+z (q=11, mA=1, mB=1): rank HX=4, rank HZ=4, K=8, d0=2
+    admissible c: 0; full col rank: 0/0; with |I|<d0: 0
+
+-- m1 random #1 (q=11, mA=1, mB=1): rank HX=8, rank HZ=8, K=0, d0=5
+    admissible c: 1; full col rank: 0/1; with |I|<d0: 0
+    rank FAILURE: w_H_paper=1, w_H_T13=4, |I|=8, rank=7, |I|<d0=False
+
+-- m1 random #2 (q=11, mA=1, mB=1): rank HX=8, rank HZ=8, K=0, d0=6
+    admissible c: 38; full col rank: 0/38; with |I|<d0: 0
+    rank FAILURE: w_H_paper=1, w_H_T13=4, |I|=8, rank=7, |I|<d0=False
+
+-- m(2,1) random q=5 (q=5, mA=2, mB=1): rank HX=16, rank HZ=16, K=0, d0=>4
+    admissible c: 1; full col rank: 0/1; with |I|<d0: 0
+    rank FAILURE: w_H_paper=1, w_H_T13=4, |I|=8, rank=7, |I|<d0=False
+
+-- m(2,2) random q=5 (q=5, mA=2, mB=2): rank HX=32, rank HZ=32, K=0, d0=>4
+    admissible c: 0; full col rank: 0/0; with |I|<d0: 0
+
+-- m(2,1) random q=7 (q=7, mA=2, mB=1): rank HX=16, rank HZ=16, K=0, d0=>4
+    admissible c: 0; full col rank: 0/0; with |I|<d0: 0
+
+-- m(2,2) random q=7 (q=7, mA=2, mB=2): rank HX=32, rank HZ=32, K=0, d0=>4
+    admissible c: 0; full col rank: 0/0; with |I|<d0: 0
+
+========================================================================
+PART C — counterexample report (admissible I only)
+========================================================================
+
+  COUNTEREXAMPLE #1: m1 constructive q=5  q=5, d0=4, w_H=1, |I|=4, rank=3, |I|<d0=False
+    A[0,0] = [2, 0, 0, 0, 1, 0, 0, 0]
+    B[0,0] = [1, 0, 0, 0, 1, 0, 0, 0]
+    I = [0, 1, 4, 5]
+    selected matrix H_X[:,I] (8x4 mod 5):
+      2 0 1 0
+      0 2 0 1
+      0 0 0 0
+      0 0 0 0
+      0 1 2 0
+      1 0 0 2
+      0 0 0 0
+      0 0 0 0
+    nonzero selected-kernel vector: [3, 2, 4, 1]
+  [OK ] c in ker H_X
+    c = [2, 3, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 4)
+    c[I] = [2, 3, 1, 4]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 4; w_H(c) = 1; floor(d0/2) >= 2; |I| = 4
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #2: m1 constructive q=7  q=7, d0=4, w_H=1, |I|=4, rank=3, |I|<d0=False
+    A[0,0] = [6, 0, 0, 0, 1, 0, 0, 0]
+    B[0,0] = [1, 0, 0, 0, 1, 0, 0, 0]
+    I = [0, 1, 4, 5]
+    selected matrix H_X[:,I] (8x4 mod 7):
+      6 0 1 0
+      0 6 0 1
+      0 0 0 0
+      0 0 0 0
+      0 1 6 0
+      1 0 0 6
+      0 0 0 0
+      0 0 0 0
+    nonzero selected-kernel vector: [1, 1, 1, 1]
+  [OK ] c in ker H_X
+    c = [2, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 4)
+    c[I] = [2, 2, 2, 2]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 4; w_H(c) = 1; floor(d0/2) >= 2; |I| = 4
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #3: m1 constructive q=11  q=11, d0=4, w_H=1, |I|=4, rank=3, |I|<d0=False
+    A[0,0] = [10, 0, 0, 0, 1, 0, 0, 0]
+    B[0,0] = [1, 0, 0, 0, 1, 0, 0, 0]
+    I = [2, 3, 6, 7]
+    selected matrix H_X[:,I] (8x4 mod 11):
+      0 0 0 0
+      0 0 0 0
+      10 0 0 1
+      0 10 1 0
+      0 0 0 0
+      0 0 0 0
+      1 0 10 0
+      0 1 0 10
+    nonzero selected-kernel vector: [1, 1, 1, 1]
+  [OK ] c in ker H_X
+    c = [0, 0, 8, 8, 0, 0, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 4)
+    c[I] = [8, 8, 8, 8]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 4; w_H(c) = 1; floor(d0/2) >= 2; |I| = 4
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #4: m1 structured a=1+i,b=1+j  q=5, d0=4, w_H=1, |I|=8, rank=6, |I|<d0=False
+    A[0,0] = [1, 0, 1, 0, 0, 0, 0, 0]
+    B[0,0] = [1, 0, 0, 0, 1, 0, 0, 0]
+    I = [0, 1, 2, 3, 4, 5, 6, 7]
+    selected matrix H_X[:,I] (8x8 mod 5):
+      1 0 1 0 0 0 0 0
+      0 1 0 1 0 0 0 0
+      0 1 1 0 0 0 0 0
+      1 0 0 1 0 0 0 0
+      0 0 0 0 1 0 1 0
+      0 0 0 0 0 1 0 1
+      0 0 0 0 0 1 1 0
+      0 0 0 0 1 0 0 1
+    nonzero selected-kernel vector: [4, 4, 1, 1, 0, 0, 0, 0]
+  [OK ] c in ker H_X
+    c = [4, 4, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 4)
+    c[I] = [4, 4, 1, 1, 0, 0, 0, 0]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 4; w_H(c) = 1; floor(d0/2) >= 2; |I| = 8
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #5: m1 random #1  q=5, d0=4, w_H=1, |I|=8, rank=5, |I|<d0=False
+    A[0,0] = [2, 2, 1, 1, 0, 3, 2, 3]
+    B[0,0] = [4, 0, 3, 4, 0, 2, 4, 1]
+    I = [0, 1, 2, 3, 4, 5, 6, 7]
+    selected matrix H_X[:,I] (8x8 mod 5):
+      2 2 1 1 0 3 2 3
+      2 2 1 1 3 0 3 2
+      1 1 2 2 2 3 3 0
+      1 1 2 2 3 2 0 3
+      3 0 3 2 2 2 1 1
+      0 3 2 3 2 2 1 1
+      3 2 0 3 1 1 2 2
+      2 3 3 0 1 1 2 2
+    nonzero selected-kernel vector: [2, 3, 4, 1, 0, 0, 0, 0]
+  [OK ] c in ker H_X
+    c = [2, 3, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 4)
+    c[I] = [2, 3, 4, 1, 0, 0, 0, 0]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 4; w_H(c) = 1; floor(d0/2) >= 2; |I| = 8
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #6: m1 random #2  q=5, d0=6, w_H=1, |I|=8, rank=7, |I|<d0=False
+    A[0,0] = [3, 2, 0, 1, 4, 4, 0, 3]
+    B[0,0] = [4, 0, 3, 3, 2, 2, 2, 2]
+    I = [0, 1, 2, 3, 4, 5, 6, 7]
+    selected matrix H_X[:,I] (8x8 mod 5):
+      3 2 0 1 4 4 0 3
+      2 3 1 0 4 4 3 0
+      1 0 3 2 0 3 4 4
+      0 1 2 3 3 0 4 4
+      4 4 3 0 3 2 0 1
+      4 4 0 3 2 3 1 0
+      3 0 4 4 1 0 3 2
+      0 3 4 4 0 1 2 3
+    nonzero selected-kernel vector: [4, 4, 4, 4, 1, 1, 1, 1]
+  [OK ] c in ker H_X
+    c = [4, 4, 4, 4, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 8)
+    c[I] = [4, 4, 4, 4, 1, 1, 1, 1]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 6; w_H(c) = 1; floor(d0/2) >= 3; |I| = 8
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #7: m1 structured a=1+i,b=1+j  q=7, d0=4, w_H=1, |I|=8, rank=6, |I|<d0=False
+    A[0,0] = [1, 0, 1, 0, 0, 0, 0, 0]
+    B[0,0] = [1, 0, 0, 0, 1, 0, 0, 0]
+    I = [0, 1, 2, 3, 4, 5, 6, 7]
+    selected matrix H_X[:,I] (8x8 mod 7):
+      1 0 1 0 0 0 0 0
+      0 1 0 1 0 0 0 0
+      0 1 1 0 0 0 0 0
+      1 0 0 1 0 0 0 0
+      0 0 0 0 1 0 1 0
+      0 0 0 0 0 1 0 1
+      0 0 0 0 0 1 1 0
+      0 0 0 0 1 0 0 1
+    nonzero selected-kernel vector: [6, 6, 1, 1, 0, 0, 0, 0]
+  [OK ] c in ker H_X
+    c = [6, 6, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 4)
+    c[I] = [6, 6, 1, 1, 0, 0, 0, 0]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 4; w_H(c) = 1; floor(d0/2) >= 2; |I| = 8
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #8: m1 random #2  q=7, d0=4, w_H=1, |I|=8, rank=6, |I|<d0=False
+    A[0,0] = [4, 1, 5, 4, 1, 5, 5, 1]
+    B[0,0] = [6, 4, 5, 0, 3, 1, 5, 4]
+    I = [0, 1, 2, 3, 4, 5, 6, 7]
+    selected matrix H_X[:,I] (8x8 mod 7):
+      4 1 5 4 1 5 5 1
+      1 4 4 5 5 1 1 5
+      4 5 4 1 5 1 5 1
+      5 4 1 4 1 5 1 5
+      5 1 1 5 4 1 5 4
+      1 5 5 1 1 4 4 5
+      1 5 1 5 4 5 4 1
+      5 1 5 1 5 4 1 4
+    nonzero selected-kernel vector: [4, 3, 5, 2, 6, 1, 0, 0]
+  [OK ] c in ker H_X
+    c = [4, 3, 5, 2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 6)
+    c[I] = [4, 3, 5, 2, 6, 1, 0, 0]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 4; w_H(c) = 1; floor(d0/2) >= 2; |I| = 8
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #9: m1 structured a=1+i,b=1+j  q=11, d0=4, w_H=1, |I|=8, rank=6, |I|<d0=False
+    A[0,0] = [1, 0, 1, 0, 0, 0, 0, 0]
+    B[0,0] = [1, 0, 0, 0, 1, 0, 0, 0]
+    I = [0, 1, 2, 3, 4, 5, 6, 7]
+    selected matrix H_X[:,I] (8x8 mod 11):
+      1 0 1 0 0 0 0 0
+      0 1 0 1 0 0 0 0
+      0 1 1 0 0 0 0 0
+      1 0 0 1 0 0 0 0
+      0 0 0 0 1 0 1 0
+      0 0 0 0 0 1 0 1
+      0 0 0 0 0 1 1 0
+      0 0 0 0 1 0 0 1
+    nonzero selected-kernel vector: [10, 10, 1, 1, 0, 0, 0, 0]
+  [OK ] c in ker H_X
+    c = [10, 10, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 4)
+    c[I] = [10, 10, 1, 1, 0, 0, 0, 0]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 4; w_H(c) = 1; floor(d0/2) >= 2; |I| = 8
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #10: m1 random #1  q=11, d0=5, w_H=1, |I|=8, rank=7, |I|<d0=False
+    A[0,0] = [4, 5, 4, 8, 9, 1, 6, 1]
+    B[0,0] = [10, 10, 9, 8, 6, 3, 6, 4]
+    I = [0, 1, 2, 3, 4, 5, 6, 7]
+    selected matrix H_X[:,I] (8x8 mod 11):
+      4 5 4 8 9 1 6 1
+      5 4 8 4 1 9 1 6
+      8 4 4 5 6 1 1 9
+      4 8 5 4 1 6 9 1
+      1 9 1 6 4 5 4 8
+      9 1 6 1 5 4 8 4
+      1 6 9 1 8 4 4 5
+      6 1 1 9 4 8 5 4
+    nonzero selected-kernel vector: [10, 10, 1, 1, 10, 10, 1, 1]
+  [OK ] c in ker H_X
+    c = [10, 10, 1, 1, 10, 10, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 8)
+    c[I] = [10, 10, 1, 1, 10, 10, 1, 1]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 5; w_H(c) = 1; floor(d0/2) >= 2; |I| = 8
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #11: m1 random #2  q=11, d0=6, w_H=1, |I|=8, rank=7, |I|<d0=False
+    A[0,0] = [5, 8, 10, 5, 0, 8, 2, 8]
+    B[0,0] = [6, 9, 0, 5, 0, 9, 2, 6]
+    I = [0, 1, 2, 3, 4, 5, 6, 7]
+    selected matrix H_X[:,I] (8x8 mod 11):
+      5 8 10 5 0 8 2 8
+      8 5 5 10 8 0 8 2
+      5 10 5 8 2 8 8 0
+      10 5 8 5 8 2 0 8
+      8 0 8 2 5 8 10 5
+      0 8 2 8 8 5 5 10
+      8 2 0 8 5 10 5 8
+      2 8 8 0 10 5 8 5
+    nonzero selected-kernel vector: [1, 1, 10, 10, 10, 10, 1, 1]
+  [OK ] c in ker H_X
+    c = [1, 1, 10, 10, 10, 10, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 8)
+    c[I] = [1, 1, 10, 10, 10, 10, 1, 1]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = 6; w_H(c) = 1; floor(d0/2) >= 3; |I| = 8
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+  [OK ] weight-counting precondition |I| < d0 is FALSE (expected)
+
+  COUNTEREXAMPLE #12: m(2,1) random q=5  q=5, d0=None, w_H=1, |I|=8, rank=7, |I|<d0=False
+    A[0,0] = [3, 0, 0, 0, 0, 4, 0, 4]
+    B[0,0] = [4, 0, 1, 2, 0, 1, 4, 0]
+    I = [0, 1, 2, 3, 4, 5, 6, 7]
+    selected matrix H_X[:,I] (16x8 mod 5):
+      3 0 0 0 0 4 0 4
+      0 3 0 0 4 0 4 0
+      0 0 3 0 0 4 4 0
+      0 0 0 3 4 0 0 4
+      4 0 4 0 3 0 0 0
+      0 4 0 4 0 3 0 0
+      4 0 0 4 0 0 3 0
+      0 4 4 0 0 0 0 3
+      1 0 1 0 4 3 0 0
+      0 1 0 1 3 4 0 0
+      0 1 1 0 0 0 3 4
+      1 0 0 1 0 0 4 3
+      3 4 0 0 1 0 1 0
+      4 3 0 0 0 1 0 1
+      0 0 4 3 0 1 1 0
+      0 0 3 4 1 0 0 1
+    nonzero selected-kernel vector: [4, 4, 4, 4, 1, 1, 1, 1]
+  [OK ] c in ker H_X
+    c = [4, 4, 4, 4, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  (weight 8)
+    c[I] = [4, 4, 4, 4, 1, 1, 1, 1]
+    c[I] in rowspace(H_Z[:,I])? -> check below; H_Z[:,I] c[I] = 0 ? False
+    d0 = >cap (>= 5); w_H(c) = 1; floor(d0/2) >= 2; |I| = 8
+  [OK ] admissible: 0 < w_H(c) < floor(d0/2) (using d0 >= d0v)
+  [OK ] rank(H_X[:,I]) < |I| (criterion fails)
+
+========================================================================
+PART D — independent tensor-complex verification (rectangular Lemma 3.7)
+========================================================================
+    q=5 (n,m,n',m')=(2,3,2,3): dims_ok=True, rank d1=64/96, rank d2=32, d1@d2=0: True, k=dim H_1=0, semisimple=True, full-col-rank=True -> H1=0 HOLDS
+    q=5 (n,m,n',m')=(2,3,2,3): dims_ok=True, rank d1=64/96, rank d2=32, d1@d2=0: True, k=dim H_1=0, semisimple=True, full-col-rank=True -> H1=0 HOLDS
+    q=5 (n,m,n',m')=(3,3,2,3): dims_ok=True, rank d1=72/120, rank d2=48, d1@d2=0: True, k=dim H_1=0, semisimple=True, full-col-rank=True -> H1=0 HOLDS
+    q=7 (n,m,n',m')=(2,3,2,3): dims_ok=True, rank d1=64/96, rank d2=32, d1@d2=0: True, k=dim H_1=0, semisimple=True, full-col-rank=True -> H1=0 HOLDS
+    q=7 (n,m,n',m')=(2,3,2,3): dims_ok=True, rank d1=64/96, rank d2=32, d1@d2=0: True, k=dim H_1=0, semisimple=True, full-col-rank=True -> H1=0 HOLDS
+    q=7 (n,m,n',m')=(3,3,2,3): dims_ok=True, rank d1=72/120, rank d2=48, d1@d2=0: True, k=dim H_1=0, semisimple=True, full-col-rank=True -> H1=0 HOLDS
+    q=11 (n,m,n',m')=(2,3,2,3): dims_ok=True, rank d1=64/96, rank d2=32, d1@d2=0: True, k=dim H_1=0, semisimple=True, full-col-rank=True -> H1=0 HOLDS
+    q=11 (n,m,n',m')=(2,3,2,3): dims_ok=True, rank d1=64/96, rank d2=32, d1@d2=0: True, k=dim H_1=0, semisimple=True, full-col-rank=True -> H1=0 HOLDS
+    q=11 (n,m,n',m')=(3,3,2,3): dims_ok=True, rank d1=72/120, rank d2=48, d1@d2=0: True, k=dim H_1=0, semisimple=True, full-col-rank=True -> H1=0 HOLDS
+  [OK ] Part D: dims, d1@d2=0 and Kunneth k=0 on fresh instances (q=5,7,11)
+  [OK ] Part D: HX == d1 = [A_nat, -B_nat] (Def 2.10 orientation)
+  [OK ] Part D: HZ == d2^T = [B_nat^T, A_nat^T] (Def 2.10 orientation)
+  [OK ] Part D: rank HZ == rank d2 (transpose rank equality)
+  [OK ] Part D: k = dim LP = 0 = dim H_1 = 0 (full col rank instance)
+  [OK ] Part D: hypotheses — F_5[G] semisimple (char 5 does not divide 8)
+
+========================================================================
+T15 AUDIT DONE — 0 FAIL(s); 12 counterexample(s)
+========================================================================

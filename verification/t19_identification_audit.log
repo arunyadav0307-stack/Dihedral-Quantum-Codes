@@ -1,0 +1,215 @@
+========================================================================
+PART A -- matrix dimensions over F_q[G_AB] and F_q
+========================================================================
+Setup: G_AB = Z, |Z| = 2, l_A = [G_A:Z] = 2, l_B = [G_B:Z] = 2;
+A in Mat_{mA}(F_q[G_A]), B in Mat_{mB}(F_q[G_B]) (Thm 3.8 statement).
+Each F_q[G_AB]-entry expands to |G_AB| = 2 F_q scalars.
+
+Over F_q[G_AB] (rows x cols):
+  #A = [L_{G_AB}(a_ij)^T]        : (mA*lA) x (mA*lA)
+  B# = [R_{G_AB}(b_ij)]          : (mB*lB) x (mB*lB)
+  bold A = #A (x) I_{lB}         : (mA*lA*lB) x (mA*lA*lB)
+  bold B = I_{lA} (x) B#         : (lA*mB*lB) x (lA*mB*lB)
+  HX = [boldA (x) I_mB, -I_mA (x) boldB]
+       rows = mA*lA*lB*mB ; cols = 2*mA*lA*lB*mB   (square n=m)
+  HZ = [I_nA (x) boldB, boldA (x) I_nB]   (dims; entries see Part B)
+       rows = nA*lA*mB*lB = mA*lA*lB*mB (square) ; cols = same as HX
+
+Over F_q (multiply both dimensions by |G_AB| = 2):
+  #A, B# : (2*mA*lA)^2 , (2*mB*lB)^2   -> mA=mB=1: 4x4 each
+  boldA  : (2*mA*lA*lB)^2              -> mA=1: 8x8
+  boldB  : (2*lA*mB*lB)^2              -> mB=1: 8x8
+  HX, HZ : rows 2*mA*lA*lB*mB = |G|*mA*mB = 8*mA*mB
+           cols 4*mA*lA*lB*mB = 2*|G|*mA*mB = 16*mA*mB
+           -> mA=mB=1: 8 x 16  (matches Def 2.10 / Task 17)
+
+l_A, l_B factors are NOT omitable: boldA carries I_{lB} (the free
+G_B-coset slot of the A-columns), boldB carries I_{lA} (the free
+G_A-coset slot of the B-columns); dropping them halves the rows.
+(see Parts B/C for the entrywise proofs)
+
+========================================================================
+PART B -- exact restricted physical matrices + permutation maps
+========================================================================
+
+In-regime instance (seed 1900): q=5
+  a (support in G_A idx {0,1,2,3}): [3, 1, 0, 3, 0, 0, 0, 0]
+  b (support in G_B idx {0,1,4,5}): [2, 3, 0, 0, 3, 2, 0, 0]
+  [OK ] B: a in F_q[G_A] (Thm 3.8 regime)
+  [OK ] B: b in F_q[G_B]
+  [OK ] B: proof-form HX (full) == Def 2.10 HX entrywise
+  [OK ] B: Def-faithful HZ rewrite == Def 2.10 HZ entrywise
+  PDF-displayed HZ (minus, no transposes) vs Def 2.10: 48 of 128 entries differ
+  Def-faithful rewrite (transposes, no minus): 0 differences
+  -> the proof's displayed FULL HZ line does NOT reproduce
+     Definition 2.10's HZ (spurious '-', missing transposes);
+     classification: TYPOGRAPHICAL (the reduced line HZ[I] on
+     the same page DOES carry the transposes).
+
+  Permutation maps used (all bijective; entrywise equality proved above):
+  g <-> (pa, qa, h) via g = i^{pa} j^{qa} h  (ABH decomposition).
+  Shifted Z-coordinate (entrywise-critical): hhat = (h + qa*pa) mod 2,
+  because the A-part of g is i^{pa} z^{hhat} (j^{qa} conjugates i past z):
+  A-block entries = #A_Z[(pa,hhat),(pa',hhat')] with d = hhat'-hhat;
+  B-block entries carry no shift (pa=pa' forced -> hhat'-hhat = h-h').
+  HX rows : physical (i, s, g)  <->  F_q[Z]-kron ((i,pa), qa, s) + h-slot
+  HX cols A: physical (j, s, g) <->  ((j,pa), qa, s) + h
+  HX cols B: physical (i, t, g) <->  (i, pa, (t, qb)) + h   [offset 8*mA*mB]
+  HZ rows : physical (j, s, g)  <->  (j, pa, (s, qb)) + h
+            (block2 of HZ: (j,pa,qa) + t-slot, same image)
+  HZ cols  : same as HX cols.
+  F_q index = (kron index)*2 + (0 if h=1 else 1);  F_q[Z]-entry a+bz expands
+  to [[a,b],[b,a]] (multiplication by a+bz in basis {1,z}).
+  [OK ] B: corrected HX[:,I] == physical (IA full, IB empty)
+  [OK ] B: corrected HZ[:,I] == physical (IA full, IB empty)
+  [OK ] B: corrected HX[:,I] == physical (IA empty, IB full)
+  [OK ] B: corrected HZ[:,I] == physical (IA empty, IB full)
+  [OK ] B: corrected HX[:,I] == physical (IA full, IB full)
+  [OK ] B: corrected HZ[:,I] == physical (IA full, IB full)
+  [OK ] B: corrected HX[:,I] == physical (IA partial, IB partial)
+  [OK ] B: corrected HZ[:,I] == physical (IA partial, IB partial)
+
+  Paper's displayed reduced formulas (PDF p.12) on this instance:
+    IA full, IB empty: HX[disp] rows 2/2 cols 2 (F_q: 4x4) | HZ[disp] blocks 0x4 + 0x0 -> STACKABLE | physical (8, 8)
+    IA empty, IB full: HX[disp] rows 2/2 cols 2 (F_q: 4x4) | HZ[disp] blocks 0x0 + 0x4 -> STACKABLE | physical (8, 8)
+    IA full, IB full: HX[disp] rows 2/2 cols 4 (F_q: 4x8) | HZ[disp] blocks 4x4 + 4x4 -> STACKABLE | physical (8, 16)
+    IA partial, IB partial: HX[disp] rows 2/2 cols 2 (F_q: 4x4) | HZ[disp] blocks 1x2 + 1x2 -> STACKABLE | physical (8, 8)
+
+========================================================================
+PART C -- displayed formulas vs Part B
+========================================================================
+Dimensional check (m=1, |IA|=2, IB=empty; general in parentheses):
+  displayed HX[disp] over F_q[Z]: rows mA*lA*mB = 2   (correct: mA*lA*lB*mB = 4)
+                                 cols |IA|*mB = 2    (correct: |IA|*lB*mB = 4)
+  displayed HZ[disp]: block1 rows |IA|*(mB lB) = 4, block2 rows |IA|*|IB| = 0
+                                 -> ILL-FORMED for one-sided I (row mismatch)
+  displayed cols(HX[disp]) = |IA| mB + mA |IB|  vs  cols(HZ[disp]) =
+                                 |IA| mB lB + mA lA |IB|  -> UNEQUAL unless
+                                 l_A = l_B = 1; C(HX[disp]) = C(HZ[disp])^perp
+                                 is dimensionally impossible as displayed.
+Findings:
+ (1) HX[𝓘] is missing I_{l_B} in block 1 and I_{l_A} in block 2.
+     Classification: TYPOGRAPHICAL OMISSION --
+     proof: adding both factors (a) reproduces the physical column
+     restriction entrywise under the stated permutation (Part B
+     checks, 4/4 cases), and (b) equals the reduced LP's checks with
+     the correct Def 2.10 dimensions (rows mA lA lB mB), and (c) the
+     full HX line directly above on the same page HAS these factors.
+ (2) HZ[𝓘] as displayed IS the reduced LP's HZ (Def 2.10 applied to
+     (#A[IA], B#[IB]) -- correct as that object -- but it is NOT the
+     column restriction HZ[:,I]: rows |IA||IB| vs full rows, ill-formed
+     for one-sided I, and entrywise different unless IA, IB are both
+     the FULL index sets.  The bridge needs rowspace(HZ[𝓘]) =
+     rowspace(HZ[:,I]) for the zero-extension step -- unstated and
+     FALSE in general.  Classification: GENUINE GAP (not a typo).
+ (3) The full HZ line (minus, no transposes) does not reproduce
+     Def 2.10 (numerically d_paper > 0 above): TYPOGRAPHICAL in the
+     full line; the reduced HZ[𝓘] line does carry the transposes.
+
+========================================================================
+PART D -- the six Task 18 examples, corrected matrices
+========================================================================
+
+--- q5-rand4#0 (q=5) ---
+    regime: a in F_q[G_A] = False; b in F_q[G_B] = False -> OUT OF Thm 3.8 regime
+    dims: corrected HX (8, 8), HZ (8, 8); physical HX (8, 8), HZ (8, 8) (dims MATCH)
+    entrywise corrected vs physical: HX diffs=32, HZ diffs=32 -> identification FAILS
+    membership c[I] in rowspace: PHYSICAL = False (ranks 6 vs 7); corrected-reduced = True
+    corrected HX^red: rank 8/8, dim ker = 0 -> Lemma 3.7 hypothesis HOLDS; ker = rowspace(HZ^red): True
+    verdict: NOT a counterexample to Thm 3.8 (out of regime); counterexample to the bridge's IDENTIFICATION step extended to arbitrary F_q[Q8] coefficients
+
+--- q5-rand4#1 (q=5) ---
+    regime: a in F_q[G_A] = False; b in F_q[G_B] = False -> OUT OF Thm 3.8 regime
+    dims: corrected HX (8, 8), HZ (8, 8); physical HX (8, 8), HZ (8, 8) (dims MATCH)
+    entrywise corrected vs physical: HX diffs=32, HZ diffs=32 -> identification FAILS
+    membership c[I] in rowspace: PHYSICAL = False (ranks 7 vs 8); corrected-reduced = True
+    corrected HX^red: rank 8/8, dim ker = 0 -> Lemma 3.7 hypothesis HOLDS; ker = rowspace(HZ^red): True
+    verdict: NOT a counterexample to Thm 3.8 (out of regime); counterexample to the bridge's IDENTIFICATION step extended to arbitrary F_q[Q8] coefficients
+
+--- q5-rand4#2 (q=5) ---
+    regime: a in F_q[G_A] = False; b in F_q[G_B] = False -> OUT OF Thm 3.8 regime
+    dims: corrected HX (8, 8), HZ (8, 8); physical HX (8, 8), HZ (8, 8) (dims MATCH)
+    entrywise corrected vs physical: HX diffs=32, HZ diffs=32 -> identification FAILS
+    membership c[I] in rowspace: PHYSICAL = False (ranks 7 vs 8); corrected-reduced = True
+    corrected HX^red: rank 8/8, dim ker = 0 -> Lemma 3.7 hypothesis HOLDS; ker = rowspace(HZ^red): True
+    verdict: NOT a counterexample to Thm 3.8 (out of regime); counterexample to the bridge's IDENTIFICATION step extended to arbitrary F_q[Q8] coefficients
+
+--- q7-rand3#0 (q=7) ---
+    regime: a in F_q[G_A] = False; b in F_q[G_B] = False -> OUT OF Thm 3.8 regime
+    dims: corrected HX (8, 8), HZ (8, 8); physical HX (8, 8), HZ (8, 8) (dims MATCH)
+    entrywise corrected vs physical: HX diffs=32, HZ diffs=24 -> identification FAILS
+    membership c[I] in rowspace: PHYSICAL = False (ranks 5 vs 6); corrected-reduced = False
+    corrected HX^red: rank 8/8, dim ker = 0 -> Lemma 3.7 hypothesis HOLDS; ker = rowspace(HZ^red): True
+    verdict: NOT a counterexample to Thm 3.8 (out of regime); counterexample to the bridge's IDENTIFICATION step extended to arbitrary F_q[Q8] coefficients
+
+--- q7-rand3#1 (q=7) ---
+    regime: a in F_q[G_A] = False; b in F_q[G_B] = False -> OUT OF Thm 3.8 regime
+    dims: corrected HX (8, 8), HZ (8, 8); physical HX (8, 8), HZ (8, 8) (dims MATCH)
+    entrywise corrected vs physical: HX diffs=32, HZ diffs=24 -> identification FAILS
+    membership c[I] in rowspace: PHYSICAL = False (ranks 5 vs 6); corrected-reduced = False
+    corrected HX^red: rank 8/8, dim ker = 0 -> Lemma 3.7 hypothesis HOLDS; ker = rowspace(HZ^red): True
+    verdict: NOT a counterexample to Thm 3.8 (out of regime); counterexample to the bridge's IDENTIFICATION step extended to arbitrary F_q[Q8] coefficients
+
+--- q7-rand3#2 (q=7) ---
+    regime: a in F_q[G_A] = False; b in F_q[G_B] = False -> OUT OF Thm 3.8 regime
+    dims: corrected HX (8, 8), HZ (8, 8); physical HX (8, 8), HZ (8, 8) (dims MATCH)
+    entrywise corrected vs physical: HX diffs=32, HZ diffs=24 -> identification FAILS
+    membership c[I] in rowspace: PHYSICAL = False (ranks 5 vs 6); corrected-reduced = False
+    corrected HX^red: rank 8/8, dim ker = 0 -> Lemma 3.7 hypothesis HOLDS; ker = rowspace(HZ^red): True
+    verdict: NOT a counterexample to Thm 3.8 (out of regime); counterexample to the bridge's IDENTIFICATION step extended to arbitrary F_q[Q8] coefficients
+  [OK ] D: all six are OUT of Thm 3.8's regime (a or b not in subgroup algebra)
+
+========================================================================
+PART E -- general theorem-level conclusions (5 verdicts)
+========================================================================
+E1. Original displayed reduced formulas: INCORRECT as printed.
+    HX[𝓘] lacks I_{l_B} (block 1) and I_{l_A} (block 2) -- typographical
+    omission (proved: with them added = physical restriction entrywise and
+    = correctly-dim'd reduced LP; the full line above has them).
+    HZ[𝓘] is the reduced LP's HZ (correct object) but is NOT HZ[:,I]
+    (rows |IA||IB| vs full rows; ill-formed for one-sided I) -- the
+    identification needed by the zero-extension step is unstated and false
+    in general: GENUINE GAP.  The full HZ line (spurious '-', missing
+    transposes) does not reproduce Def 2.10: typographical.
+
+E2. Corrected restricted-matrix formula: PROVED for coefficients in the
+    theorem's regime (a in F_q[G_A], b in F_q[G_B]).
+    Analytic proof: L(a)[g',g] = a_{g'g^{-1}} is nonzero only if
+    qa(g') = qa(g) (j-parity of g'g^{-1} = qa'-qa mod 2) -- hence L(a) is
+    the G_A Z-map tensored with delta on the free l_B slot; likewise R(b)
+    with the free l_A slot.  Under g <-> (pa,qa,h) this gives entrywise
+    HX = [(#A (x) I_lB) (x) I_mB, -I_mA (x) (I_lA (x) B#)] and the column
+    restrictions with the l-factors, up to the explicit permutations of
+    Part B.  FINITE VERIFICATION: in-regime instance, 4/4 index sets
+    entrywise exact (Part B checks).  For arbitrary F_q[Q8] coefficients
+    the formula is FALSE (a with support off G_A breaks the delta
+    structure) -- witness: the six Task 18 examples (entrywise fail).
+
+E3. Task 18 six examples: NEITHER counterexamples to the theorem NOR to
+    the (corrected, in-regime) proof bridge.  They are out of regime
+    (a, b not in F_q[G_A], F_q[G_B]); they ARE counterexamples to the
+    bridge's identification step if it is extended to arbitrary F_q[Q8]
+    coefficients (entrywise failure above), and they exposed the
+    displayed-formula defects (E1).  The theorem's required implication
+    was never tested in-regime by them.
+
+E4. Rectangular Lemma 3.7: VALID (abelian F_q[G_AB], semisimple) and
+    APPLICABLE to the corrected reduced matrices where dim C = 0; it is
+    neither refuted nor the failure point.  For the six, the corrected
+    reduced HX^red has dim ker = 0 (checks above) so the lemma applies
+    there too -- the bridge fails upstream at identification (out of
+    regime) and at the classical-fact bound (|I_mu| <= w_H(c) is false
+    here: |I_A| = 2 > w_H = 1, correct bound carries an l_A factor ->
+    T11's gap, confirmed on PDF p.12).
+
+E5. General Q8 distance bound D >= floor(d_0/|G_AB|): UNRESOLVED.
+    The statement was not contradicted (T17: D(LP) >= bound everywhere);
+    the proof's bridge is broken as displayed (E1), repaired for the
+    theorem's regime at the identification level (E2), but the
+    classical-fact column bound still has the l-factor gap and the six
+    examples do not probe the in-regime bridge.  Analytic parts (E1-E2
+    identification) separated from finite computation throughout.
+
+========================================================================
+=== SUMMARY: 13 OK, 0 FAIL ===
+T19 DONE

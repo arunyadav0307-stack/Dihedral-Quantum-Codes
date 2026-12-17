@@ -1,0 +1,301 @@
+========================================================================
+PART A -- constructing eligible instances (w_H scalar, regime
+          w_H(c) < floor(d0/2))
+========================================================================
+
+-- A1: exhaustive m=1 landscape, q = 3 (81 x 81 = 6561 pairs) --
+  possible factor distances (m=1, in-regime, q=3): [2, 4, None]   (None = trivial code = infinity)
+  d0 histogram over all 6400 pairs: {2: 2304, 4: 3072, None: 1024}
+  pairs with finite d0 >= 6: 0; pairs with d0 = infinity (both factor codes trivial): 1024
+  [OK ] A1: exhaustive q=3 m=1: NO pair has finite d0 >= 6 (structural for m=1)  (found 0)
+  [OK ] A1: q=3 m=1 factor distances lie in {1,2,4} union {infinity}  ([2, 4, None])
+  [OK ] A1: independent cross-check -- ker_min_weight d0 == T17 theorem_d0 on 60 random q=3 pairs
+
+-- A2: exhaustive m=1 landscape, q = 5 (625 x 625 = 390625 pairs) --
+  possible factor distances (m=1, in-regime, q=5): [2, 3, 4, None]
+  d0 histogram: {2: 57600, 3: 69632, 4: 196608, None: 65536}
+  finite d0 >= 6: 0; d0 = infinity: 65536 (units: 256 in G_A, 256 in G_B)
+  [OK ] A2: exhaustive q=5 m=1: NO pair has finite d0 >= 6  (found 0)
+  [OK ] A2: q=5 m=1 factor distances lie in {1,2,3,4} union {infinity} (3 occurs because -1 = 2^2 is a square mod 5: singular rank-1 M2-parts give weight-3 annihilator vectors)  ([2, 3, 4, None])
+  [OK ] A2b: q=5 m=1 maximum FINITE factor distance is 4 (structural: still no finite d0 >= 6 at m=1)  (max finite = 4)
+
+-- A3: low-weight kernel vectors on eligible m=1 pairs (d0 = infinity; any w is in regime) --
+  q=3: both-unit pairs searched: 1024; w=1 found: 0; w=2 found: 64; no c of weight <= 5: 0
+  q=5: both-unit pairs sampled: 220
+  [OK ] A3: weight-1 kernel vectors: NONE anywhere (no zero columns of HX)  (searched 1244 pairs)
+  [OK ] A3: weight-2 kernel vectors DO occur on m=1 eligible pairs (d0 = infinity): cross-block proportional columns whose supports are equal SUBSETS of cosets -- delta-type units have singleton supports (earlier coset obstruction retracted; each found pair rechecked below: HX c = 0, scalar weight 2)  (w2_found=64 of 1244 pairs)
+
+-- A4: targeted search for FINITE d0 >= 6 --
+  (A4r) examined 76 random/structured instances; finite d0 < 6: 58; d0-histogram: {4: 47, 3: 2, 8: 5, 6: 3, 2: 9}
+        no in-regime c within the searched cap so far: 18 (d0 = infinity: 10)
+  (A4b) crafted m=2: det(A) = 1 - e_psi -> d(A) finite >= 6,
+        B random with trivial code -> d0 = d(A); c search to
+        the regime cap w < floor(d0/2).
+    psi=0: det verified = 1 - e_0; d(A)=8, d(A^T)=4, dim ker expand(A)=2; independent theorem_d0 cross-check d0=4
+  [OK ] A4b: crafted m=2 psi=0: d(A) = 8 (single-place theory) and theorem_d0 cross-check agrees  (d(A)=8, d(A^T)=4, theorem_d0=4)
+    psi=1: det verified = 1 - e_1; d(A)=8, d(A^T)=8, dim ker expand(A)=2; independent theorem_d0 cross-check d0=8
+  [OK ] A4b: crafted m=2 psi=1: d(A) = 8 (single-place theory) and theorem_d0 cross-check agrees  (d(A)=8, d(A^T)=8, theorem_d0=8)
+    psi=2: det verified = 1 - e_2; d(A)=8, d(A^T)=4, dim ker expand(A)=2; independent theorem_d0 cross-check d0=4
+  [OK ] A4b: crafted m=2 psi=2: d(A) = 8 (single-place theory) and theorem_d0 cross-check agrees  (d(A)=8, d(A^T)=4, theorem_d0=4)
+    psi=3: det verified = 1 - e_3; d(A)=8, d(A^T)=8, dim ker expand(A)=2; independent theorem_d0 cross-check d0=8
+  [OK ] A4b: crafted m=2 psi=3: d(A) = 8 (single-place theory) and theorem_d0 cross-check agrees  (d(A)=8, d(A^T)=8, theorem_d0=8)
+  (A4c) crafted m=3: det(A) = 1 - e_psi (same single-place
+        argument, three components) -> d(A) in {8, 12};
+        B trivial; c search to w <= 3 (regime allows more).
+    psi=0: d(A)=12, d(A^T)=12, dim ker expand(A)=2
+  [OK ] A4c: crafted m=3 psi=0: d(A) in {8,12} (single-place theory, dim ker = 2)  (d(A)=12, d(A^T)=12, dim=2)
+    psi=1: d(A)=12, d(A^T)=4, dim ker expand(A)=2
+  [OK ] A4c: crafted m=3 psi=1: d(A) in {8,12} (single-place theory, dim ker = 2)  (d(A)=12, d(A^T)=4, dim=2)
+  finite d0 >= 6 instances CONSTRUCTED: 11 (d0 values: [6, 8, 12])
+  eligible WITH in-regime low-weight c: 0 (finite d0: 0, d0 = infinity: 0); no in-regime c within cap: 21 (d0 = infinity: 10, finite d0: 11)
+  no-c diagnostics (tag, d0, searched cap, dim ker HX):
+    m2-random-5: d0=None, cap=4, dim ker=32 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    m2-random-7: d0=None, cap=4, dim ker=32 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    m2-random-25: d0=None, cap=4, dim ker=32 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    m2-random-28: d0=8, cap=3, dim ker=33 -> min weight > 3 = full in-regime max (w <= 3): NO in-regime c exists for this instance -- exhaustively verified
+    m2-random-29: d0=6, cap=2, dim ker=33 -> min weight > 2 = full in-regime max (w <= 2): NO in-regime c exists for this instance -- exhaustively verified
+    m2-sym-4: d0=8, cap=3, dim ker=32 -> min weight > 3 = full in-regime max (w <= 3): NO in-regime c exists for this instance -- exhaustively verified
+    m2-sym-7: d0=6, cap=2, dim ker=32 -> min weight > 2 = full in-regime max (w <= 2): NO in-regime c exists for this instance -- exhaustively verified
+    mixed-1x2-0: d0=None, cap=4, dim ker=16 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    mixed-1x2-3: d0=None, cap=4, dim ker=16 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    mixed-1x2-4: d0=None, cap=4, dim ker=16 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    mixed-1x2-7: d0=None, cap=4, dim ker=16 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    mixed-1x2-11: d0=None, cap=4, dim ker=16 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    mixed-1x2-14: d0=6, cap=2, dim ker=16 -> min weight > 2 = full in-regime max (w <= 2): NO in-regime c exists for this instance -- exhaustively verified
+    mixed-1x2-16: d0=8, cap=3, dim ker=16 -> min weight > 3 = full in-regime max (w <= 3): NO in-regime c exists for this instance -- exhaustively verified
+    mixed-1x2-17: d0=8, cap=3, dim ker=16 -> min weight > 3 = full in-regime max (w <= 3): NO in-regime c exists for this instance -- exhaustively verified
+    mixed-1x2-19: d0=8, cap=3, dim ker=16 -> min weight > 3 = full in-regime max (w <= 3): NO in-regime c exists for this instance -- exhaustively verified
+    mixed-1x2-22: d0=None, cap=4, dim ker=16 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    mixed-1x2-23: d0=None, cap=4, dim ker=16 -> min weight > 4 (heavier c IS in regime: d0 = infinity; not searched beyond cap for cost)
+    m2-place-psi1: d0=8, cap=3, dim ker=32 -> min weight > 3 = full in-regime max (w <= 3): NO in-regime c exists for this instance -- exhaustively verified
+    m2-place-psi3: d0=8, cap=3, dim ker=32 -> min weight > 3 = full in-regime max (w <= 3): NO in-regime c exists for this instance -- exhaustively verified
+    m3-place-psi0: d0=12, cap=3, dim ker=72 -> min weight > 3; regime allows w <= 5 but only w <= 3 exhaustively searched (partial search range, see S6)
+  [OK ] A4: finite d0 >= 6 instances were CONSTRUCTED (targeted det = 1 - e_psi single-place construction, m=2 and m=3)  ([('m2-random-28', 8), ('m2-random-29', 6), ('m2-sym-4', 8), ('m2-sym-7', 6), ('mixed-1x2-14', 6), ('mixed-1x2-16', 8), ('mixed-1x2-17', 8), ('mixed-1x2-19', 8), ('m2-place-psi1', 8), ('m2-place-psi3', 8), ('m3-place-psi0', 12)])
+  [OK ] A4: every recorded finite-d0 instance satisfies the strict regime inequality (independent scalar-weight check)  ([])
+  NOTE: finite d0 >= 6 instances with NO in-regime kernel vector
+        (w < floor(d0/2) not achievable within the searched cap)
+        are counted as class 4 material: 21 (structural analysis in Part C).
+
+  independent checks on every recorded candidate:
+    q3-exhaustive-units: support-ok=True w-recheck=2==2:True d-recheck:True HXc=0:True -> True
+    q3-exhaustive-units: support-ok=True w-recheck=2==2:True d-recheck:True HXc=0:True -> True
+    q3-exhaustive-units: support-ok=True w-recheck=2==2:True d-recheck:True HXc=0:True -> True
+    q3-exhaustive-units: support-ok=True w-recheck=2==2:True d-recheck:True HXc=0:True -> True
+    q3-exhaustive-units: support-ok=True w-recheck=2==2:True d-recheck:True HXc=0:True -> True
+    q3-exhaustive-units: support-ok=True w-recheck=4==4:True d-recheck:True HXc=0:True -> True
+    q3-exhaustive-units: support-ok=True w-recheck=4==4:True d-recheck:True HXc=0:True -> True
+    q3-exhaustive-units: support-ok=True w-recheck=2==2:True d-recheck:True HXc=0:True -> True
+    q5-sample-units: support-ok=True w-recheck=4==4:True d-recheck:True HXc=0:True -> True
+    q5-sample-units: support-ok=True w-recheck=4==4:True d-recheck:True HXc=0:True -> True
+    q5-sample-units: support-ok=True w-recheck=4==4:True d-recheck:True HXc=0:True -> True
+    q5-sample-units: support-ok=True w-recheck=4==4:True d-recheck:True HXc=0:True -> True
+    q5-sample-units: support-ok=True w-recheck=4==4:True d-recheck:True HXc=0:True -> True
+    q5-sample-units: support-ok=True w-recheck=4==4:True d-recheck:True HXc=0:True -> True
+  [OK ] A: every recorded candidate passes independent rechecks (support in subgroup algebras, scalar weight, factor distances, H_X c = 0)
+
+========================================================================
+PART B -- the critical implication on every eligible instance
+========================================================================
+  q3-exhaustive-units (q=3, m=(1,1), d0=None, floor=infinity, w=2, |I|=8, IA=[(0, 0)], IB=[(0, 1)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q3-exhaustive-units (q=3, m=(1,1), d0=None, floor=infinity, w=2, |I|=8, IA=[(0, 0)], IB=[(0, 1)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q3-exhaustive-units (q=3, m=(1,1), d0=None, floor=infinity, w=2, |I|=8, IA=[(0, 0)], IB=[(0, 1)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q3-exhaustive-units (q=3, m=(1,1), d0=None, floor=infinity, w=2, |I|=8, IA=[(0, 0)], IB=[(0, 1)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q3-exhaustive-units (q=3, m=(1,1), d0=None, floor=infinity, w=2, |I|=8, IA=[(0, 0)], IB=[(0, 0)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q3-exhaustive-units (q=3, m=(1,1), d0=None, floor=infinity, w=4, |I|=8, IA=[(0, 0)], IB=[(0, 1)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q3-exhaustive-units (q=3, m=(1,1), d0=None, floor=infinity, w=4, |I|=8, IA=[(0, 0)], IB=[(0, 1)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q3-exhaustive-units (q=3, m=(1,1), d0=None, floor=infinity, w=2, |I|=8, IA=[(0, 0)], IB=[(0, 0)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q5-sample-units (q=5, m=(1,1), d0=None, floor=infinity, w=4, |I|=8, IA=[(0, 0)], IB=[(0, 0)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q5-sample-units (q=5, m=(1,1), d0=None, floor=infinity, w=4, |I|=8, IA=[(0, 0)], IB=[(0, 0)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q5-sample-units (q=5, m=(1,1), d0=None, floor=infinity, w=4, |I|=8, IA=[(0, 0)], IB=[(0, 0)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q5-sample-units (q=5, m=(1,1), d0=None, floor=infinity, w=4, |I|=8, IA=[(0, 0)], IB=[(0, 0)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q5-sample-units (q=5, m=(1,1), d0=None, floor=infinity, w=4, |I|=8, IA=[(0, 0)], IB=[(0, 0)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  q5-sample-units (q=5, m=(1,1), d0=None, floor=infinity, w=4, |I|=8, IA=[(0, 0)], IB=[(0, 0)]):
+    (1) prem c[I] in ker HX[:,I]        : True
+    (2) c[I] in rowspace HZ[:,I]        : True (rank HZ[:,I]=6, augmented=6)
+    (3) zero-extension c in rowspace HZ : True (rank HZ=8, augmented=8)
+  [OK ] B: premise c[I] in ker HX[:,I] holds for every eligible instance (supp(c) subset I by construction)  (14 instances)
+  eligible instances tested: 14; implication+zero-extension hold: 14; fail: 0
+  [OK ] B: ZERO failures of the restricted membership and the zero-extension step among all tested in-regime instances (measured; a failure would be a class-1 counterexample and would trip this check)  (0 failures of 14)
+
+========================================================================
+PART C -- search strategy and obstruction analysis
+========================================================================
+
+  Strategies used (not random-only):
+  1. Exhaustive m=1 coefficient landscapes: q=3 all 6400 pairs,
+     q=5 all 389376 pairs -- every in-regime A over F_q[G_A] and
+     B over F_q[G_B], exact factor distances by kernel enumeration
+     (cross-checked against T17 theorem_d0).
+  2. Structured coefficients: all m=1 coefficients ARE enumerated
+     (includes u = 1+i+i^2+i^3, 1+z, idempotent-type, units);
+     m=2 structured modes: diag, symmetric, row-duplicate controls.
+  3. Targeted d0 >= 6 search: m=2 random in-regime (40), structured
+     (12), mixed m_A=1/m_B=2 with A a unit (24) -- d0 >= 6 is
+     impossible for m=1 finite distances (see below), so the search
+     moves to the smallest shapes where it can occur.
+  4. Low-weight c search: exact by weight (w=1 zero columns, w=2
+     proportional column pairs, w=3..5 dependent sets), never
+     block-weight.
+
+  Structural obstructions established (not search-range artifacts):
+  (S1) w = 1 is impossible in general: every column of HX is nonzero
+       (Lreg/Rreg of nonzero in-regime entries), verified on all
+       1326 instances searched.
+  (S2) m=1 FINITE d0 >= 6 is impossible: exhaustive for q=3 and q=5
+       (0 pairs) and structurally: for a in F_q[G_A] the Q8-block
+       decomposition (two linear-character values t, s and the
+       M2-part rho) gives factor distances only in {1,2,4} or
+       infinity when -1 is a non-square (q = 3: ann(a) contains 1+z
+       of weight 2 when t = s = 0, a weight-4 character combination
+       when exactly one of t,s vanishes, and is trivial otherwise),
+       and in {1,2,3,4} or infinity when -1 is a square (q = 5:
+       -1 = 2^2, so rho(a) may be singular with rank 1, giving
+       weight-3 annihilator vectors -- observed: max finite = 4).
+       In both cases every finite m=1 distance is <= 4 < 6.
+  (S3) CORRECTED (earlier coset obstruction RETRACTED): weight-2
+       kernel vectors on eligible m=1 pairs DO occur -- 64
+       found over 1244 both-unit pairs. They are
+       cross-block proportional columns whose supports are equal
+       SUBSETS of cosets: units in F_q[G_A] include all
+       delta-translates (delta_g has every character nonzero), so
+       singleton supports like {i^3} can match a singleton of the
+       B-side after translation. Each found pair rechecked:
+       H_X c = 0 and scalar Hamming weight exactly 2.
+  (S4) d0 = infinity instances (both factor codes trivial) ARE
+       in-regime (w < infinity for every w) and were tested too.
+  (S5) TARGETED finite d0 >= 6 constructions (Part A4b/A4c): choose
+       A over F_q[G_A] with unit-ish entries and det(A) = 1 - e_psi,
+       where e_psi is a character idempotent of G_A -- the
+       determinant then vanishes at EXACTLY ONE character. The
+       expanded kernel is one character place on each Q8 coset, so
+       annihilator vectors are e_psi * z with z in ker of the
+       single-place matrix: all coordinates of z are nonzero (entry
+       columns nonzero), giving scalar weight 4+4 = 8 at m=2 and
+       4+4+4 = 12 at m=3 (or 8 if one 2x2 minor of the place matrix
+       vanishes). Measured: all 4 crafted m=2 instances gave
+       d(A) = 8 (dim ker expand(A) = 2 as predicted); the TRANSPOSE
+       side can carry one-sided annihilator vectors, so
+       d(A^T) in {4, 8} at m=2 and {4, 12} at m=3 -- hence
+       d0 = min(d(A), d(A^T)) = 8 for two of the four m=2 crafts
+       (psi=1, psi=3) and 12 for the m=3 craft psi=0, while the
+       others fell out of regime (d0 = 4). Random instances DID
+       produce finite d0 in {6, 8} (8 of 76: histogram in A4r) --
+       none of them had an in-regime kernel vector (see S6).
+  (S6) STRUCTURAL OBSTRUCTION for a finite-d0 >= 6 instance WITH an
+       in-regime c (explains class 4 rather than search range):
+       w = 1 is impossible (no zero columns of H_X);
+       w = 2 forces two H_X columns to be proportional, which at
+       m >= 2 forces proportional BLOCK columns of A or B (the row
+       sets of A-part and B-part columns cannot coincide: A-columns
+       have s fixed and i free, B-columns have i fixed and s free),
+       and proportional block columns put det in the character
+       radical -> the factor distance collapses to <= 4 -> d0 <= 4,
+       out of regime; at m = 1 cross-block proportionality is
+       possible but m = 1 has no finite d0 >= 6 (S2);
+       w = 3 mixed-support circuits require the values of B-columns
+       to cancel on row blocks where they have no support, forcing
+       either zero block rows/columns (determinant collapse) or
+       cross-subgroup support coincidences of probability about
+       q^-8 -- none occurred in any search. The constructed
+       d0 = 8/12 instances therefore have H_X kernels whose minimal
+       circuits are >= 4 (m=2: regime cap is w <= 3) or structurally
+       blocked (m=3: A-part circuits have size >= d(A) >= 8,
+       B-part is full rank, cross circuits blocked as above), so no
+       in-regime c exists for them (verified exhaustively for the
+       m=2 crafts: w <= 3 fully scanned -> min weight >= 4 > 3).
+       At m=3 the regime allows w <= 5 but only w <= 3 was
+       exhaustively searchable (C(144,4) = 1.7e7 sets ~ 40 min);
+       w = 4,5 are covered by the structural argument above but not
+       by exhaustive search -- partial search range, stated honestly.
+       The d0 = infinity instances without a c of weight <= 4 are a
+       SEARCH-RANGE matter, not structural: their H_X kernels are
+       nontrivial (dim printed in the diagnostics) and any kernel
+       vector is in regime, but finding weight-5+ vectors costs
+       C(64,5) = 7.6e6 sets per instance. d0 = infinity instances
+       with a found c remain the genuinely eligible family tested in
+       Parts A3/B.
+  Search range (for honesty): m=2 in-regime coefficient space has
+  625^4 ~ 1.5e11 matrices per side; we examined 82 of them
+  (random + structured). Failure to find a case in a class below is
+  reported per class.
+
+========================================================================
+PART D -- classification
+========================================================================
+  instance                       q     m       d0   w  floor class  notes
+  q3-exhaustive-units            3 (1, 1)     None   2    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q3-exhaustive-units            3 (1, 1)     None   2    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q3-exhaustive-units            3 (1, 1)     None   2    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q3-exhaustive-units            3 (1, 1)     None   2    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q3-exhaustive-units            3 (1, 1)     None   2    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q3-exhaustive-units            3 (1, 1)     None   4    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q3-exhaustive-units            3 (1, 1)     None   4    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q3-exhaustive-units            3 (1, 1)     None   2    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q5-sample-units                5 (1, 1)     None   4    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q5-sample-units                5 (1, 1)     None   4    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q5-sample-units                5 (1, 1)     None   4    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q5-sample-units                5 (1, 1)     None   4    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q5-sample-units                5 (1, 1)     None   4    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  q5-sample-units                5 (1, 1)     None   4    inf     2  concl=True,zext=True,r1/r2=6/6,rH/rHz=8/8
+  [examined but out-of-regime (finite d0 < 6)]: 61
+  [eligible-type but no low-weight c within cap]: 21
+  class 1 (genuine in-regime counterexample): 0 []
+  class 2 (in-regime, implication holds)    : 14 ['q3-exhaustive-units', 'q3-exhaustive-units', 'q3-exhaustive-units', 'q3-exhaustive-units', 'q3-exhaustive-units', 'q3-exhaustive-units', 'q3-exhaustive-units', 'q3-exhaustive-units', 'q5-sample-units', 'q5-sample-units', 'q5-sample-units', 'q5-sample-units', 'q5-sample-units', 'q5-sample-units']
+  class 3 (out-of-regime examined)          : 61
+  class 4 (eligible shape, no in-regime c)  : 21  -> finite d0 = 8 family: STRUCTURAL (min weight >= 4 > regime cap 3, exhaustively verified); finite d0 = 12: mostly structural (S6) with w=4,5 unsearched; d0 = infinity: SEARCH-RANGE (heavier in-regime c exists, cap-4 search only)
+  [OK ] D: classification is exhaustive and consistent (class1+class2 = tested instances; class3 = out-of-regime examined; class4 = eligible-shape without in-regime c)  (1+2=14/14, 3=61/61, 4=21/21)
+  [OK ] D: every constructed finite-d0 >= 6 instance is accounted for: either tested (class 1/2) or has no in-regime c (class 4) -- none silently dropped  (finite constructed: 11, no-c: 21)
+
+  Verdict:
+  NO genuine in-regime counterexample among the tested
+  eligible instances: every tested c with w_H(c) <
+  floor(d0/2) satisfies both the restricted membership and
+  the zero-extension step.  The implication is NOT proved
+  by this finite evidence; it remains UNRESOLVED with
+  positive in-regime support.
+  The Q8 distance bound is NEITHER proved NOR disproved here:
+  no statement-level counterexample was sought or claimed; only
+  proof-step tests were run, per task scope.
+
+========================================================================
+=== SUMMARY: 21 OK, 0 FAIL ===
+T22 DONE

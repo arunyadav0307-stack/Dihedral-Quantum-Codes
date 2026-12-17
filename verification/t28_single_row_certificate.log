@@ -1,0 +1,157 @@
+========================================================================
+SECTION 0 -- foundations loaded from prior audited scripts
+========================================================================
+  [REPLAY] t17 prefix loaded (0..278); whitelisted names injected
+  [REPLAY] t20 phys_cols, t22 convH/invH/factor_ds, t23 crafts+MITM
+  [REPLAY] t24 function definitions + constants extracted
+
+========================================================================
+SECTION 0 -- T25 prefix loaded (check/tag, def210, crafts, MITM, build_I)
+========================================================================
+
+========================================================================
+PART A -- exact construction specification (from t23 source, not inference)
+========================================================================
+
+  Source of truth: verification/t23_finite_d0_search.py (retrieved, not
+  inferred).  Exact parameterization:
+
+  (A1) Matrices A, B: make_cross_craft(mA, mB, rng, kind) with kind in
+       {'place','two'} and sizes in {(1,3),(3,1),(3,3),(3,2),(2,3)}.
+       Each side is an m x m block over F_5[G_side] (G_A = <i>, G_B = <j>):
+         * place side  = craft_place_side / craft_two_place: column 0 is
+           (delta_e, 0, ..., 0) (single nonzero entry at (0,0)); row 0 is
+           (delta_e, unit, ..., unit); the lower-right minor is solved so
+           det = 1 - E[psi] (or (1-E[p1])(1-E[p2])); all other entries are
+           random units (rv_unit).
+         * unit side    = craft_unit_side: same column-0/row-0 pattern with
+           det = delta_e (trivial factor code, d = inf).
+         * m = 1 side   = [delta_e].
+  (A2) Selected rows/columns of H_Z: k = 0, i.e. the row (j=0, t=0, g=e);
+       its two nonzero columns are the A-side column (j=0, r=0, g=e) at
+       physical index 0 and the B-side column (u=0, t=0, g=e) at physical
+       index 8*nA*mB.
+  (A3) Scalar coefficient: lambda = 1 exactly (entries 1 and 1).
+  (A4) Physical coordinate ordering: A-part columns (j*mB + r)*8 + gi,
+       then B-part 8*nA*mB + (u*nB + t)*8 + gi; H_Z rows (j*nB + t)*8 + gi;
+       gi = MY_IDX[g] with MYP_ELEMS[0] = e (verified below); my_lab returns
+       (reg, a-slot, b-slot, gi) per coordinate.
+  (A5) Support set I: build_I(c, lab, mA, mB, 5) of the Task 17/24/25
+       construction -- I_A = {(a1, pa)} hit by c's reg-0 support,
+       I_B = {(a2, qa)} hit by c's reg-1 support; physical I contains every
+       column whose (slot, coset) matches (free remaining coordinates).
+  (A6) Construction of c: eval_instance takes HX = def210(A,B,q) and sets
+       c = min_scalar_weight(HX, q, cap) -- the exact MITM minimum scalar
+       weight vector in ker HX with cap = min(5, d0//2 - 1) >= 2 in the
+       eligible family (t23 lines 285-404, 405-430).  The MITM scans
+       w = 1 first (zero column), then w = 2 with q_ ascending, b
+       ascending, looking up key(-b*col_q_) in the singles dict (last
+       writer wins, p ascending).
+
+[OK  ] A.1 coordinate conventions: MYP_ELEMS[0] = e, G_A[0] = G_B[0] = e | MYP_ELEMS[0]=(0, 0) G_A[0]=0 G_B[0]=0
+[OK  ] A.2 Task 23 construction functions present (crafts, MITM, build_I) | t23 + t24/t25 machinery loaded
+
+========================================================================
+PART E -- independent verification cohorts
+========================================================================
+[OK  ] E.1 (13 T23 examples, seed 2301): instances audited | got 13
+[OK  ] E.1 (13 T23 examples, seed 2301): craft zero-pattern (A1) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): fresh Def 2.10 == audited builder (B.1) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): fresh matrices satisfy CSS | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): HZ[0,:] = e_0 + e_{8 nA mB} (B.2 formula) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): recipe c == HZ[0,:] exactly, lambda=1 (B.3) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): recipe cap == cap-5 search (B.3) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): proportional-to-col_0 set = {0, 8nAmB} (B.4) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): no zero column of HX (B.5) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): MITM singles dict: writer = (8nAmB, 1) (B.6) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): supp(HZ[0,:]) subset I (C.1) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): I-coordinate derivation (j=0,pa=0)/(t=0,qa=0) (C.2) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): y=e_0 solves restricted block (D) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): y=e_0 in K (D) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): canonical restricted certificate in K (D) | 0/13 failed
+[OK  ] E.1 (13 T23 examples, seed 2301): full-system rank membership (D) | 0/13 failed
+  [E.1 (13 T23 examples, seed 2301)] summary: n=13 weights=[2] supports=[(0, 24), (0, 48), (0, 72)]
+[OK  ] E.2 cohort 2: exactly the 69 T25 fresh eligible (seeds 2511-2515) | got 69
+[OK  ] E.2 cohort 3: the 30 T26 fresh analyzed (seeds 2601-2605, first 30 eligible) | got 30 (eligible total 67)
+[OK  ] E.2 total audited from Task 27 = 112 (13 + 69 + 30) | got 112
+[OK  ] E.2 (all 99 non-T23 of the 112): instances audited | got 99
+[OK  ] E.2 (all 99 non-T23 of the 112): craft zero-pattern (A1) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): fresh Def 2.10 == audited builder (B.1) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): fresh matrices satisfy CSS | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): HZ[0,:] = e_0 + e_{8 nA mB} (B.2 formula) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): recipe c == HZ[0,:] exactly, lambda=1 (B.3) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): recipe cap == cap-5 search (B.3) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): proportional-to-col_0 set = {0, 8nAmB} (B.4) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): no zero column of HX (B.5) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): MITM singles dict: writer = (8nAmB, 1) (B.6) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): supp(HZ[0,:]) subset I (C.1) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): I-coordinate derivation (j=0,pa=0)/(t=0,qa=0) (C.2) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): y=e_0 solves restricted block (D) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): y=e_0 in K (D) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): canonical restricted certificate in K (D) | 0/99 failed
+[OK  ] E.2 (all 99 non-T23 of the 112): full-system rank membership (D) | 0/99 failed
+  [E.2 (all 99 non-T23 of the 112)] summary: n=99 weights=[2] supports=[(0, 24), (0, 48), (0, 72)]
+[OK  ] E.3 fresh cohort has at least 30 admissible parameter choices | got 140 (candidates attempted 140)
+[OK  ] E.3 (fresh seeds 2801-2810): instances audited | got 140
+[OK  ] E.3 (fresh seeds 2801-2810): craft zero-pattern (A1) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): fresh Def 2.10 == audited builder (B.1) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): fresh matrices satisfy CSS | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): HZ[0,:] = e_0 + e_{8 nA mB} (B.2 formula) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): recipe c == HZ[0,:] exactly, lambda=1 (B.3) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): recipe cap == cap-5 search (B.3) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): proportional-to-col_0 set = {0, 8nAmB} (B.4) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): no zero column of HX (B.5) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): MITM singles dict: writer = (8nAmB, 1) (B.6) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): supp(HZ[0,:]) subset I (C.1) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): I-coordinate derivation (j=0,pa=0)/(t=0,qa=0) (C.2) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): y=e_0 solves restricted block (D) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): y=e_0 in K (D) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): canonical restricted certificate in K (D) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): full-system rank membership (D) | 0/140 failed
+  [E.3 (fresh seeds 2801-2810)] summary: n=140 weights=[2] supports=[(0, 24), (0, 48), (0, 72)]
+[OK  ] E.4 every audited instance (13 + 99 + fresh) has c = HZ[0,:] exactly | 252/252
+[OK  ] E.5 every audited instance: fresh Def 2.10 rebuild == audited builder | 252/252
+[OK  ] E.6 every audited instance: supp(HZ[0,:]) subset I and both certificates extend (S n K) | 252/252
+  [E] total instances audited: 252 (13 T23 + 99 T27 + 140 fresh)
+
+========================================================================
+PART D -- construction-specific zero-extension theorem
+========================================================================
+
+  THEOREM D.1 (proved symbolically in the report; verified below on every
+  audited instance).  Let q = 5, G = Q8, G_A = <i>, G_B = <j>, and let
+  (A, B) be any output of make_cross_craft for any admissible sizes
+  (mA, mB in {1,2,3} with the T23 place/two/unit recipes) and ANY random
+  draw.  Let HX, HZ be the Def 2.10 matrices and let c be the vector
+  returned by min_scalar_weight(HX, 5, cap) for any cap >= 2 (in
+  particular the Task 23 recipe cap = min(5, d0//2 - 1) >= 2 whenever
+  d0 >= 6).  Then
+
+      c = HZ[0, :]  (exactly: lambda = 1, k = 0),
+
+  hence c in rowspace(HZ); with I = build_I(c, ...), supp(c) subset I, so
+  y = e_0 satisfies HZ[:,I]^T y = c[I] and HZ[:,I^c]^T y = 0, i.e.
+  e_0 in S n K, and by Task 27 Theorem A.1 the restricted certificate
+  extends to a full certificate.  Proof obligations discharged
+  symbolically (report Part B): no zero column of HX (w = 1 unreachable);
+  the only columns of HX proportional to col_0 are col_0 and col_{8nAmB}
+  (craft column-0 pattern + delta entries); the MITM singles-dict lookup
+  at q_ = 0, b = 1 therefore returns e_0 + e_{8nAmB} before any other
+  pair; Def 2.10 evaluation of HZ row (j=0,t=0,g=e) gives the same vector.
+  No coordinate permutation or sign change is needed (identity is exact).
+  Counterexample branch: NONE -- the identity holds for every instance
+  checked (all cohorts above), matching the symbolic proof.
+
+========================================================================
+PART F -- Task 27 report correction
+========================================================================
+[OK  ] F.1 corrected report states c not-in rowspace(H_Z) for the A.2 example | correction present, false sentence removed
+[OK  ] F.2 corrected report explains the example as failure of restricted -> full membership | explanation present
+  [F] note: the same miswording in the RESULTS_LOG S24 parenthetical ("c nevertheless in
+       rowspace") is corrected by explicit note in the S25 entry (appended after
+       all checks pass); the T27 script log itself was already correct (stmt3=False).
+
+========================================================================
+checks: 59/59 OK, 0 FAIL
+RESULT: ALL 59 CHECKS PASSED
+========================================================================

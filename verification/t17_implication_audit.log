@@ -1,0 +1,193 @@
+========================================================================
+PART A — corrected interpretation of Tasks 14-16
+========================================================================
+
+-- A1: T16 example — the two conditions are DIFFERENT --
+    H_Z[:,I] c[I]^T = [3, 2, 0, 0, 4, 1, 0, 0]  (nonzero)
+  [OK ] A1: H_Z[:,I]c[I]^T != 0 (this is c[I] NOT in ker H_Z[:,I])
+  [OK ] A1: c[I] IS in rowspace(H_Z[:,I]) (the condition Thm 3.8 needs)
+    Explanation: H_Z[I]c[I]^T = 0 tests c[I] in ker(H_Z[I]) =
+    rowspace(H_Z[I])^perp (orthogonality to all rows).  Theorem 3.8
+    needs c[I] in rowspace(H_Z[I]) (membership).  For c[I] != 0 the
+    two are mutually exclusive: c in ker and c in rowspace would give
+    c perp c => c = 0.  So H_Z[I]c[I]^T != 0 is the NORMAL situation
+    for a nonzero rowspace vector and refutes nothing.
+
+-- A2: Task 14 alpha re-test (a=b=1+z, c=4*delta_0+delta_1) --
+  [OK ] A2: alpha c in ker H_X
+    H_Z[:,I]c[I]^T = [0, 0, 0, 0, 0, 0, 0, 0];  c[I] in rowspace? False
+  [OK ] A2: alpha membership FAILS (c[I] NOT in rowspace) as T14 reported
+    d0(theorem, factor codes) = 2; d0(HX-based) = 2; w_H(c) = 1; floor(d0_thm/|Z|) = 1
+  [OK ] A2: alpha is OUT OF REGIME under the theorem's d0 (w_H < floor(d0/|Z|) fails)
+    => T14's alpha refutes the implication WITHOUT the strict weight
+       hypothesis; it does not contradict Theorem 3.8 (premise false).
+
+-- A3: T16 example augmented-rank test (correct orientation) --
+    rank(H_Z[:,I]) = 3; rank([c[I]; H_Z[:,I]]) = 3
+  [OK ] A3: augmented ranks EQUAL => c[I] in rowspace(H_Z[:,I])
+  [OK ] A3: premise holds: c[I] in ker(H_X[:,I])
+
+-- A4: distinguishing the three relations (T16 instance, several I) --
+    (prod = HX[:,I]HZ[:,I]^T = 0 ?;  dimK = dim ker HX[:,I]; dimR = rowspace dim;
+     incl = ker subset rowspace?;  mem = c[I] in rowspace? for the admissible c)
+    I=[0, 1, 4, 5]: prod0=False dimK=1 dimR=3 incl=True  mem=True
+    I=[0, 1]    : prod0=False dimK=0 dimR=2 incl=True  mem=None
+    I=[4, 5]    : prod0=False dimK=0 dimR=2 incl=True  mem=None
+    I=[0, 4]    : prod0=False dimK=0 dimR=2 incl=True  mem=None
+    I=[0, 1, 2, 3, 4, 5, 6, 7]: prod0=False dimK=2 dimR=6 incl=True  mem=True
+    I=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]: prod0=True  dimK=8 dimR=8 incl=True  mem=True
+    Theorem 3.8 needs: c[I] in ker => c[I] in rowspace (membership)
+    for the ADAPTIVE I built from c.  It does NOT need the product
+    HX[:,I]HZ[:,I]^T = 0 (that is the reverse inclusion rowspace
+    subset ker, which is what Task 14 tested), nor full equality.
+
+========================================================================
+PART B — exact reconstruction of the paper's index sets
+========================================================================
+-- B1: block-coordinate decomposition g = a*b*h (a in <i>, b in <j>, h in Z) --
+    (0, 0) (idx  0): a-coset=0 (i^0), b-coset=0 (j^0), h=1
+    (2, 0) (idx  1): a-coset=0 (i^0), b-coset=0 (j^0), h=z
+    (1, 0) (idx  2): a-coset=1 (i^1), b-coset=0 (j^0), h=1
+    (3, 0) (idx  3): a-coset=1 (i^1), b-coset=0 (j^0), h=z
+    (0, 1) (idx  4): a-coset=0 (i^0), b-coset=1 (j^1), h=1
+    (2, 1) (idx  5): a-coset=0 (i^0), b-coset=1 (j^1), h=z
+    (1, 1) (idx  6): a-coset=1 (i^1), b-coset=1 (j^1), h=z
+    (3, 1) (idx  7): a-coset=1 (i^1), b-coset=1 (j^1), h=1
+
+-- B2: paper's construction applied to the T16 example --
+    IA = [(0, 0)]  (sharA columns (j, a-coset) incident to c)
+    IB = []  (Bsharp columns (t, b-coset) incident to c; empty:
+                  c has no reg1 support)
+    physical I = [0, 1, 4, 5]
+  [OK ] B2: paper's construction gives EXACTLY I = {0,1,4,5}
+    (each sharA column carries lB*mB*|Z| = 2*1*2 = 4 physical
+     columns: free b-coset, free h, fixed r; all have a-coset 0
+     and g in {1,z,j,zj} -> indices {0,1,4,5})
+
+-- B3: bounds --
+    w_H(c) = 1, d0 = 4, floor(d0/|Z|) = 2
+  [OK ] B3: |IA| <= w_H(c)
+  [OK ] B3: |IB| <= w_H(c)
+  [OK ] B3: reduced column counts |IA|,|IB| <= d0-1 (classical-fact range)
+  [OK ] B3: weight hypothesis holds for T16 c (in regime)
+    Note: the paper's displayed bound |I_mu| = |GAB|*|Ibar_mu| <=
+    |GAB|*w_H(c) undercounts the FREE slots lB*mB (A side): the
+    physical |I_A| = 4 > |GAB|*w_H = 2.  What the proof actually
+    needs is the REDUCED column count |IA| <= w_H(c) < d0/|Z| <=
+    d0-1, which holds.  (Factor gap already noted in Task 11.)
+
+========================================================================
+PART C — in-regime counterexample search (exact F_q)
+========================================================================
+
+-- C2: m=1 instance scan (q=5,7,11; central + noncentral) --
+    T16 a=2+j,b=1+j: q=5 d0_thm=4 d0_HX=4 admissible c tested=12 membership-failures=0
+    q5-rand0: q=5 d0_thm=8 d0_HX=6 admissible c tested=1 membership-failures=0
+    q5-rand1: q=5 d0_thm=8 d0_HX=6 admissible c tested=1 membership-failures=0
+    q5-rand2: q=5 d0_thm=4 d0_HX=4 admissible c tested=6 membership-failures=0
+    q5-rand3: q=5 d0_thm=4 d0_HX=4 admissible c tested=32 membership-failures=0
+    q5-rand4: COUNTEREXAMPLE I=[0, 1, 2, 3, 4, 5, 6, 7] IA=[(0, 0), (0, 1)] IB=[] c=[1, 1, 4, 4, 1, 1, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+    CEX[q5-rand4] d0=4 w_H=1 |I|=8 rank(HX[:,I])=7 K=2 c in rowspace(H_Z full)? False ALL HYPOTHESES OK: True
+    q5-rand4: COUNTEREXAMPLE I=[8, 9, 10, 11, 12, 13, 14, 15] IA=[] IB=[(0, 0), (0, 1)] c=[0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 4, 4]
+    CEX[q5-rand4] d0=4 w_H=1 |I|=8 rank(HX[:,I])=6 K=2 c in rowspace(H_Z full)? False ALL HYPOTHESES OK: True
+    q5-rand4: COUNTEREXAMPLE I=[8, 9, 10, 11, 12, 13, 14, 15] IA=[] IB=[(0, 0), (0, 1)] c=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 4, 4, 0, 0]
+    CEX[q5-rand4] d0=4 w_H=1 |I|=8 rank(HX[:,I])=6 K=2 c in rowspace(H_Z full)? False ALL HYPOTHESES OK: True
+    q5-rand4: q=5 d0_thm=4 d0_HX=4 admissible c tested=7 membership-failures=6
+        D(LP) = 4; theorem claims D >= floor(d0/2) = 2; statement HOLDS
+    q5-rand5: q=5 d0_thm=8 d0_HX=4 admissible c tested=2 membership-failures=0
+    q5-rand6: q=5 d0_thm=4 d0_HX=4 admissible c tested=6 membership-failures=0
+    q5-rand7: q=5 d0_thm=8 d0_HX=4 admissible c tested=2 membership-failures=0
+    q5-central2: q=5 d0=2 — no admissible c
+    q5-central3: q=5 d0=2 — no admissible c
+    q7-rand0: q=7 d0_thm=6 d0_HX=6 admissible c tested=8 membership-failures=0
+    q7-rand1: q=7 d0_thm=8 d0_HX=6 admissible c tested=1 membership-failures=0
+    q7-rand2: q=7 d0_thm=8 d0_HX=6 admissible c tested=1 membership-failures=0
+    q7-rand3: COUNTEREXAMPLE I=[0, 1, 2, 3, 4, 5, 6, 7] IA=[(0, 0), (0, 1)] IB=[] c=[1, 2, 4, 0, 3, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+    CEX[q7-rand3] d0=4 w_H=1 |I|=8 rank(HX[:,I])=5 K=2 c in rowspace(H_Z full)? False ALL HYPOTHESES OK: True
+    q7-rand3: COUNTEREXAMPLE I=[0, 1, 2, 3, 4, 5, 6, 7] IA=[(0, 0), (0, 1)] IB=[] c=[1, 0, 4, 2, 1, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    CEX[q7-rand3] d0=4 w_H=1 |I|=8 rank(HX[:,I])=5 K=2 c in rowspace(H_Z full)? False ALL HYPOTHESES OK: True
+    q7-rand3: COUNTEREXAMPLE I=[0, 1, 2, 3, 4, 5, 6, 7] IA=[(0, 0), (0, 1)] IB=[] c=[1, 4, 4, 5, 5, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+    CEX[q7-rand3] d0=4 w_H=1 |I|=8 rank(HX[:,I])=5 K=2 c in rowspace(H_Z full)? False ALL HYPOTHESES OK: True
+    q7-rand3: q=7 d0_thm=4 d0_HX=4 admissible c tested=114 membership-failures=96
+        D(LP) = 4; theorem claims D >= floor(d0/2) = 2; statement HOLDS
+    q7-rand4: q=7 d0_thm=6 d0_HX=6 admissible c tested=9 membership-failures=0
+    q7-central0: q=7 d0=2 — no admissible c
+    q7-central1: q=7 d0=2 — no admissible c
+    q11-rand0: q=11 d0_thm=4 d0_HX=4 admissible c tested=12 membership-failures=0
+    q11-rand2: q=11 d0_thm=8 d0_HX=6 admissible c tested=1 membership-failures=0
+    q11-rand3: q=11 d0_thm=8 d0_HX=6 admissible c tested=1 membership-failures=0
+    q11-rand4: q=11 d0_thm=8 d0_HX=5 admissible c tested=1 membership-failures=0
+
+-- C3: m=(2,1) instances (w_H <= 2 admissible c via block pairs) --
+    q5-m21-0: q=5 d0_thm=8 admissible c tested=156 membership-failures=0
+        D(LP) = None; theorem claims D >= floor(d0/2) = 4; statement HOLDS
+    q5-m21-2: q=5 d0_thm=8 admissible c tested=836 membership-failures=0
+        D(LP) = None; theorem claims D >= floor(d0/2) = 4; statement HOLDS
+    q5-m21-3: q=5 d0_thm=8 admissible c tested=112 membership-failures=0
+        D(LP) = None; theorem claims D >= floor(d0/2) = 4; statement HOLDS
+
+-- C4: summary --
+    instances used: 25; admissible c tested: 1321; membership failures: 102 (in 2 instances)
+    validated counterexamples recorded: 6; all satisfy EVERY weight hypothesis: True
+    of these, c in rowspace(H_Z) FULL (the theorem's FINAL conclusion) holds for 0/6
+  [OK ] C: every recorded counterexample satisfies all hypotheses (in ker, admissible, premise, membership fails)
+    (finite search: findings are exact for the tested instances;
+     the I-reconstruction follows the paper's rule and reproduces
+     the paper's I for the Task 16 example — verified in Part B.)
+
+========================================================================
+PART D/E — rectangular lemma (reduced stage) + verdicts
+========================================================================
+  D. Reduced-stage rectangular lemma (over F_q[Z], Z abelian, gcd(q,|Z|)=1):
+     Let sharA in Mat_{rA x cA}(F_q[Z]), Bsharp in Mat_{rB x cB}(F_q[Z]) with
+     dim_Fq C(sharA) = dim_Fq C(Bsharp) = 0 (C = ker of F_q-expansion).
+     Then the two-term complex over F_q[Z]
+        C2 = F_q[Z]^{cA cB} -d2-> C1 = F_q[Z]^{cA rB} (+) F_q[Z]^{rA cB}
+             -d1-> C0 = F_q[Z]^{rA rB},
+     d2(x,y) = (x.Bsharp, sharA.y), d1(u,v) = sharA.u - v.Bsharp
+     (A-factor right, B-factor left — balanced tensor), satisfies H1 = 0,
+     i.e. ker d1 = image d2 = rowspace, so dim LP = 0.
+     Proof: F_q[Z] semisimple (Maschke) => f.g. complexes split;
+     injectivity of both factor maps (hypotheses) => d1 injective by
+     Kunneth over a semisimple ring => H1 = 0.  Squareness NOT needed.
+     GAP (honest, now CONFIRMED REAL): the paper derives the hypotheses
+     from the classical fact "< d0 columns of a parity check are
+     independent" applied to the REDUCED columns; that requires a distance
+     statement for the reduced code which the paper does not establish.
+     Part C shows the conclusion genuinely fails in-regime: at the
+     counterexample instances the PHYSICAL incident column count reaches
+     |I| = 8 > d0-1 = 3 with rank(HX[:,I]) < |I| (columns dependent), and
+     for one-sided-support c the paper's reduced HZ[I] formula is
+     ILL-DEFINED (|IB| = 0 gives a 0-row matrix).  This lemma is separate
+     from the full Q8 tensor complex (Task 16 Part A, noncommutative
+     F_q[Q8] with right/left variance).
+  E. Verdicts:
+     1. T14: disproved the PRODUCT HX[:,I]HZ[:,I]^T = 0 (i.e. the
+        reverse inclusion rowspace subset ker, 'restricted CSS') on
+        fixed special I WITHOUT the weight premise, plus membership
+        failure for an OUT-OF-REGIME c (premise false: w_H = 1 =
+        floor(d0/2)).  It did NOT disprove the in-regime implication.
+     2. T16 q=5: does NOT refute the row-space inclusion — membership
+        HOLDS (augmented-rank equal, both orientations).  Its
+        H_Z[I]c[I] != 0 tested the WRONG condition (kernel; mutually
+        exclusive with membership for nonzero vectors).  T16 verdicts
+        3/4 need correction; the T15 full-column-rank failure itself
+        still stands.
+     3. Exact Thm 3.8 reduced-stage implication (physical reading):
+        DISPROVED as a universal statement — 6 validated in-regime
+        counterexamples (q5-rand4: 6/7 admissible c fail; q7-rand3:
+        96/114), all hypotheses holding under the theorem's own
+        d0 = min{d(C(A)),d(C(B)),d(C(A^T)),d(C(B^T))}; 23/25 tested
+        instances satisfy it (T16 example + all m=(2,1)).  Caveats:
+        I-rule calibrated on the T16 example; one-sided c makes the
+        paper's reduced HZ[I] formula degenerate; finite search.
+     4. Q8 distance bound D >= floor(d0/|GAB|): UNRESOLVED — the
+        STATEMENT held in all 25 tested instances (D = 4 >= 2 even
+        at the counterexample instances), but the proof's key step is
+        refuted, so no proof stands.  Exact remaining obstruction:
+        the classical-fact transfer to the reduced/incident columns
+        (|I| can reach 8 > d0-1 with rank(HX[:,I]) < |I|) and the
+        degenerate one-sided reduced construction.
+========================================================================
+T17 DONE — 0 FAIL(s)
+========================================================================

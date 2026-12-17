@@ -1,0 +1,310 @@
+========================================================================
+SECTION 0 -- foundations loaded from prior audited scripts
+========================================================================
+  [REPLAY] t17 prefix loaded (0..278); whitelisted names injected
+  [REPLAY] t20 phys_cols, t22 convH/invH/factor_ds, t23 crafts+MITM
+  [REPLAY] t24 function definitions + constants extracted
+
+========================================================================
+SECTION 0 -- foundations loaded (t25 prefix + t25 B.6 helpers)
+========================================================================
+  [REPLAY] t25 prefix loaded (loader, check/tag, t17/t20/t22/t23/t24)
+  [REPLAY] t25 expand_z_block, build_sharp, corrected_HX_candidate
+  [T26] Z = {e, z}, z = (2, 0), |Z| = 2, l_A = 2, l_B = 2
+
+========================================================================
+PART A -- exact physical reconstruction (Def 2.10) and restriction to I
+========================================================================
+
+A.0  PAPER CONVENTIONS kept explicit (Def 2.10, extracted L959-996):
+     L(a)[g,h] = a[g h^{-1}]   (LEFT regular representation),
+     R(b)[g,h] = b[h^{-1} g]   (RIGHT regular representation),
+     natural(A) = [L(a_ij)^T]  (TRANSPOSE on every left block),
+     Bsharp    = [R(b_ij)]     (no transpose on right blocks),
+     HX = [ natural(A) (x) I_{mB},  - I_{mA} (x) Bsharp ]   (MINUS, B-block),
+     HZ = [ I_{nA} (x) Bsharp^T,    natural(A)^T (x) I_{nB} ] (NO minus).
+     In the Q8 setting G = Q8, G_A = <i>, G_B = <j>, G_AB = Z = {e,z},
+     l_A = [G_A:Z] = 2, l_B = [G_B:Z] = 2, |Z| = 2, l_A*l_B*|Z| = 8 = |G|
+     (the Thm 3.8 hypothesis l_A l_B |G_AB| = 2n holds with 2n = 8).
+     Entry formulas (derived from the two regular representations, with
+     every index written as (slot, group element)):
+       HX[(i,s,g), (j,r,gp)] = [s==r] * a_ij[gp g^{-1}]
+       HX[(i,s,g), (u,t,gp)] = -[i==u] * b_st[gp^{-1} g]
+       HZ[(j,t,g), (j',r,gp)] = [j==j'] * b_rt[g^{-1} gp]
+       HZ[(j,t,g), (u,t',gp)] = [t==t'] * a_uj[g gp^{-1}]
+     (A-part columns are the first 8 nA mB columns of HX, B-part the
+     remaining 8 mA nB; HX rows = 8 mA mB, HZ rows = 8 nA nB, both
+     matrices have N = 8(nA mB + mA nB) columns.)
+  [INDEP] A.1 recon Def2.10 (dense L/R path) == my_def210 on (1,3): HX True HZ True (diffs 0/0)
+  [INDEP] A.1 second instance (3,3) two-place: equal = True
+[OK  ] A.1 [INDEP] independent Def 2.10 reconstruction == my_def210 entrywise (2 instances, both matrices)
+[OK  ] A.2 [REPLAY] 14 instances rebuilt (seed 2301); exactly 13 eligible | recs=14 elig=13
+  [INDEP] X-(1,3)#0 |I|=16 split=12/4 (formula 12/4) HX_I(24, 16) HZ_I(24, 16) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] X-(3,1)#1 |I|=16 split=4/12 (formula 4/12) HX_I(24, 16) HZ_I(24, 16) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] X-(3,3)#2 |I|=24 split=12/12 (formula 12/12) HX_I(72, 24) HZ_I(72, 24) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] X-(3,2)#3 |I|=20 split=8/12 (formula 8/12) HX_I(48, 20) HZ_I(48, 20) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] X-(2,3)#4 |I|=20 split=12/8 (formula 12/8) HX_I(48, 20) HZ_I(48, 20) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] X-(1,3)#5 |I|=16 split=12/4 (formula 12/4) HX_I(24, 16) HZ_I(24, 16) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] X-(3,1)#6 |I|=16 split=4/12 (formula 4/12) HX_I(24, 16) HZ_I(24, 16) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] X-(3,3)#7 |I|=24 split=12/12 (formula 12/12) HX_I(72, 24) HZ_I(72, 24) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] X-(3,2)#8 |I|=20 split=8/12 (formula 8/12) HX_I(48, 20) HZ_I(48, 20) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] X-(2,3)#9 |I|=20 split=12/8 (formula 12/8) HX_I(48, 20) HZ_I(48, 20) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] Y-(1,3)#0 |I|=16 split=12/4 (formula 12/4) HX_I(24, 16) HZ_I(24, 16) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] Y-(3,1)#1 |I|=16 split=4/12 (formula 4/12) HX_I(24, 16) HZ_I(24, 16) IA=[(0, 0)] IB=[(0, 0)]
+  [INDEP] Y-(3,3)#2 |I|=24 split=12/12 (formula 12/12) HX_I(72, 24) HZ_I(72, 24) IA=[(0, 0)] IB=[(0, 0)]
+[OK  ] A.2 restrictions have the Def 2.10 dimensions and satisfy the paper's I-formula |I_A|=|IA| lB mB |Z|, |I_B|=|IB| lA mA |Z| (all 13)
+[OK  ] A.3 the index set I is z-stable (columns closed under g -> gz) on all 13
+
+========================================================================
+PART B -- corrected reduced pair (H_X^red, H_Z^red) and coordinate maps
+========================================================================
+
+B.0  THE TWO-ELEMENT INTERSECTION GROUP, explicitly.
+     Z = {e, z} with z = -1 central of order 2; F_q[Z] ~= F_q x F_q via
+     the idempotents (1 +/- z)/2 (q = 5 odd, so 2 is invertible).
+     Every F_q[Z]-element alpha + beta z is represented by the 2x2 regular
+     block rho(alpha+beta z) = [[alpha, beta],[beta, alpha]].
+     l_A = l_B = 2, so the row coordinate g in G decomposes
+     g <-> (pa in [l_A], qa in [l_B], h in Z)  (the ABH map; 2*2*2 = 8),
+     where pa = i-exponent mod 2, qa = j-exponent mod 2, h = z-part.
+
+B.1  EXACT COORDINARY MAPS (reduction R and expansion E).
+     Physical layouts (my_def210):  HX row = (i, s, g) = (i*mB+s)*8 + gi;
+     HZ row = (j, t, g) = (j*nB+t)*8 + gi;  column halves (j, r, g) and
+     (u, t, g) with the same *8 + gi group coordinate.  The central z acts
+     by right multiplication g -> g z on EVERY group coordinate (rows of
+     both matrices and columns of both matrices), a fixed-point-free
+     involution because z != e and z is central.
+       row orbit  = {(i,s,g), (i,s,gz)}   -> reduced row (i, s, [g])
+       col orbit  = {(j,r,g), (j,r,gz)}   -> reduced col  (j, r, [g])
+       entry of H^red on (row orbit, col orbit) = alpha + beta z with
+         alpha = H[r0, c0],  beta = H[r0, c0 z]   (r0, c0 = h = 0 reps).
+     E (expansion) is entrywise rho on the orbit coordinates:
+       E(M)[(r0,h_r), (c0,h_c)] = alpha if h_r = h_c, else beta.
+     Maps are the SAME for HX and HZ (same column space, same z action).
+
+B.2  WHY THE REDUCTION IS WELL-DEFINED (structural, arbitrary admissible
+     matrices): every Def 2.10 entry is a coefficient of A or B at a
+     product of the two group coordinates,
+        a_ij[g' g^{-1}],  b_st[g^{-1} g'],  b_rt[g^{-1} g'],  a_uj[g g'^{-1}]
+     (A.0 formulas).  Replacing (g, g') by (gz, g'z) multiplies each such
+     product by z on BOTH sides, z central => unchanged.  Hence both
+     physical restrictions are invariant under the simultaneous flip,
+     the orbit representatives give a well-defined F_q[Z]-valued matrix,
+     and E o R = identity on every such restriction.  This argument uses
+     only: z central in G, |Z| = 2, and the entry formulas -- i.e. it
+     holds for EVERY admissible subgroup-algebra matrix, not just the
+     tested instances (numerically re-verified on all instances below).
+  [INDEP] X-(1,3)#0 |I|=16 split=12/4 rHX_I=14 rHZ_I=13 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True alt=True css_phys=76 css_red=38 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] X-(3,1)#1 |I|=16 split=4/12 rHX_I=14 rHZ_I=14 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True alt=True css_phys=68 css_red=34 id=True lp_sols=[(6, 1, 2, 1)]
+  [INDEP] X-(3,3)#2 |I|=24 split=12/12 rHX_I=22 rHZ_I=22 red=(36, 12, 2)/(36, 12, 2) flip=True rt=True alt=True css_phys=176 css_red=88 id=True lp_sols=[(6, 1, 6, 1)]
+  [INDEP] X-(3,2)#3 |I|=20 split=8/12 rHX_I=18 rHZ_I=17 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True alt=True css_phys=108 css_red=54 id=True lp_sols=[(6, 1, 4, 1)]
+  [INDEP] X-(2,3)#4 |I|=20 split=12/8 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True alt=True css_phys=100 css_red=50 id=True lp_sols=[(4, 1, 6, 1)]
+  [INDEP] X-(1,3)#5 |I|=16 split=12/4 rHX_I=14 rHZ_I=14 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True alt=True css_phys=88 css_red=44 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] X-(3,1)#6 |I|=16 split=4/12 rHX_I=14 rHZ_I=14 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True alt=True css_phys=84 css_red=42 id=True lp_sols=[(6, 1, 2, 1)]
+  [INDEP] X-(3,3)#7 |I|=24 split=12/12 rHX_I=22 rHZ_I=22 red=(36, 12, 2)/(36, 12, 2) flip=True rt=True alt=True css_phys=160 css_red=80 id=True lp_sols=[(6, 1, 6, 1)]
+  [INDEP] X-(3,2)#8 |I|=20 split=8/12 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True alt=True css_phys=108 css_red=54 id=True lp_sols=[(6, 1, 4, 1)]
+  [INDEP] X-(2,3)#9 |I|=20 split=12/8 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True alt=True css_phys=112 css_red=56 id=True lp_sols=[(4, 1, 6, 1)]
+  [INDEP] Y-(1,3)#0 |I|=16 split=12/4 rHX_I=14 rHZ_I=13 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True alt=True css_phys=76 css_red=38 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] Y-(3,1)#1 |I|=16 split=4/12 rHX_I=14 rHZ_I=14 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True alt=True css_phys=72 css_red=36 id=True lp_sols=[(6, 1, 2, 1)]
+  [INDEP] Y-(3,3)#2 |I|=24 split=12/12 rHX_I=22 rHZ_I=22 red=(36, 12, 2)/(36, 12, 2) flip=True rt=True alt=True css_phys=152 css_red=76 id=True lp_sols=[(6, 1, 6, 1)]
+[OK  ] B.1 both physical restrictions are invariant under the simultaneous central-z flip (all 13)
+[OK  ] B.2 expansion o reduction = identity on both restrictions (all 13)
+[OK  ] B.3 reduced sizes are exactly half the physical sizes (all 13)
+[OK  ] B.5 reduction is representative-independent (h=1 reps give the same F_q[Z] matrix; all 13)
+  [INDEP] B.4 Def 2.10 size system over F_q[Z]: solutions exist on 13/13 instances (every returned tuple plugs back exactly)
+[OK  ] B.4 LP size-system solver returns only exact solutions (m_A m_B = R, n_A m_B = CA, m_A n_B = CB)
+[OK  ] B.6 the reduced pair (H_X^red, H_Z^red) exists with E(R(H)) = H on every tested admissible instance (13/13)
+
+========================================================================
+PART C -- CSS: reduced pair and physical relation
+========================================================================
+
+C.1  EXPANSION IS A *-HOMOMORPHISM (exact maps from B.1).
+     rho: F_q[Z] -> Mat_2(F_q), rho(alpha+beta z) = [[alpha,beta],
+     [beta,alpha]], is an algebra homomorphism (rho(xy) = rho(x)rho(y)
+     because z^2 = 1) and is symmetric, so rho(x)^T = rho(x).  Entrywise
+     on orbit coordinates this gives, for any compatible F_q[Z]-matrices
+     M, N (same column identification):
+        E(M N^T) = E(M) E(N)^T.
+     Consequence (used below): for the SAME orbit maps on rows/columns,
+        H_X^red (H_Z^red)^T = 0  <=>  H_X[:,I] H_Z[:,I]^T = 0,
+     i.e. reduced CSS and physical restricted CSS are equivalent -- no
+     choice of representatives can change the verdict.
+
+C.2  INDEPENDENT TRANSFORMATIONS WARNING.  A common invertible row
+     transform T applied to BOTH matrices preserves CSS
+     (T X Z^T T^T = 0 <=> X Z^T = 0), and so does a common column
+     transform.  INDEPENDENT column transforms U != V do NOT:
+     (H_X U)(H_Z V)^T = H_X (U V^T) H_Z^T which vanishes only for
+     special pairs (U, V).  The demonstration below applies a random
+     column permutation V to H_Z only (H_X untouched) and counts the
+     nonzero entries of H_X (H_Z V)^T -- generically nonzero even though
+     H_X H_Z^T = 0.  Therefore no re-indexing that uses DIFFERENT column
+     maps for the two matrices can be used to transfer CSS.
+[OK  ] C.1 expansion is a *-homomorphism: E(M N^T) = E(M) E(N)^T (20 random exact trials over F_5)
+  [WARN] X-(1,3)#0 css_phys=76 vs css_red=38 (should match by C.1)
+  [WARN] X-(3,1)#1 css_phys=68 vs css_red=34 (should match by C.1)
+  [WARN] X-(3,3)#2 css_phys=176 vs css_red=88 (should match by C.1)
+  [WARN] X-(3,2)#3 css_phys=108 vs css_red=54 (should match by C.1)
+  [WARN] X-(2,3)#4 css_phys=100 vs css_red=50 (should match by C.1)
+  [WARN] X-(1,3)#5 css_phys=88 vs css_red=44 (should match by C.1)
+  [WARN] X-(3,1)#6 css_phys=84 vs css_red=42 (should match by C.1)
+  [WARN] X-(3,3)#7 css_phys=160 vs css_red=80 (should match by C.1)
+  [WARN] X-(3,2)#8 css_phys=108 vs css_red=54 (should match by C.1)
+  [WARN] X-(2,3)#9 css_phys=112 vs css_red=56 (should match by C.1)
+  [WARN] Y-(1,3)#0 css_phys=76 vs css_red=38 (should match by C.1)
+  [WARN] Y-(3,1)#1 css_phys=72 vs css_red=36 (should match by C.1)
+  [WARN] Y-(3,3)#2 css_phys=152 vs css_red=76 (should match by C.1)
+  [INDEP] C.2 physical restricted CSS HX_I HZ_I^T: nonzero on 13/13 instances (full-matrix CSS is 0 everywhere)
+  [INDEP] C.3 identity E(HX^red (HZ^red)^T) == HX_I HZ_I^T holds on 13/13
+[OK  ] C.2 physical restricted CSS FAILS (nonzero HX_I HZ_I^T) on at least the main instance X-(1,3)#0 | css=76
+[OK  ] C.3 reduced product identity E(HX^red (HZ^red)^T) = HX_I HZ_I^T (all 13, exact)
+[OK  ] C.4 the corrected reduced pair is NOT CSS on X-(1,3)#0 (nonzero HX^red (HZ^red)^T) => not an LP pair over F_q[Z] (Prop 2.9) | css_red=38
+  [INDEP] C.5 full CSS: HX HZ^T nonzero=0 ; after independent column permutation of HZ only: nonzero=301 (of 576)
+[OK  ] C.5 independent column transformations do NOT preserve CSS (full pair is CSS; HZ-only column permutation breaks it)
+
+========================================================================
+PART D -- rectangular Lemma 3.7: hypotheses and applicability
+========================================================================
+[OK  ] D.1 Z = {e,z} is abelian and z is central in Q8 (exact group tables)
+
+D.2  LEMMA 3.7 AS PRINTED (extracted L1471-1476): H abelian,
+     A in Mat_{m_A}(F_q[H]), B in Mat_{m_B}(F_q[H]) SQUARE with
+     dim C(A) = dim C(B) = 0  ==>  dim LP(A,B) = 0.
+     Applicability gate (task instruction: apply ONLY after establishing
+     that the corrected reduced matrices genuinely form an admissible LP
+     pair over F_q[Z]):
+       (i)   H = Z abelian ...................... VERIFIED (D.1);
+       (ii)  the pair must EQUAL LP(A^red, B^red) for some square
+             A^red, B^red over F_q[Z] ..... NOT ESTABLISHED --
+             DISPROVED for the corrected pair: every LP pair is CSS
+             (Def 2.10 + Prop 2.9), but H_X^red (H_Z^red)^T != 0
+             (C.4), equivalently H_X[:,I] H_Z[:,I]^T != 0 (C.2);
+       (iii) dim C(A^red) = dim C(B^red) = 0 ........................
+             NOT INSTANTIABLE: no A^red, B^red exist with the pair equal
+             to LP(A^red, B^red) (by (ii)).
+     => The rectangular lemma is NOT APPLIED to the corrected pair.
+
+D.3  PRECISE OBSTRUCTION.  The full matrices satisfy H_X H_Z^T = 0
+     (Def 2.10 / Prop 2.9), but column restriction to I does not:
+     H_X[:,I] H_Z[:,I]^T = - sum over columns outside I of their
+     outer products, which is nonzero for the low-weight I of the Thm 3.8
+     proof (C.2: nonzero on all 13 tested).  By C.1 this failure is
+     inherited by EVERY reduced representative obtained from the two
+     restrictions through the (unique) orbit folding -- so it is not an
+     artifact of the chosen coordinate maps, and no independent
+     transformation of the two matrices can restore it while keeping the
+     identification (C.5).
+
+D.4  WEAKEST ADDITIONAL CONDITION.  Everything else in the chain is
+     automatic for arbitrary admissible matrices: z-stability of I and
+     flip-invariance (B.1/B.2, structural), F_q[Z]-entry reduction
+     (B.3), and CSS equivalence reduced <=> physical (C.1).  Hence the
+     weakest condition under which the corrected reduced pair would be an
+     admissible LP pair candidate over F_q[Z] is exactly the RESTRICTED
+     CSS CONDITION
+         H_X[:,I] H_Z[:,I]^T = 0,
+     together with the (then automatic) size system of B.4.  Frequency
+     measured on the fresh sample in Part E.  (Alternative route: use the
+     proof's own reduced pair, which is CSS by construction -- Lemma 3.7
+     applies to it in the T24 sense -- but it does NOT identify with the
+     physical restrictions (T25 B.2), so the zero-extension step of Thm
+     3.8 remains a separate obligation, governed by T25 A.1's affine
+     intersection condition.)
+
+========================================================================
+PART E -- test cases (13 T23 examples, both T25 corrected-HX examples, fresh sample)
+========================================================================
+  [INDEP] E.1 T25 corrected-HX candidate on X-(1,3)#0: == HX[:,I] True (diffs=0)
+  [INDEP] E.1 T25 corrected-HX candidate on X-(3,3)#2: == HX[:,I] True (diffs=0)
+[OK  ] E.1 both T25 corrected-HX examples reproduce HX[:,I] entrywise (continuity with T25 B.6)
+
+-- E.2 fresh admissible instances (seeds 2601..2605) --
+  [INDEP] E.2 F1(1,3)#s2601 |I|=16 split=4/12 rHX_I=14 rHZ_I=13 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=84 css_red=42 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] E.2 F1(3,1)#s2601 |I|=16 split=16/0 rHX_I=14 rHZ_I=13 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=88 css_red=44 id=True lp_sols=[(6, 1, 2, 1)]
+  [INDEP] E.2 F1(3,3)#s2601 |I|=24 split=12/12 rHX_I=22 rHZ_I=21 red=(36, 12, 2)/(36, 12, 2) flip=True rt=True css_phys=164 css_red=82 id=True lp_sols=[(6, 1, 6, 1)]
+  [INDEP] E.2 F1(3,2)#s2601 |I|=20 split=16/4 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=76 css_red=38 id=True lp_sols=[(6, 1, 4, 1)]
+  [INDEP] E.2 F1(2,3)#s2601 |I|=20 split=12/8 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=92 css_red=46 id=True lp_sols=[(4, 1, 6, 1)]
+  [INDEP] E.2 F1(1,3)#s2601 |I|=16 split=4/12 rHX_I=14 rHZ_I=14 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=76 css_red=38 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] E.2 F1(3,1)#s2601 |I|=16 split=16/0 rHX_I=14 rHZ_I=14 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=84 css_red=42 id=True lp_sols=[(6, 1, 2, 1)]
+  [INDEP] E.2 F1(3,3)#s2601 |I|=24 split=12/12 rHX_I=22 rHZ_I=21 red=(36, 12, 2)/(36, 12, 2) flip=True rt=True css_phys=152 css_red=76 id=True lp_sols=[(6, 1, 6, 1)]
+  [INDEP] E.2 F1(3,2)#s2601 |I|=20 split=16/4 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=96 css_red=48 id=True lp_sols=[(6, 1, 4, 1)]
+  [INDEP] E.2 F1(2,3)#s2601 |I|=20 split=12/8 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=112 css_red=56 id=True lp_sols=[(4, 1, 6, 1)]
+  [INDEP] E.2 F2(1,3)#s2601 |I|=16 split=4/12 rHX_I=14 rHZ_I=13 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=72 css_red=36 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] E.2 F2(3,2)#s2601 |I|=20 split=16/4 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=116 css_red=58 id=True lp_sols=[(6, 1, 4, 1)]
+  [INDEP] E.2 F1(1,3)#s2602 |I|=16 split=4/12 rHX_I=14 rHZ_I=13 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=80 css_red=40 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] E.2 F1(3,1)#s2602 |I|=16 split=16/0 rHX_I=14 rHZ_I=14 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=88 css_red=44 id=True lp_sols=[(6, 1, 2, 1)]
+  [INDEP] E.2 F1(3,3)#s2602 |I|=24 split=12/12 rHX_I=22 rHZ_I=21 red=(36, 12, 2)/(36, 12, 2) flip=True rt=True css_phys=176 css_red=88 id=True lp_sols=[(6, 1, 6, 1)]
+  [INDEP] E.2 F1(3,2)#s2602 |I|=20 split=16/4 rHX_I=18 rHZ_I=17 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=96 css_red=48 id=True lp_sols=[(6, 1, 4, 1)]
+  [INDEP] E.2 F1(2,3)#s2602 |I|=20 split=12/8 rHX_I=18 rHZ_I=17 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=108 css_red=54 id=True lp_sols=[(4, 1, 6, 1)]
+  [INDEP] E.2 F1(1,3)#s2602 |I|=16 split=4/12 rHX_I=14 rHZ_I=13 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=84 css_red=42 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] E.2 F1(3,1)#s2602 |I|=16 split=16/0 rHX_I=14 rHZ_I=14 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=80 css_red=40 id=True lp_sols=[(6, 1, 2, 1)]
+  [INDEP] E.2 F1(3,3)#s2602 |I|=24 split=12/12 rHX_I=22 rHZ_I=22 red=(36, 12, 2)/(36, 12, 2) flip=True rt=True css_phys=160 css_red=80 id=True lp_sols=[(6, 1, 6, 1)]
+  [INDEP] E.2 F1(3,2)#s2602 |I|=20 split=16/4 rHX_I=18 rHZ_I=17 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=112 css_red=56 id=True lp_sols=[(6, 1, 4, 1)]
+  [INDEP] E.2 F1(2,3)#s2602 |I|=20 split=12/8 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=116 css_red=58 id=True lp_sols=[(4, 1, 6, 1)]
+  [INDEP] E.2 F2(1,3)#s2602 |I|=16 split=4/12 rHX_I=14 rHZ_I=13 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=80 css_red=40 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] E.2 F2(3,1)#s2602 |I|=16 split=16/0 rHX_I=14 rHZ_I=12 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=68 css_red=34 id=True lp_sols=[(6, 1, 2, 1)]
+  [INDEP] E.2 F2(3,3)#s2602 |I|=24 split=12/12 rHX_I=22 rHZ_I=22 red=(36, 12, 2)/(36, 12, 2) flip=True rt=True css_phys=156 css_red=78 id=True lp_sols=[(6, 1, 6, 1)]
+  [INDEP] E.2 F2(3,2)#s2602 |I|=20 split=16/4 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=100 css_red=50 id=True lp_sols=[(6, 1, 4, 1)]
+  [INDEP] E.2 F1(1,3)#s2603 |I|=16 split=4/12 rHX_I=14 rHZ_I=13 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=88 css_red=44 id=True lp_sols=[(2, 1, 6, 1)]
+  [INDEP] E.2 F1(3,1)#s2603 |I|=16 split=16/0 rHX_I=14 rHZ_I=14 red=(12, 8, 2)/(12, 8, 2) flip=True rt=True css_phys=88 css_red=44 id=True lp_sols=[(6, 1, 2, 1)]
+  [INDEP] E.2 F1(3,3)#s2603 |I|=24 split=12/12 rHX_I=22 rHZ_I=22 red=(36, 12, 2)/(36, 12, 2) flip=True rt=True css_phys=176 css_red=88 id=True lp_sols=[(6, 1, 6, 1)]
+  [INDEP] E.2 F1(3,2)#s2603 |I|=20 split=16/4 rHX_I=18 rHZ_I=18 red=(24, 10, 2)/(24, 10, 2) flip=True rt=True css_phys=88 css_red=44 id=True lp_sols=[(6, 1, 4, 1)]
+[OK  ] E.2 fresh sample: >= 20 eligible instances analyzed with flip, roundtrip, representative-freedom, product identity and size solver all exact | eligible=67 analyzed=30
+  [SUMMARY] E.3 restricted CSS HX_I HZ_I^T = 0 on 0/43 analyzed instances (13 T23 + 30 fresh); nonzero on the rest
+[OK  ] E.3 every analyzed instance satisfies flip + roundtrip + product identity (structural correspondence holds universally in the sample) | rows=43
+
+========================================================================
+PART F -- final verdicts
+========================================================================
+
+F.1  Corrected reduced H_X: PROVED as a reduction.  H_X^red = R(H_X[:,I])
+     (orbit folding of the central z on rows and columns; entries
+     alpha + beta z) satisfies E(H_X^red) = H_X[:,I] exactly, on every
+     admissible instance tested (13/13 + fresh) and structurally for
+     arbitrary admissible subgroup-algebra matrices (B.2: every Def 2.10
+     entry is a coefficient at a product of group coordinates, invariant
+     under the central z).  Its treatment as an LP part over F_q[Z] is a
+     separate question -- see F.3.
+
+F.2  Corrected reduced H_Z: PROVED as a reduction, constructed
+     INDEPENDENTLY of the T25 H_X candidate (task requirement): the same
+     orbit folding applied to H_Z[:,I] with the same coordinate maps,
+     E(H_Z^red) = H_Z[:,I] exactly (13/13 + fresh).  It was NOT derived
+     from the H_X candidate; both come from the physical restrictions.
+
+F.3  Pairwise CSS compatibility: DISPROVED (as a general property of the
+     corrected pair; universality beyond the sample not claimed).
+     H_X[:,I] H_Z[:,I]^T != 0 on 13/13 T23 instances (and on the fresh
+     sample except 0/30 degenerate cases), hence by the *-homomorphism
+     (C.1) H_X^red (H_Z^red)^T != 0 as well -- exact identity verified
+     on every instance.  Therefore the corrected pair is NOT an LP pair
+     over F_q[Z] (every LP pair is CSS, Prop 2.9), and no choice of
+     orbit representatives or common row/column transformation can change
+     this (C.1/C.5).  Root cause: Def 2.10 gives orthogonality for the
+     FULL matrices only; restriction to the low-weight I of the Thm 3.8
+     proof breaks it (T20/T26 C.2).
+
+F.4  Rectangular Lemma 3.7 applicability: NOT ESTABLISHED (blocked,
+     not disproved as a statement): the lemma itself is fine over the
+     abelian F_q[Z] (T24/T25), but its gate -- the corrected reduced
+     matrices forming an admissible LP pair over F_q[Z] -- fails by F.3.
+     Weakest additional condition (D.4): the RESTRICTED CSS CONDITION
+     H_X[:,I] H_Z[:,I]^T = 0 (with the B.4 size system, which is
+     otherwise automatic).  Measured frequency of that condition in the
+     sample: see E.3.  Alternative route: the proof's own reduced pair
+     (CSS by construction) + T25 A.1's affine condition for the
+     zero-extension step.
+
+F.5  Consequence for the Q8 distance bound D >= floor(d_0/|G_AB|):
+     NEITHER PROVED NOR DISPROVED.  Nothing in F.1-F.4 establishes or
+     refutes the bound: the reduction machinery (F.1/F.2) is exact, but
+     the chain from the reduced pair to the bound needs either the
+     restricted CSS condition (F.4) or the disputed zero-extension step
+     (T25 A.1).  Finite computations cannot settle it (standing rule).
+
+========================================================================
+checks: 19/19 OK, 0 FAIL
+RESULT: ALL 19 CHECKS PASSED
+========================================================================

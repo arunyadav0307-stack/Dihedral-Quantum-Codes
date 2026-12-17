@@ -1,0 +1,175 @@
+# === (def210) bootstrap: t17 prefix 0..278
+# === (def210) bootstrap: t20 phys_cols_from_sets
+# === (def210) bootstrap: t22 helpers via AST (17)
+
+=== PART A: finite-d0>=6 constructions (cross-crafts, m=2..3) ===
+  X-(1,3)#0              d=(None,8,None,8) d0=8    min_w<=3 -> w=2 eligible=True
+  X-(3,1)#1              d=(12,None,8,None) d0=8    min_w<=3 -> w=2 eligible=True
+  X-(3,3)#2              d=(12,None,8,None) d0=8    min_w<=3 -> w=2 eligible=True
+  X-(3,2)#3              d=(8,None,8,None) d0=8    min_w<=3 -> w=2 eligible=True
+  X-(2,3)#4              d=(None,12,None,8) d0=8    min_w<=3 -> w=2 eligible=True
+  X-(1,3)#5              d=(None,12,None,8) d0=8    min_w<=3 -> w=2 eligible=True
+  X-(3,1)#6              d=(12,None,8,None) d0=8    min_w<=3 -> w=2 eligible=True
+  X-(3,3)#7              d=(12,None,8,None) d0=8    min_w<=3 -> w=2 eligible=True
+  X-(3,2)#8              d=(12,None,8,None) d0=8    min_w<=3 -> w=2 eligible=True
+  X-(2,3)#9              d=(None,12,None,8) d0=8    min_w<=3 -> w=2 eligible=True
+  Y-(1,3)#0              d=(None,8,None,6) d0=6    min_w<=2 -> w=2 eligible=True
+  Y-(3,1)#1              d=(9,None,6,None) d0=6    min_w<=2 -> w=2 eligible=True
+  Y-(3,3)#2              d=(9,None,6,None) d0=6    min_w<=2 -> w=2 eligible=True
+  Y-(3,2)#3              d=(8,None,4,None) d0=4    min_w<=1 -> w=None eligible=False
+  Z-m3-place-psi0        d=(12,None,8,None) d0=8    min_w<=3 -> w=None eligible=False
+  Z-m3-place-psi1        d=(12,None,8,None) d0=8    min_w<=3 -> w=None eligible=False
+  CTRL-(1,2)#0           d=(None,8,None,4) d0=4    min_w<=1 -> w=None eligible=False
+  CTRL-(2,1)#1           d=(8,None,4,None) d0=4    min_w<=1 -> w=None eligible=False
+  CTRL-(2,2)#2           d=(8,None,4,None) d0=4    min_w<=1 -> w=None eligible=False
+[OK]   A1: >=8 cross-craft instances with an m=3 place side
+[OK]   A1: every X-instance has finite d0 >= 6
+[OK]   A1: every X-instance is eligible with scalar w=2
+[OK]   A2: two-place family ran (4 instances)
+[OK]   A2: >=1 two-place construction with finite d0=6 and w=2 (d0=6 priority)
+[OK]   A3: fresh m=3 place instances ran (2)
+[OK]   A3: Z-instances have finite d0 in {8,12} (>=6)
+[OK]   A4: controls (nontrivial side m=2) have d0 <= 4
+
+=== PART B: reopen T22 finite-d0>=6 constructions (11) ===
+  replay: 82 instances, 11 with finite d0>=6
+[OK]   B0: replay recovers exactly the 11 T22 finite-d0>=6 tags
+[OK]   B0: replayed d0 values match T22 log exactly
+  m2-random-28       (2x2) d=(8,8,8,8) d0=8   cap=3 min_w<=3 -> w=None eligible=False
+  m2-random-29       (2x2) d=(6,8,6,8) d0=6   cap=2 min_w<=2 -> w=None eligible=False
+  m2-sym-4           (2x2) d=(8,None,8,None) d0=8   cap=3 min_w<=3 -> w=None eligible=False
+  m2-sym-7           (2x2) d=(6,None,6,None) d0=6   cap=2 min_w<=2 -> w=None eligible=False
+  mixed-1x2-14       (1x2) d=(None,6,None,6) d0=6   cap=2 min_w<=2 -> w=None eligible=False
+  mixed-1x2-16       (1x2) d=(None,8,None,8) d0=8   cap=3 min_w<=3 -> w=None eligible=False
+  mixed-1x2-17       (1x2) d=(None,8,None,8) d0=8   cap=3 min_w<=3 -> w=None eligible=False
+  mixed-1x2-19       (1x2) d=(None,8,None,8) d0=8   cap=3 min_w<=3 -> w=None eligible=False
+  m2-place-psi1      (2x2) d=(8,None,8,None) d0=8   cap=3 min_w<=3 -> w=None eligible=False
+  m2-place-psi3      (2x2) d=(8,None,8,None) d0=8   cap=3 min_w<=3 -> w=None eligible=False
+  m3-place-psi0      (3x3) d=(12,None,12,None) d0=12  cap=5 min_w<=5 -> w=None eligible=False
+[OK]   B1: all 11 instances re-verified with identical d0
+[OK]   B2: no eligible vector for d0=6 (cap2 done) / d0=8 (cap3 done)
+[OK]   B2: min weights for d0=6/8 instances are >=3 / >=4
+[OK]   B3: m3-place-psi0 (d0=12) min weight searched exactly through 5
+  B3 note: d0=12 min scalar weight <=5 -> None (eligible=False)
+
+=== PART C: eligible-vector membership tests (exact ranks) ===
+  eligible vectors queued: 13
+  X-(1,3)#0              w=2 d0=8 |I|=16 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=13 r2=13 equal=True | rowspace H_Z: concl=True | zero-extend: rH=24 rHz=24 equal=True
+  X-(3,1)#1              w=2 d0=8 |I|=16 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=14 r2=14 equal=True | rowspace H_Z: concl=True | zero-extend: rH=24 rHz=24 equal=True
+  X-(3,3)#2              w=2 d0=8 |I|=24 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=22 r2=22 equal=True | rowspace H_Z: concl=True | zero-extend: rH=72 rHz=72 equal=True
+  X-(3,2)#3              w=2 d0=8 |I|=20 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=17 r2=17 equal=True | rowspace H_Z: concl=True | zero-extend: rH=48 rHz=48 equal=True
+  X-(2,3)#4              w=2 d0=8 |I|=20 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=18 r2=18 equal=True | rowspace H_Z: concl=True | zero-extend: rH=48 rHz=48 equal=True
+  X-(1,3)#5              w=2 d0=8 |I|=16 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=14 r2=14 equal=True | rowspace H_Z: concl=True | zero-extend: rH=24 rHz=24 equal=True
+  X-(3,1)#6              w=2 d0=8 |I|=16 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=14 r2=14 equal=True | rowspace H_Z: concl=True | zero-extend: rH=24 rHz=24 equal=True
+  X-(3,3)#7              w=2 d0=8 |I|=24 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=22 r2=22 equal=True | rowspace H_Z: concl=True | zero-extend: rH=72 rHz=72 equal=True
+  X-(3,2)#8              w=2 d0=8 |I|=20 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=18 r2=18 equal=True | rowspace H_Z: concl=True | zero-extend: rH=48 rHz=48 equal=True
+  X-(2,3)#9              w=2 d0=8 |I|=20 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=18 r2=18 equal=True | rowspace H_Z: concl=True | zero-extend: rH=48 rHz=48 equal=True
+  Y-(1,3)#0              w=2 d0=6 |I|=16 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=13 r2=13 equal=True | rowspace H_Z: concl=True | zero-extend: rH=24 rHz=24 equal=True
+  Y-(3,1)#1              w=2 d0=6 |I|=16 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=14 r2=14 equal=True | rowspace H_Z: concl=True | zero-extend: rH=24 rHz=24 equal=True
+  Y-(3,3)#2              w=2 d0=6 |I|=24 IA=[(0, 0)] IB=[(0, 0)]
+      premise=True | kerH_X[I]: r1=22 r2=22 equal=True | rowspace H_Z: concl=True | zero-extend: rH=72 rHz=72 equal=True
+[OK]   C1: >=10 eligible finite-d0 vectors tested
+[OK]   C2: premise (c[I] in ker HX[:,I] and rowspace HZ[:,I]) holds for all eligible vectors
+  C-note: conclusions TRUE 13/13; zero-extension TRUE 13/13 (findings, not asserted)
+
+=== PART D: structural claim "m>=2, w=2 => d0<=4" ===
+D1. Assumptions of the claim (as stated in T22 S6):
+    (a) q=5, G=Q8, m_A,m_B >= 2 with the admissible subgroup config;
+    (b) c in ker H_X has scalar Hamming weight exactly 2;
+    (c) both factor codes nontrivial with place-type determinants
+        (det vanishing at >=1 character), i.e. finite d0;
+    (d) entries are arbitrary elements of the subgroup algebras
+        F_q[G_A], F_q[G_B] (no further restriction).
+D2. Proportional-column condition (derived + verified):
+    w_H(c)=2 with c = a*e_r + b*e_s (a,b in F_q^*) gives
+    HX[:,r]*a + HX[:,s]*b = 0 => HX[:,s] = -(b^-1 a)*HX[:,r]:
+    proportional columns with BOTH scalars nonzero (field fact).
+    Same-block value condition (def210 layout): A[i,j] = lam*A[i,j']
+    entrywise for all rows i (or the T-twisted form under the
+    transpose layout); cross-block: support equality forces
+    A[i!=i0,j0]=0, B[s!=s0,t0]=0 with delta-matched entries.
+    example: X-(1,3)#0, w=2, support positions=[0, 24]
+[OK]   D2: the two support positions lie in different factor terms (cross pair)
+    A-term decode: (j,s,gp)=(0,0,0); B-term decode: (ip,t,gp)=(0,0,0)
+[OK]   D2: group-coordinate match gp_A == gp_B
+[OK]   D2: single-nonzero-row columns on both sides
+[OK]   D2: matched rows (i0 == ip)
+[OK]   D2: zeroed rows A[i!=i0,j0]=0, B[s!=s0,t0]=0
+[OK]   D2: delta-matched supports (equal support sets)
+    scalars on the support: c[r]=1, c[s]=1 (both nonzero)
+D3. Conclusion checks for arbitrary allowed coefficients:
+    (i) entrywise same-block w=2 (A[i,1] = lam*A[i,0], det = 0,
+        60 draws with explicit kernel vector):
+        explicit w=2 in ker HX: 60/60; finite d0 histogram: {2: 59, 1: 1}
+[OK]   D3(i): explicit entrywise same-block w=2 vector lies in ker H_X (both scalars nonzero)
+        [PROVED bound] det=0 at m=2 => single-place kernel vector => d <= 8 (each place kernel nonempty, weight 4*coords <= 8).
+        observed d0 histogram above (see D4 for the <=4 status).
+    (ii) structured m=2 place+zero blocks (the A-side of the cross
+         craft; 60 draws): measure (d(A), d(A^T)):
+        (d(A), d(A^T)) histogram: {(8, 4): 60}
+[OK]   D3(ii): every structured m=2 place+zero draw has one side with d <= 4 (observed)
+    (iii) cross-pair m=2 search (nontrivial side m=2, 60 draws):
+        d0 histogram: {4: 60}
+[OK]   D3(iii): no cross w=2 instance with d0 >= 6 at m=2 (60 constructed)
+    (iv) cross-pair m>=3 counterexamples to "d0<=4":
+[OK]   D3(iv): >=1 cross w=2 instance with finite d0 >= 6 at m>=3 (REFUTES the claim as stated)
+        counterexamples: [('X-(1,3)#0', 'd0=8', 'w=2'), ('X-(3,1)#1', 'd0=8', 'w=2'), ('X-(3,3)#2', 'd0=8', 'w=2'), ('X-(3,2)#3', 'd0=8', 'w=2'), ('X-(2,3)#4', 'd0=8', 'w=2'), ('X-(1,3)#5', 'd0=8', 'w=2')]
+D4. Separation of proved structural results from observations:
+    [PROVED]   w_H(c)=2 => the two support columns of H_X are
+               proportional with BOTH scalars nonzero (F_q field).
+    [PROVED]   cross-pair support structure: A[i!=i0,j0]=0 and
+               B[s!=s0,t0]=0 with delta-matched nonzero entries
+               (forced by equality of the row sets; verified on
+               every family-X instance).
+    [PROVED]   same-block entrywise (det=0) at m=2 => d <= 8
+               (single-place kernel vector at any vanishing char).
+    [SUPPORTED] entrywise same-block det=0: observed d0 <= 2
+               (60 draws: {2:59, 1:1}); claim <=4 holds a fortiori.
+    [SUPPORTED] m=2 place+zero structure => one of d(A),d(A^T) <= 4
+               (60/60 draws, 0 exceptions; consistent with a
+               one-sided place-kernel argument, not formally proved).
+    [SUPPORTED] cross w=2 at m=2 => d0 <= 4 (60/60 draws).
+    [DISPROVED] "m>=2 forces d0<=4" as stated: family X gives w=2
+               vectors with d0=8 at (1,3),(3,1),(3,2),(3,3),(2,3).
+    [UNRESOLVED] complete generality of the m=2 cross d0<=4
+               statement (strong evidence, no complete proof).
+
+=== PART E: finite-d0 vs d0=inf classification ===
+  constructions this task: 30 total
+    finite d0 >= 6 : 26
+    finite d0 < 6  : 4 (blocked controls)
+    d0 = infinity  : 0
+  eligible (finite d0>=6, w < floor(d0/2)): 13
+  eligible breakdown by d0: {8: 10, 6: 3}
+  T22 reopened (11): eligible = 0
+[OK]   E1: >=10 GENUINE finite-d0 eligible nonzero low-weight vectors found
+[OK]   E2: T22 reopened instances: 0 eligible (search complete through the theorem-permitted weight for each d0)
+[OK]   E3: eligible vectors have scalar weight 2 (independent re-count under the scalar convention)
+  VERDICT: 13 genuine finite-d0 nonzero low-weight vectors
+  (d0 in {6,8}; breakdown printed above).
+  exist with w_H(c)=2 < floor(d0/2)=4 (T21 scalar weight).
+  These refute T22 S6's "w=2 => d0<=4" claim as stated and are
+  in-regime eligible instances for the Q8 bound.  The bound itself
+  remains NEITHER proved NOR disproved: no eligible vector violates
+  the implication (all membership conclusions held; see Part C).
+
+=== SUMMARY ===
+checks: 29/29 OK, 0 FAIL
+Part A: constructions finite d0>=6: X=10 Y=4 Z=2 CTRL=3
+Part B: T22 reopened: 11/11, eligible=0
+Part C: eligible membership tests: 13 (premise all TRUE; conclusions printed)
+Part D: claim as stated DISPROVED (m>=3 counterexamples); m=2 part SUPPORTED
+Part E: genuine finite-d0 low-weight vectors FOUND: 13
+RESULT: ALL 29 CHECKS PASSED

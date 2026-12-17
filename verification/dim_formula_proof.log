@@ -1,0 +1,128 @@
+=== [A] operator-level foundations (analytic claims, exact) ===
+  q=5:
+    A1  S rank=8 (want 8); char table rank=4 (want 4); odd basis rank=4 (want 4): OK
+    A2  Wedderburn idempotents e_chi, e_rho, rho-span M2: OK
+    A3  even blocks = diag(chi(x)) for L,R,L^i,R^i: OK
+    A4  T-transported odd blocks (4 claims) + L^T=L^iota: OK
+    A5  J-identities rho(x^iota)=J rho(x)^T J^-1 etc.: OK
+    A6  central projectors: R(e)=L(e), P^2=P, all four types commute, component ranks [1, 1, 1, 1, 4]: OK
+  q=13:
+    A1  S rank=8 (want 8); char table rank=4 (want 4); odd basis rank=4 (want 4): OK
+    A2  Wedderburn idempotents e_chi, e_rho, rho-span M2: OK
+    A3  even blocks = diag(chi(x)) for L,R,L^i,R^i: OK
+    A4  T-transported odd blocks (4 claims) + L^T=L^iota: OK
+    A5  J-identities rho(x^iota)=J rho(x)^T J^-1 etc.: OK
+    A6  central projectors: R(e)=L(e), P^2=P, all four types commute, component ranks [1, 1, 1, 1, 4]: OK
+=== [B-E] per-instance checks (originals -> components -> K) ===
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 8==8, rZ 8==8: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=16 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=8==N-rZ=8, vectors verified; K = dim - rX = 0 == N-rX-rZ = 0: OK
+  >> q=5 A=1x1 B=1x1: N=16 rX=8 rZ=8 K=0 ALL OK
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 32==32, rZ 32==32: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=140 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=32==N-rZ=32, vectors verified; K = dim - rX = 0 == N-rX-rZ = 0: OK
+  >> q=5 A=2x2 B=2x2: N=64 rX=32 rZ=32 K=0 ALL OK
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 16==16, rZ 16==16: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=40 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=24==N-rZ=24, vectors verified; K = dim - rX = 8 == N-rX-rZ = 8: OK
+  >> q=5 A=1x2 B=2x1: N=40 rX=16 rZ=16 K=8 ALL OK
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 16==16, rZ 16==16: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=56 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=24==N-rZ=24, vectors verified; K = dim - rX = 8 == N-rX-rZ = 8: OK
+  >> q=5 A=2x1 B=1x2: N=40 rX=16 rZ=16 K=8 ALL OK
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 48==48, rZ 48==48: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=340 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=56==N-rZ=56, vectors verified; K = dim - rX = 8 == N-rX-rZ = 8: OK
+  >> q=5 A=3x2 B=2x3: N=104 rX=48 rZ=48 K=8 ALL OK
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 8==8, rZ 8==8: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=16 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=8==N-rZ=8, vectors verified; K = dim - rX = 0 == N-rX-rZ = 0: OK
+  >> q=13 A=1x1 B=1x1: N=16 rX=8 rZ=8 K=0 ALL OK
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 32==32, rZ 32==32: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=238 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=32==N-rZ=32, vectors verified; K = dim - rX = 0 == N-rX-rZ = 0: OK
+  >> q=13 A=2x2 B=2x2: N=64 rX=32 rZ=32 K=0 ALL OK
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 16==16, rZ 16==16: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=62 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=24==N-rZ=24, vectors verified; K = dim - rX = 8 == N-rX-rZ = 8: OK
+  >> q=13 A=1x2 B=2x1: N=40 rX=16 rZ=16 K=8 ALL OK
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 16==16, rZ 16==16: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=42 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=24==N-rZ=24, vectors verified; K = dim - rX = 8 == N-rX-rZ = 8: OK
+  >> q=13 A=2x1 B=1x2: N=40 rX=16 rZ=16 K=8 ALL OK
+    B1  off-component blocks of U H V vanish (H_X, H_Z): OK
+    B2  sum of extracted component ranks == direct rank: rX 48==48, rZ 48==48: OK
+    B3  extracted scalar blocks == approved chi-formulas (entrywise, all 4 comps, both matrices): OK
+    C1  extracted M2 block == raw blocks built from Def 2.10 entries (entrywise): OK
+    C2  H_X: J-twist on u-slot == proposed; H_Z: J-twist on w-slot == proposed (entrywise): OK
+    C3  cross-twists FAIL as expected (w-twist wrong for H_X, u-twist wrong for H_Z): OK
+    C4  rank invariance under the twists: OK
+    D1  ORIGINAL H_X H_Z^T == 0 (exact): OK
+    D2  negative control: after the rank-transforms the pairing has nnz=530 > 0: OK (orthogonality NOT inherited)
+    E1  nullspace ker H_Z: dim=56==N-rZ=56, vectors verified; K = dim - rX = 8 == N-rX-rZ = 8: OK
+  >> q=13 A=3x2 B=2x3: N=104 rX=48 rZ=48 K=8 ALL OK
+============================================================
+PROOF-SUPPORT VERIFICATION: ALL CHECKS PASSED

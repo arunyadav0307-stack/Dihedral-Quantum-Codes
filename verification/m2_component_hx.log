@@ -1,0 +1,74 @@
+===== q = 5 =====
+p=0, r=2, p^2+r^2=-1 mod q: True
+Task 1  rho(g^-1) = J^-1 rho(g)^T J for all 8 g: VERIFIED
+        J = rho(i) = [[0, 1], [4, 0]], J^-1 = [[0, 4], [1, 0]], J^2 = [[4, 0], [0, 4]]
+Task 2  explicit basis S (columns = basis vectors, coords in group order ['0', '1', '2', '3', '4', '5', '6', '7']):
+        char columns 0..3 (v_chi(g)=chi(g)), odd columns 4..7 (O_g=e_g-e_-g), g=1,i,j,k
+[[1,1,1,1,1,0,0,0],
+ [1,1,1,1,4,0,0,0],
+ [1,1,4,4,0,1,0,0],
+ [1,1,4,4,0,4,0,0],
+ [1,4,1,4,0,0,1,0],
+ [1,4,1,4,0,0,4,0],
+ [1,4,4,1,0,0,0,1],
+ [1,4,4,1,0,0,0,4]]
+        T (odd coords -> vec rho(y)) =
+[[2,0,0,4],
+ [0,2,4,0],
+ [0,3,4,0],
+ [2,0,0,1]]
+        pattern match of the odd blocks in T-coordinates:
+          x=(1, 0, 0, 0):  L(x)^T ~ ['rhoT (x) I', 'I (x) rhoT', 'rho (x) I', 'I (x) rho', '(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(I(x)J)*rhoT (x) I*(I(x)J)^-1', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(I(x)J)*I (x) rhoT*(I(x)J)^-1', '(J(x)I)*rho (x) I*(J(x)I)^-1', '(I(x)J)*rho (x) I*(I(x)J)^-1', '(J(x)I)*I (x) rho*(J(x)I)^-1', '(I(x)J)*I (x) rho*(I(x)J)^-1']   R(x) ~ ['rhoT (x) I', 'I (x) rhoT', 'rho (x) I', 'I (x) rho', '(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(I(x)J)*rhoT (x) I*(I(x)J)^-1', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(I(x)J)*I (x) rhoT*(I(x)J)^-1', '(J(x)I)*rho (x) I*(J(x)I)^-1', '(I(x)J)*rho (x) I*(I(x)J)^-1', '(J(x)I)*I (x) rho*(J(x)I)^-1', '(I(x)J)*I (x) rho*(I(x)J)^-1']
+          x=i:  L(x)^T ~ ['rhoT (x) I', '(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(I(x)J)*rhoT (x) I*(I(x)J)^-1']   R(x) ~ ['I (x) rhoT', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(I(x)J)*I (x) rhoT*(I(x)J)^-1']
+          x=j:  L(x)^T ~ ['(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(J(x)I)*rho (x) I*(J(x)I)^-1']   R(x) ~ ['I (x) rhoT', 'I (x) rho', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(J(x)I)*I (x) rho*(J(x)I)^-1']
+          x=k:  L(x)^T ~ ['(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(J(x)I)*rho (x) I*(J(x)I)^-1']   R(x) ~ ['I (x) rhoT', 'I (x) rho', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(J(x)I)*I (x) rho*(J(x)I)^-1']
+
+===== q = 13 =====
+p=0, r=5, p^2+r^2=-1 mod q: True
+Task 1  rho(g^-1) = J^-1 rho(g)^T J for all 8 g: VERIFIED
+        J = rho(i) = [[0, 1], [12, 0]], J^-1 = [[0, 12], [1, 0]], J^2 = [[12, 0], [0, 12]]
+Task 2  explicit basis S (columns = basis vectors, coords in group order ['0', '1', '2', '3', '4', '5', '6', '7']):
+        char columns 0..3 (v_chi(g)=chi(g)), odd columns 4..7 (O_g=e_g-e_-g), g=1,i,j,k
+[[ 1, 1, 1, 1, 1, 0, 0, 0],
+ [ 1, 1, 1, 1,12, 0, 0, 0],
+ [ 1, 1,12,12, 0, 1, 0, 0],
+ [ 1, 1,12,12, 0,12, 0, 0],
+ [ 1,12, 1,12, 0, 0, 1, 0],
+ [ 1,12, 1,12, 0, 0,12, 0],
+ [ 1,12,12, 1, 0, 0, 0, 1],
+ [ 1,12,12, 1, 0, 0, 0,12]]
+        T (odd coords -> vec rho(y)) =
+[[ 2, 0, 0,10],
+ [ 0, 2,10, 0],
+ [ 0,11,10, 0],
+ [ 2, 0, 0, 3]]
+        pattern match of the odd blocks in T-coordinates:
+          x=(1, 0, 0, 0):  L(x)^T ~ ['rhoT (x) I', 'I (x) rhoT', 'rho (x) I', 'I (x) rho', '(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(I(x)J)*rhoT (x) I*(I(x)J)^-1', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(I(x)J)*I (x) rhoT*(I(x)J)^-1', '(J(x)I)*rho (x) I*(J(x)I)^-1', '(I(x)J)*rho (x) I*(I(x)J)^-1', '(J(x)I)*I (x) rho*(J(x)I)^-1', '(I(x)J)*I (x) rho*(I(x)J)^-1']   R(x) ~ ['rhoT (x) I', 'I (x) rhoT', 'rho (x) I', 'I (x) rho', '(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(I(x)J)*rhoT (x) I*(I(x)J)^-1', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(I(x)J)*I (x) rhoT*(I(x)J)^-1', '(J(x)I)*rho (x) I*(J(x)I)^-1', '(I(x)J)*rho (x) I*(I(x)J)^-1', '(J(x)I)*I (x) rho*(J(x)I)^-1', '(I(x)J)*I (x) rho*(I(x)J)^-1']
+          x=i:  L(x)^T ~ ['rhoT (x) I', '(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(I(x)J)*rhoT (x) I*(I(x)J)^-1']   R(x) ~ ['I (x) rhoT', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(I(x)J)*I (x) rhoT*(I(x)J)^-1']
+          x=j:  L(x)^T ~ ['(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(J(x)I)*rho (x) I*(J(x)I)^-1']   R(x) ~ ['I (x) rhoT', 'I (x) rho', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(J(x)I)*I (x) rho*(J(x)I)^-1']
+          x=k:  L(x)^T ~ ['(J(x)I)*rhoT (x) I*(J(x)I)^-1', '(J(x)I)*rho (x) I*(J(x)I)^-1']   R(x) ~ ['I (x) rhoT', 'I (x) rho', '(J(x)I)*I (x) rhoT*(J(x)I)^-1', '(J(x)I)*I (x) rho*(J(x)I)^-1']
+
+
+--- Task 3/4: assembly test ---
+q=5:
+    shape A=(1x1) B=(1x1): proposed == J-twisted true component: True
+    shape A=(2x2) B=(2x2): proposed == J-twisted true component: True
+    shape A=(1x2) B=(2x1): proposed == J-twisted true component: True
+  Task 4 verdict: proposal holds EXACTLY after the fixed J-twist on the u-slot: True
+q=13:
+    shape A=(1x1) B=(1x1): proposed == J-twisted true component: True
+    shape A=(2x2) B=(2x2): proposed == J-twisted true component: True
+    shape A=(1x2) B=(2x1): proposed == J-twisted true component: True
+  Task 4 verdict: proposal holds EXACTLY after the fixed J-twist on the u-slot: True
+
+--- raw vs proposed ---
+q=5:
+    raw first block = [rho(a^iota)] with a^iota = sum a_g g^-1 : rho(a^iota) = J rho(a)^T J^-1  -> holds
+    (for a = i: rho(i^iota) = rho(-i) = -J, while rho(i)^T = -J -> equal here;
+     for a = j: rho(j^iota) = -rho(j), while rho(j)^T = +rho(j) -> differ by sign,
+     i.e. the two forms genuinely differ; the fixed J-conjugation reconciles them.)
+q=13:
+    raw first block = [rho(a^iota)] with a^iota = sum a_g g^-1 : rho(a^iota) = J rho(a)^T J^-1  -> holds
+    (for a = i: rho(i^iota) = rho(-i) = -J, while rho(i)^T = -J -> equal here;
+     for a = j: rho(j^iota) = -rho(j), while rho(j)^T = +rho(j) -> differ by sign,
+     i.e. the two forms genuinely differ; the fixed J-conjugation reconciles them.)

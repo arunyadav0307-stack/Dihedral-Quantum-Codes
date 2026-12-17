@@ -1,0 +1,171 @@
+========================================================================
+PART A -- weight convention: inspection and implementation
+========================================================================
+  T17 implementation under audit:
+    | def blocks_of(c, lab, q):
+    |     """Block dictionary (reg, s1, s2) -> group-algebra vector (weight of c)."""
+    |     out = {}
+    |     for p, (reg, a1, a2, gi) in enumerate(lab):
+    |         if c[p] % q != 0:
+    |             key = (reg, a1, a2)
+    |             if key not in out:
+    |                 out[key] = np.zeros(8, dtype=np.int64)
+    |             out[key][gi] = (out[key][gi] + c[p]) % q
+    |     return out
+    | 
+    | def wH(c, lab, q):
+    |     return len(blocks_of(c, lab, q))
+  -> wH(c) = number of nonzero keys (reg, a1, a2) of blocks_of:
+     each key collects ALL |G| coefficients of the columns sharing
+     (reg, a1, a2); one nonzero scalar entry makes the block count.
+  Notation 3.6 (paper L1465-71): c = [c_1,...,c_m] in F_q^{|G|m};
+  Section 2 (L62): Hamming distance on F_q^n  =>  w_H = SCALAR.
+  [OK ] A: source inspection: T20's regime check used block-weight wH (convention error identified)
+  [OK ] A: w_scalar is the count of nonzero entries of the expanded vector
+  [OK ] A: full block: w_block = 1 but w_scalar = 8 (conventions differ)  (w_block=1, w_scalar=8)
+  [OK ] A: one nonzero per block: w_block = w_scalar = 2 (equal case)
+  [OK ] A: w_scalar >= w_block always (each nonzero block has >= 1 nonzero scalar entry)
+  [OK ] A: T20's Part C vector distinguishes the conventions: w_block = 1, w_scalar = 4  (w_block=1, w_scalar=4)
+
+========================================================================
+PART B -- re-audit of the T20 counterexample (q=5, a=4+i, b=4+j)
+========================================================================
+  d(C(A)) = 4, d(C(B)) = 4, d(C(A^T)) = 4, d(C(B^T)) = 4  (None = trivial code = distance infinity)
+  d0 = min of the four = 4; floor(d0/|G_AB|) = 2
+  [OK ] B: d0 = 4 (both factor codes and both transposes have distance 4)  ((4,4,4,4))
+  [OK ] B: H_X c = 0 (exact) -- kernel-vector claim intact  (nonzero rows=0)
+  scalar w_H(c) = 4; block-support weight = 1
+  [OK ] B: scalar w_H(c) = 4 (u = 1+i+i^2+i^3 has 4 nonzero coefficients)  (w_scalar=4)
+  [OK ] B: block-support weight = 1 (diagnostic; NOT the theorem's w_H)  (w_block=1)
+  exact selected sets: I_A = [(0, 0), (0, 1)], I_B = [], physical |I| = 8
+  [OK ] B: exact I_A = [(0,0),(0,1)], I_B = [] (one-sided, as in T20)
+  theorem hypothesis: w_H(c) < floor(d0/|G_AB|)  ->  4 < 2  =  False
+  [OK ] B: the claimed counterexample does NOT satisfy the theorem's weight hypothesis under the scalar convention (4 < 2 is false)  (w_scalar=4, floor(d0/2)=2)
+  [OK ] B: under the (incorrect) block convention the premise looked live 1 < 2 -- this is exactly T20's convention error  (w_block=1 < 2)
+  [OK ] B: with scalar weight the claimed inequality violation vanishes: |I_A| = 2 <= 4 = w_H(c)  (|I_A|=2, |I_B|=0, w_scalar=4)
+    Part C c: |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=6, aug=7) zero-ext in rowspace HZ=False
+  [OK ] B: T20's claimed failure for the Part C c reproduces exactly (premise true, conclusion false, zero-extension false)  (prem=True, concl=False, zext=False)
+  [OK ] B: ...but it is OUT-OF-REGIME under the scalar convention, so it may NOT be used to challenge a proof step  (w_scalar=4 !< floor(d0/2)=2)
+  D(LP) on this instance (weight search, max 4) = 4; theorem bound floor(d0/2) = 2 -> statement unrefuted here
+
+========================================================================
+PART C -- all 21 T20 random trials under the scalar convention
+========================================================================
+    trial 0 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=5, aug=5) zero-ext in rowspace HZ=True
+    trial 0 (both): w_scalar=4, w_block=2, d0=2, floor(d0/2)=1, regime=False, concl=True, zero-ext=True
+    trial 1 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 1 (both): w_scalar=4, w_block=2, d0=4, floor(d0/2)=2, regime=False, concl=True, zero-ext=True
+    trial 2 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 2 (one-sided): w_scalar=3, w_block=1, d0=3, floor(d0/2)=1, regime=False, concl=True, zero-ext=True
+    trial 3 (both): |I|=12 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 3 (both): w_scalar=4, w_block=2, d0=2, floor(d0/2)=1, regime=False, concl=True, zero-ext=True
+    trial 4 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 4 (one-sided): w_scalar=4, w_block=1, d0=4, floor(d0/2)=2, regime=False, concl=True, zero-ext=True
+    trial 5 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 5: d0 = None (all four factor codes trivial): LP dim = 0 -> no logicals, D = infinity; theorem statement consistent
+    trial 5 (both): w_scalar=4, w_block=2, d0=None, floor(d0/2)=None, regime=True, concl=True, zero-ext=True
+    trial 6 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=5, aug=5) zero-ext in rowspace HZ=True
+    trial 6 (both): w_scalar=4, w_block=2, d0=2, floor(d0/2)=1, regime=False, concl=True, zero-ext=True
+    trial 7 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=4, aug=5) zero-ext in rowspace HZ=False
+    trial 7 (both): w_scalar=3, w_block=2, d0=2, floor(d0/2)=1, regime=False, concl=False, zero-ext=False
+    trial 8 (both): |I|=16 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=6, aug=7) zero-ext in rowspace HZ=False
+    trial 8 (both): w_scalar=4, w_block=2, d0=3, floor(d0/2)=1, regime=False, concl=False, zero-ext=False
+    trial 10 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=6, aug=7) zero-ext in rowspace HZ=False
+    trial 10 (one-sided): w_scalar=3, w_block=1, d0=3, floor(d0/2)=1, regime=False, concl=False, zero-ext=False
+    trial 11 (one-sided): |I|=4 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=2, aug=3) zero-ext in rowspace HZ=False
+    trial 11 (one-sided): w_scalar=2, w_block=1, d0=2, floor(d0/2)=1, regime=False, concl=False, zero-ext=False
+    trial 12 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 12 (both): w_scalar=4, w_block=2, d0=4, floor(d0/2)=2, regime=False, concl=True, zero-ext=True
+    trial 13 (both): |I|=12 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 13 (both): w_scalar=4, w_block=2, d0=4, floor(d0/2)=2, regime=False, concl=True, zero-ext=True
+    trial 14 (both): |I|=16 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=7, aug=8) zero-ext in rowspace HZ=False
+    trial 14 (both): w_scalar=4, w_block=2, d0=4, floor(d0/2)=2, regime=False, concl=False, zero-ext=False
+    trial 15 (one-sided): |I|=4 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=3, aug=4) zero-ext in rowspace HZ=False
+    trial 15 (one-sided): w_scalar=2, w_block=1, d0=2, floor(d0/2)=1, regime=False, concl=False, zero-ext=False
+    trial 16 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 16 (one-sided): w_scalar=3, w_block=1, d0=3, floor(d0/2)=1, regime=False, concl=True, zero-ext=True
+    trial 19 (one-sided): |I|=4 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=2, aug=3) zero-ext in rowspace HZ=False
+    trial 19 (one-sided): w_scalar=2, w_block=1, d0=2, floor(d0/2)=1, regime=False, concl=False, zero-ext=False
+    trial 20 (both): |I|=12 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 20 (both): w_scalar=4, w_block=2, d0=4, floor(d0/2)=2, regime=False, concl=True, zero-ext=True
+    trial 21 (both): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=6, aug=6) zero-ext in rowspace HZ=True
+    trial 21 (both): w_scalar=4, w_block=2, d0=4, floor(d0/2)=2, regime=False, concl=True, zero-ext=True
+    trial 22 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=True (rank HZ[:,I]=8, aug=8) zero-ext in rowspace HZ=True
+    trial 22 (one-sided): w_scalar=3, w_block=1, d0=3, floor(d0/2)=1, regime=False, concl=True, zero-ext=True
+    trial 23 (one-sided): |I|=8 prem(c[I] in ker HX[:,I])=True concl(c[I] in rowspace HZ[:,I])=False (rank HZ[:,I]=6, aug=7) zero-ext in rowspace HZ=False
+    trial 23 (one-sided): w_scalar=3, w_block=1, d0=3, floor(d0/2)=1, regime=False, concl=False, zero-ext=False
+  population: 21 trials (both=12, one-sided=9); satisfying the weight premise: 1/21
+  conclusion failures reproduced: [7, 8, 10, 11, 14, 15, 19, 23]
+  -> IN-regime conclusion failures: 0 (trials [])
+  -> OUT-of-regime conclusion failures: 8 (trials [7, 8, 10, 11, 14, 15, 19, 23])
+  trials with d0 = None (premise vacuously true): [5]
+  [OK ] C: trial population replicated exactly (21 trials: 12 both, 9 one-sided)  (n=21, both=12, one=9)
+  [OK ] C: premise c[I] in ker HX[:,I] holds on all 21 trials (supp subset I)
+  [OK ] C: T20's eight conclusion failures reproduce exactly  ([7, 8, 10, 11, 14, 15, 19, 23])
+  [OK ] C: ALL eight conclusion failures are OUT-OF-REGIME (w_scalar >= floor(d0/2)); none may challenge the proof step  (in-regime=0, out=8)
+  [OK ] C: the single weight-premise-satisfying trial (trial 5, d0 = infinity) has conclusion TRUE and zero-extension TRUE  (regime trials=[5])
+  [OK ] C: trial 5 has LP dim 0 (D = infinity) -- theorem statement consistent on the only in-regime instance  (lp_dim={5: 0})
+  [OK ] C: every tested nonzero kernel vector has w_scalar >= 2 (weight-1 kernel vectors impossible: HX has no zero columns), so for d0 <= 4 the premise w < floor(d0/2) is vacuous  (min w_scalar=2)
+
+========================================================================
+PART D -- |I_mu| <= w_H(c) with scalar Hamming weight
+========================================================================
+  populations tested: Part C instance + 21 T20 trials + 11 fresh random kernel vectors
+  scalar-weight violations of |I_mu| <= w_H(c): 0 (instance/trial) + 0/11 (fresh)
+  block-weight violations on the SAME fresh population: 3/11  (T20 measured 3/11 -- reproduced)
+  analytic argument: I_mu (paper: 'columns of sharpA/B# incident to
+  nonzero elements of c') is the image of supp(c) under the map
+  p |-> (slot, coset(p)); distinct I_mu elements have disjoint
+  preimages, hence |I_mu| <= |supp(c)| = w_scalar(c).
+  [OK ] D: |I_mu| <= w_H(c) (SCALAR) holds on every tested vector (0 violations)  (viol=[], fresh=0/11)
+  [OK ] D: T20's block-weight violations reproduce on the fresh population (convention demonstrably matters)  (block_fail=3, tested=11)
+
+========================================================================
+PART E -- corrected verdicts
+========================================================================
+
+E1. Physical restriction H_X[:,I], H_Z[:,I] from Def 2.10 (T20 Part A):
+    PROVED ANALYTICALLY + finite (m=1,2; 0 entrywise diffs).  Weight-
+    convention independent -- UNCHANGED.
+
+E2. Reduced-HZ identification (T20 Part A candidates): the paper's
+    printed HZ[I] is NOT the physical restriction (structural, finite:
+    0 rows one-sided / rowspace differs) -> the bridge as printed is
+    DISPROVED as a matrix identity (not a weight-regime claim);
+    an identification exists via the Z-contraction (R3).  UNCHANGED.
+
+E3. Rectangular Lemma 3.7 (T20 Part B): COMPUTATIONALLY SUPPORTED ONLY
+    in the well-formed (full-I) regime + analytic sketch; printed
+    application CSS-ill-typed for partial/one-sided I.  UNCHANGED
+    (no weight convention involved).
+
+E4. Column-count inequality |I_mu| <= w_H(c) with the CORRECT scalar
+    convention: PROVED ANALYTICALLY (injection I_mu -> supp(c), above)
+    and 0 violations on all 33 tested vectors.  T20's
+    "DISPROVED by in-regime counterexample" is RETRACTED: it used
+    block-weight wH in the theorem hypothesis (source-checked, Part A),
+    and the example is OUT of regime under the scalar convention
+    (w_scalar = 4 is not < floor(d0/2) = 2) while the inequality itself
+    holds (|I_A| = 2 <= 4).
+
+E5. Implication c[I] in ker HX[:,I] => c[I] in rowspace HZ[:,I] and the
+    paper's zero-extension step: T20 claimed DISPROVED "in-regime".
+    Corrected: of the 21 trials only 1 satisfies the scalar
+    weight premise (trial 5, d0 = infinity, premise vacuously true) and
+    its conclusion AND zero-extension both HOLD; all
+    8 conclusion failures
+    [7, 8, 10, 11, 14, 15, 19, 23] are OUT-OF-REGIME
+    (w_scalar >= floor(d0/2)), as is the Part B instance (4 !< 2).
+    => UNRESOLVED: no in-regime counterexample exists; T20's in-regime
+    disproof is RETRACTED.  (Not proved either: the zero-extension step
+    still lacks justification in the paper's text -- E2 gap.)
+
+E6. Q8 distance bound D >= floor(d0/|G_AB|): UNRESOLVED.  No valid
+    low-weight (in-regime) counterexample to the statement exists
+    (T20's candidates fail the scalar weight premise); the proof chain
+    retains the E2 identification gap, the E3 ill-typed application, and
+    E5's status above.  No theorem-level bound claimed.
+
+========================================================================
+=== SUMMARY: 25 OK, 0 FAIL ===
+T21 DONE

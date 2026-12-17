@@ -1,0 +1,219 @@
+========================================================================
+SECTION 0 -- foundations loaded from prior audited scripts
+========================================================================
+  [REPLAY] t17 prefix loaded (0..278); whitelisted names injected
+  [REPLAY] t20 phys_cols, t22 convH/invH/factor_ds, t23 crafts+MITM
+  [REPLAY] t24 function definitions + constants extracted
+
+========================================================================
+SECTION 0 -- T25 prefix loaded (check/tag, def210, crafts, MITM, build_I)
+========================================================================
+
+========================================================================
+PART A -- original Theorem 3.8 proof chain (from the rendered source)
+========================================================================
+
+  Source: paper pages 12-13 (proof_p12.png / proof_p13.png, superseding OCR).
+  Notation: l_A = [G_A : G_AB], l_B = [G_B : G_AB]; the proof replaces
+  a_ij, b_ij by L_{G_AB}(a_ij)^T (blocks of size |G_A| over a G_AB basis)
+  and R_{G_AB}(b_ij):  sharpA = [L_{G_AB}(a_ij)^T],  Bsharp = [R_{G_AB}(b_ij)],
+  boldA = sharpA (+) I_{l_B},  boldB = I_{l_A} (+) Bsharp,
+  HX = [boldA (+) I_{mB}, -I_{mA} (+) boldB],
+  HZ = [I_{nA} (+) boldB, -boldA (+) I_{nB}]        (as typeset; note the
+  minus and the missing transposes vs Def 2.10 -- catalogued by T25 B.4).
+
+  IMPLICATION CHAIN (each step: hypotheses -> conclusion):
+
+  [I1]  hypothesis:  c in C(HX),  w_H(c) < floor(d0 / |G_AB|).
+  [I2]  support -> index sets:  I_A subset [mA lA], I_B subset [mB lB] label
+        the sharpA/Bsharp columns incident to c; J = I_A x [lB mB] u
+        I_B x [lA mA]; physical I; |J_mu| = |G_AB| |I_mu| <= |G_AB| w_H(c).
+        IMPLICIT HYPOTHESIS (the identification): the F_q-columns of the
+        unfolded sharpA/Bsharp columns coincide with the physical columns
+        of HX (and similarly on the HZ side).  Printed form: DISPROVED
+        (T25 B.2/B.3 -- shape and rowspace mismatch); corrected form:
+        SUPPORTED, not proved for all admissible matrices (T26 F.1/F.2).
+  [I3]  count -> full column rank:  |J_mu| <= |G_AB| w_H(c) < d0 gives at
+        most d0-1 columns; a dependency would yield a codeword of weight
+        < d0 (scalar, using I2's identification), contradicting d0;
+        hence dim C(sharpA[I_A]) = dim C(Bsharp[I_B]) = 0.
+        Depends on I2 (distance link) -- arithmetic itself is exact.
+  [I4]  Lemma 3.7 over F_q[G_AB] (abelian) with the rectangular extension
+        (full column rank is the operative hypothesis, T25 C.1-C.3):
+        dim LP(sharpA[I_A], Bsharp[I_B]) = 0  =>
+        C(HX[J]) = C(HZ[J])^perp.  The proof's own reduced pair is an LP
+        pair over the abelian G_AB, hence CSS BY CONSTRUCTION (Def 2.10 +
+        Prop 2.9 / kron commutation).  Gate note: the CORRECTED physical
+        reduction fails CSS (T26), so this step cannot be routed through
+        the physical restrictions.
+  [I5]  membership -> zero-extension:  c[J] in C(HX[J]) by construction
+        (needs I2's identification on HX)  =>  c[J] in C(HZ[J])^perp  =>
+        zero-extend on [2 mA mB] \ I  =>  c in C(HZ)^perp.
+        DISPUTED STEP: the bare implication is false (T25 A.3); the exact
+        condition is S n K != empty (T27 A.1); proved for the Task 23
+        recipe's c (T28 D.1); general case OPEN.
+  [I6]  symmetric argument for c in C(HZ) with w < floor(d0/|G_AB|)
+        =>  c in C(HX)^perp;  hence no nontrivial logical below
+        floor(d0/|G_AB|)  =>  D >= floor(d0/|G_AB|) = floor(d0/2) for Q8.
+        Depends on I5 (both directions use the same zero-extension).
+
+  Status: I1 hypothesis; I2 GAP (printed disproved / corrected unproved);
+  I3 exact given I2; I4 valid for the proof's own pair, gate fails for the
+  corrected physical pair; I5 GAP (general implication unproved, bare form
+  false); I6 inherits I5.  => the chain does NOT currently prove the bound.
+
+[OK  ] A.1 T25 A.3 replay: stmt2 (restricted membership) TRUE while stmt3 (full membership) FALSE -- bare implication invalid | stmt2=True stmt3=False (c=(1,0) not in rowspace([1 1]))
+
+========================================================================
+PART B -- rectangular Lemma 3.7: Kunneth identity re-verification
+========================================================================
+[OK  ] B.1 rectangular LP pairs over F_q[Z] are CSS and satisfy k = 0 under full column rank (20 trials) | 20/20
+[OK  ] B.2 Kunneth identity k = h1A*h0B + h0A*h1B exact on random rectangular pairs (20 trials) | 20/20
+  [B] lemma statement: H abelian, factors over F_q[H] with full column rank (squareness unused) =>
+       dim LP = 0.  Numeric: identity holds with or without full column rank.
+
+========================================================================
+PART C -- reduced-pair audit: three distinct objects, kept separate
+========================================================================
+
+  Object 1 -- PHYSICAL RESTRICTIONS (H_X[:,I], H_Z[:,I]): what the bound
+    must ultimately justify.  CSS FAILS: H_X H_Z^T = 0 (full, Prop 2.9) but
+    restriction drops the outside-I columns, H_X[:,I] H_Z[:,I]^T =
+    -sum over columns outside I of outer products  (T26 D.3), nonzero for
+    the proof's low-weight I.  Measured below on all 252 instances.
+  Object 2 -- CORRECTED ORBIT REDUCTION (T26): z-folded F_q[Z]-matrices
+    with E o R = id; a genuine reduction of Object 1 for arbitrary
+    admissible matrices, but reduced CSS <=> restricted CSS (*-homomorphism,
+    T26 C.1), so it inherits Object 1's failure and is NOT an LP pair.
+  Object 3 -- THE PROOF'S OWN REDUCED PAIR (source, pages 12-13):
+    sharpA[I_A] (mA lA x |I_A| over F_q[G_AB]), Bsharp[I_B], with
+      HX[J] = [sharpA[I_A] (+) I_mB, -I_mA (+) Bsharp[I_B]]
+      HZ[J] = [I_{|IA|} (+) Bsharp[I_B]^T, sharpA[I_A]^T (+) I_{|IB|}]
+    This is a Def 2.10-pattern pair over the ABELIAN G_AB, hence CSS BY
+    CONSTRUCTION (checked numerically in Part B) and Lemma 3.7 applies to
+    it (rectangular version, full column rank from [I3]).
+    RELATION TO PHYSICAL: the printed identification is DISPROVED -- T25
+    B.2 (rowspace rank 2 vs physical 13/22) and B.3 (shape mismatch: the
+    printed HX[J] dropped the l_A/l_B tensor factors).  The shape
+    arithmetic is re-verified per instance below (C.1).  A corrected
+    identification is supported (T26 F.1/F.2) but not proved for all
+    admissible matrices.  No silent substitution is made here: verdicts
+    in Part E keep Objects 1 and 3 separate.
+
+========================================================================
+PART E -- executable checks on all previously established examples
+========================================================================
+[OK  ] E.1 (13 T23, seed 2301): instances audited | got 13
+[OK  ] E.1 (13 T23, seed 2301): fresh Def 2.10 == audited builder | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): T28-(i) no zero column of HX | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): T28-(ii) col_0 single-row support, value 1 | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): T28-(iii) cols proportional to col_0 = {0, 8nAmB} | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): T28-(iv) MITM singles-dict writer = (8nAmB, 1) | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): T28-(v) HZ[0,:] = e_0 + e_{8nAmB} | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): T28 theorem: recipe c == HZ[0,:] (lambda=1) | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): supp(c) subset I (build_I) | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): T27 A.1: y=e_0 solves restricted block (S) | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): T27 A.1: y=e_0 in K | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): canonical restricted certificate in K | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): I-split divides by l*m (printed-shape input) | 0/13 failed
+[OK  ] E.1 (13 T23, seed 2301): T25 B.3 printed HX/J vs HZ/J shape mismatch (2x) | 0/13 failed
+  [E.1 (13 T23, seed 2301)] restricted CSS holds on 0/13 (expected 0); sample nnz=[76, 68, 176]
+[OK  ] E.2 cohort 2: exactly the 69 T25 fresh eligible (seeds 2511-2515) | got 69
+[OK  ] E.2 cohort 3: the 30 T26 fresh analyzed (seeds 2601-2605, first 30 eligible) | got 30 (eligible 67)
+[OK  ] E.2 (99 non-T23 of the 112): instances audited | got 99
+[OK  ] E.2 (99 non-T23 of the 112): fresh Def 2.10 == audited builder | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): T28-(i) no zero column of HX | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): T28-(ii) col_0 single-row support, value 1 | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): T28-(iii) cols proportional to col_0 = {0, 8nAmB} | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): T28-(iv) MITM singles-dict writer = (8nAmB, 1) | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): T28-(v) HZ[0,:] = e_0 + e_{8nAmB} | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): T28 theorem: recipe c == HZ[0,:] (lambda=1) | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): supp(c) subset I (build_I) | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): T27 A.1: y=e_0 solves restricted block (S) | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): T27 A.1: y=e_0 in K | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): canonical restricted certificate in K | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): I-split divides by l*m (printed-shape input) | 0/99 failed
+[OK  ] E.2 (99 non-T23 of the 112): T25 B.3 printed HX/J vs HZ/J shape mismatch (2x) | 0/99 failed
+  [E.2 (99 non-T23 of the 112)] restricted CSS holds on 0/99 (expected 0); sample nnz=[80, 72, 176]
+[OK  ] E.3 (fresh seeds 2801-2810): instances audited | got 140
+[OK  ] E.3 (fresh seeds 2801-2810): fresh Def 2.10 == audited builder | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): T28-(i) no zero column of HX | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): T28-(ii) col_0 single-row support, value 1 | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): T28-(iii) cols proportional to col_0 = {0, 8nAmB} | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): T28-(iv) MITM singles-dict writer = (8nAmB, 1) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): T28-(v) HZ[0,:] = e_0 + e_{8nAmB} | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): T28 theorem: recipe c == HZ[0,:] (lambda=1) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): supp(c) subset I (build_I) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): T27 A.1: y=e_0 solves restricted block (S) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): T27 A.1: y=e_0 in K | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): canonical restricted certificate in K | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): I-split divides by l*m (printed-shape input) | 0/140 failed
+[OK  ] E.3 (fresh seeds 2801-2810): T25 B.3 printed HX/J vs HZ/J shape mismatch (2x) | 0/140 failed
+  [E.3 (fresh seeds 2801-2810)] restricted CSS holds on 0/140 (expected 0); sample nnz=[88, 80, 172]
+[OK  ] E.4 total = 252 previously established examples audited | got 252
+[OK  ] E.5 Task 28 derivation re-verified on all 252 (obligations (i)-(vi) + c = HZ[0,:]) | 252/252
+[OK  ] E.6 T27 affine criterion instance-level facts on all 252 (supp subset I, S n K, canonical y0 in K) | 252/252
+[OK  ] E.7 restricted CSS fails on all 43 previously analyzed instances (T26 scope) | 0 held of 43
+  [E] restricted CSS holds on 0/252 total (measure-only beyond the established 43)
+[OK  ] E.8 printed-pair shape mismatch (T25 B.3) re-verified on all 252 | 252/252
+  [E] weights observed: [2] (all c are the MITM minimum, lambda=1 row multiples)
+
+========================================================================
+PART F -- proof-dependency diagram
+========================================================================
+
+  [I1] c in C(HX), w_H(c) < floor(d0/|G_AB|)                    (hypothesis)
+    |
+  [I2] support -> index sets I_A, I_B, J, I;  |J_mu| = |G_AB||I_mu|
+    |     IDENTIFICATION of unfolded sharpA/Bsharp columns with physical
+    |     columns                                   *** GAP: printed form
+    |                                                 DISPROVED (T25 B.2/B.3);
+    |                                                 corrected form unproved
+    |                                                 for all admissible (T26) ***
+  [I3] <= d0-1 columns -> full column rank -> dim C = 0          (exact given I2)
+    |
+  [I4] Lemma 3.7 (rectangular, abelian F_q[G_AB]) -> dim LP = 0
+    |     -> C(HX[J]) = C(HZ[J])^perp
+    |     VALID for the proof's own pair (CSS by construction; Part B);
+    |     gate FAILS for the corrected physical reduction (CSS 0/43, T26)
+  [I5] c[J] in C(HX[J]) -> c[J] in C(HZ[J])^perp -> zero-extend
+    |     -> c in C(HZ)^perp
+    |     *** GAP: bare implication false (T25 A.3); exact condition
+    |     S n K != empty (T27 A.1); proved for the T23 recipe's c
+    |     (T28 D.1); general low-weight c OPEN ***
+  [I6] symmetric for C(HZ) -> no logical below floor(d0/|G_AB|)
+        -> D >= floor(d0/2)                            (inherits I5)
+
+  Verdicts (Part E of the task):
+  1. Task 23 construction-specific zero-extension: PROVED (T28 D.1,
+     obligations re-verified on 252/252 here).
+  2. Full Q8 Theorem 3.8 distance bound: NEITHER PROVED NOR DISPROVED
+     -- gaps I2 (general identification) and I5 (zero-extension for every
+     low-weight codeword) remain; no counterexample to the bound exists
+     in scope (searched instances all satisfy it).
+  3. Narrower family now provable: for the Task 3.8 craft family,
+     D >= 2 is proved (no zero column of HX => no weight-1 codeword);
+     D >= floor(d0/2) for the family would additionally require excluding
+     exotic weight-2 proportional pairs and covering weight-3 vectors for
+     ALL admissible draws -- NOT established.  Membership/zero-extension
+     for the recipe's specific c is proved (T28).
+  4. Valid counterexample to the bound: NONE FOUND (T27 D: 130 eligible
+     candidates, 0; T25 E.2: 69+14, 0) -- absence is evidence only.
+
+  Smallest missing mathematical statements:
+  M1  physical-to-reduced identification for all admissible matrices
+      (corrected form of I2: expanded sharpA/Bsharp columns = physical
+      columns, entrywise, for every admissible (A,B,I));
+  M2  zero-extension for every low-weight physical codeword:
+      S n K != empty whenever c in C(HX), supp(c) subset I,
+      w_H(c) < floor(d0/|G_AB|)  (or an argument replacing it);
+  M3  reconciliation of the proof's printed full HZ (minus, no
+      transposes) with Def 2.10's HZ -- the source formulas disagree
+      (T25 B.4 c/d), so the chain must be read against Def 2.10;
+  M4  for the family-wide bound: exclusion of exotic weight-2 pairs and
+      a no-weight-3 argument for arbitrary admissible draws.
+
+========================================================================
+checks: 52/52 OK, 0 FAIL
+RESULT: ALL 52 CHECKS PASSED
+========================================================================

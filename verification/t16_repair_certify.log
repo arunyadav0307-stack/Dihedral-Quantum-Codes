@@ -1,0 +1,142 @@
+========================================================================
+PART A — algebraic setting of the rectangular Lemma 3.7
+========================================================================
+  [OK ] A2: Q8 defining relations hold on the fresh table (i^4, j^2=i^2, j^-1 i j = i^-1)
+
+-- A1: coefficient algebra of the reduced matrices --
+  [OK ] A1: Q8 = disjoint union of FOUR cosets of Z (reps 1, i, j, k)
+  [OK ] A1: G_A = <i> = union of TWO Z-cosets (free rank 2 over F_q[Z])
+  [OK ] A1: G_B = <j> = union of TWO Z-cosets (free rank 2 over F_q[Z])
+  [OK ] A1: F_q[Z] commutative: L(x) = R(x) for x in F_q[Z] (reduced side)
+  [OK ] A1: reduced left-regular commutes with the central Z-action (F_q[Z]-linear)
+
+-- A2: F_q[Q8] structure (NOT a product of scalar fields) --
+  [OK ] A2: Q8 has 5 conjugacy classes => dim center F_5[Q8] = 5 (not 4)
+  [OK ] A2: exactly 4 linear characters of Q8 (through V4)
+  [OK ] A2: four central primitive idempotents e_chi (orthogonal, idempotent)
+  [OK ] A2: 2-dim irrep rho: Q8 -> GL_2(F_5) is a homomorphism
+  [OK ] A2: rho(F_5[Q8]) = M_2(F_5) (rank 4 on 4-dim space) => NOT scalar fields
+  [OK ] A2: dims: 4 linear blocks (1 each) + M_2 (4) = 8 = |G|; center 4+1 = 5
+
+-- A3: dimensions of modules and differentials --
+  full LP complex, (mA,mB)=(1,1) [n=m square, rectangular pair]:
+    C2 = R^{n n'}                      rank/F_q[Q8]=  1  rank/F_q[Z]=  4  dim/F_q=  8
+    C1 = R^{n m'} (+) R^{m n'}         rank/F_q[Q8]=  2  rank/F_q[Z]=  8  dim/F_q= 16
+    C0 = R^{m m'}                      rank/F_q[Q8]=  1  rank/F_q[Z]=  4  dim/F_q=  8
+  full LP complex, (mA,mB)=(2,1) [n=m square, rectangular pair]:
+    C2 = R^{n n'}                      rank/F_q[Q8]=  2  rank/F_q[Z]=  8  dim/F_q= 16
+    C1 = R^{n m'} (+) R^{m n'}         rank/F_q[Q8]=  4  rank/F_q[Z]= 16  dim/F_q= 32
+    C0 = R^{m m'}                      rank/F_q[Q8]=  2  rank/F_q[Z]=  8  dim/F_q= 16
+  reduced complex over F_q[Z] (Z = G_AB, ell_A = ell_B = 2):
+    modules: F_q[G_A]^{mA} (rank 2mA over F_q[Z], dim 4mA),
+             F_q[G_B]^{mB} (rank 2mB, dim 4mB);
+    C0_red = F_q[G_A]^{mA} (x)_{F_q[Z]} F_q[G_B]^{mB}:
+             rank 4 mA mB over F_q[Z], dim 8 mA mB over F_q (= full C0)
+    C1_red, C2_red: rank (2mA|mB'|+|IA|2mB)-type; dim = 2 x rank over F_q[Z]
+
+-- A4: factor complexes, tensor, d1 d2 = 0 --
+  [OK ] A4: Prop 2.4 holds fresh: L(a)^T R(b) = R(b) L(a)^T (20 random pairs)
+  [OK ] A4: A-natural = L(a)^T is RIGHT F_q[Q8]-linear (commutes with R(r))
+  [OK ] A4: A-natural is NOT left F_q[Q8]-linear for non-central a (witness r found)
+  [OK ] A4: B-natural = R(b) is LEFT F_q[Q8]-linear (commutes with L(r))
+
+-- A5: tensor-derived differentials == Def 2.10 (entrywise, exact) --
+  [OK ] A5: tensor-derived d1 == HX entrywise (Def 2.10, exact integers)
+  [OK ] A5: tensor-derived d2^T == HZ entrywise (Def 2.10, exact integers)
+  [OK ] A4: d1 d2 = 0 on random instances (entrywise; = Prop 2.4 cancellation)
+
+-- A6: HX is left F_q[Z]-linear; Kunneth conclusion --
+  [OK ] A6: HX commutes with the central Z-action (complex of left F_q[Z]-modules)
+  [OK ] A6: Kunneth conclusion k = 0 on all full-col-rank trials (F_q[Q8] semisimple)
+    (semisimplicity: Maschke, char 5 does not divide |Q8| = 8;
+     commutativity NOT needed: A-factor right-modules (x)_{R} left-modules;
+     flatness/projectivity automatic over a semisimple ring;
+     'dim C = 0' = the F_q-linear expanded map has ker 0 <=> the
+     corresponding right/left F_q[Q8]-module map is injective.)
+
+========================================================================
+PART B — independent certification of the Task 15 q=5 counterexample
+========================================================================
+  [OK ] B0: group table fresh from defining relations
+
+-- B1: complete 16x16 matrices (mod 5) --
+  HX =
+    2 0 0 0 1 0 0 0 4 0 0 0 0 4 0 0
+    0 2 0 0 0 1 0 0 0 4 0 0 4 0 0 0
+    0 0 2 0 0 0 0 1 0 0 4 0 0 0 0 4
+    0 0 0 2 0 0 1 0 0 0 0 4 0 0 4 0
+    0 1 0 0 2 0 0 0 4 0 0 0 4 0 0 0
+    1 0 0 0 0 2 0 0 0 4 0 0 0 4 0 0
+    0 0 1 0 0 0 2 0 0 0 4 0 0 0 4 0
+    0 0 0 1 0 0 0 2 0 0 0 4 0 0 0 4
+  HZ =
+    1 0 0 0 1 0 0 0 2 0 0 0 0 1 0 0
+    0 1 0 0 0 1 0 0 0 2 0 0 1 0 0 0
+    0 0 1 0 0 0 1 0 0 0 2 0 0 0 1 0
+    0 0 0 1 0 0 0 1 0 0 0 2 0 0 0 1
+    0 1 0 0 1 0 0 0 1 0 0 0 2 0 0 0
+    1 0 0 0 0 1 0 0 0 1 0 0 0 2 0 0
+    0 0 0 1 0 0 1 0 0 0 0 1 0 0 2 0
+    0 0 1 0 0 0 0 1 0 0 1 0 0 0 0 2
+  [OK ] B2: HX HZ^T = 0 (full CSS)
+  [OK ] B3: HX c^T = 0
+    supp(c) = [0, 1, 4, 5]  (all in reg0; ELEMS = [1,-1,i,-i,j,-j,k,-k])
+  [OK ] B3: supp(c) = {0,1,4,5} = {1, -1, j, -j}
+  [OK ] B3: w_H(c) = 1 (single block of c)
+    blocks touched: [(0, 0, 0)]
+  [OK ] B4: d0 = min{wt(v) : 0 != v in ker HX} = 4
+    computed d0 = 4; no kernel vector of weight < 4 exists (exact enum)
+    weight of c = 4 = d0; floor(d0/2) = 2; w_H(c) = 1 < 2 => ADMISSIBLE
+
+-- B5: HX[:,I] (8x4 mod 5) --
+    2 0 1 0
+    0 2 0 1
+    0 0 0 0
+    0 0 0 0
+    0 1 2 0
+    1 0 0 2
+    0 0 0 0
+    0 0 0 0
+  [OK ] B5: displayed entries match the Task 15 report exactly
+  [OK ] B5: rank HX[:,I] = 3
+  [OK ] B5: (3,2,4,1) is in ker HX[:,I] and nonzero
+  [OK ] B5: dim ker HX[:,I] = 1 (so the kernel vector is unique up to scale)
+
+-- B6: HZ[:,I] c[I]^T = [3, 2, 0, 0, 4, 1, 0, 0]  (mod 5)
+  [OK ] B6: HZ[:,I] c[I]^T != 0 (selected-vector conclusion FAILS)
+    c[I] in rowspace(H_Z[:,I])? True  (T13 KR condition: needs True; so c is NOT a kernel-restricted witness)
+    K = 0; c in rowspace(H_Z)? True
+
+-- B7: implication invalidated by this example --
+    Weight argument gives: w_H(c)=1 < floor(d0/2)=2, supp(c) subset I,
+    c[I] in ker(H_X[:,I]) (premise of Thm 3.8's reduced step).
+    The proof then claims 'hence c[I] in C(H_Z[I])^perp', i.e.
+    H_Z[:,I] c[I] = 0.  Here H_Z[:,I] c[I] = [3, 2, 0, 0, 4, 1, 0, 0] != 0, so the implication
+    'c[I] in C(H_X[I])  =>  c[I] in C(H_Z[I])^perp' (restricted CSS)
+    FAILS at an ADMISSIBLE, in-regime instance (d0 = 4).  It also
+    refutes the Task 15 full-column-rank alternative (rank 3 < 4).
+    This invalidates the proof step, not the bound D >= floor(d0/2).
+
+========================================================================
+PART C — verdicts
+========================================================================
+  1. Coefficient algebra / module formulation: REPAIRED & VERIFIED.
+     Reduced matrices: F_q[Z], Z = G_AB = {1,z} abelian (paper's own
+     sentence: 'since F_q[G_AB] commutative... Lemma 3.7'), four coset
+     blocks in Q8, two in G_A and G_B.  Full LP: tensor over F_q[Q8]
+     of a RIGHT A-factor and a LEFT B-factor; F_q[Q8] ~= F_q^4 (+) M_2
+     (semisimple by Maschke; NOT scalar fields).
+  2. Rectangular Lemma 3.7: PROVED under the repaired hypotheses
+     (H abelian for the reduced statement; semisimple F_q[Q8] +
+     injective factor maps for the full statement; Kunneth via
+     homotopy splitting over a semisimple ring).
+  3. Task 15 q=5 counterexample: INDEPENDENTLY VERIFIED (clean-room
+     group table, Def 2.3/2.10 rebuilt from scratch; all checks above).
+  4. General Q8 distance bound: UNRESOLVED.  Exact remaining
+     obstruction: the reduced-stage premise 'c[I] in C(H_Z[I])^perp'
+     for weight-bounded c (now refuted IN-REGIME by this example) has
+     no replacement lemma; the general kernel-restricted no-witness
+     step (Task 13) remains computational, not proven.
+========================================================================
+T16 DONE — 0 FAIL(s)
+========================================================================

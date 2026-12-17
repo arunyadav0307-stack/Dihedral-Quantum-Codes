@@ -1,0 +1,14 @@
+===== q = 5 =====
+analytic identities [R(x)^T = R(x^iota); rho(x^iota)=J rho^T J^-1; rho(x^iota)^T = -J rho J; J(-J rho J)J^-1 = rho]: OK
+  A=(1x1) B=(1x1): raw==prop False | J-on-w==prop True | J-on-a==prop False (H_X twist) | both==prop False | ranks raw/Jw/prop = 4/4/4
+  A=(2x2) B=(2x2): raw==prop False | J-on-w==prop True | J-on-a==prop False (H_X twist) | both==prop False | ranks raw/Jw/prop = 15/15/15
+  A=(1x2) B=(2x1): raw==prop False | J-on-w==prop True | J-on-a==prop False (H_X twist) | both==prop False | ranks raw/Jw/prop = 8/8/8
+  verdict: proposed holds EXACTLY after J on the w-slot: True; raw never equals proposed: True; H_X-style twist (J on u) does NOT yield proposed: True; both-slot twist fails: True
+
+===== q = 13 =====
+analytic identities [R(x)^T = R(x^iota); rho(x^iota)=J rho^T J^-1; rho(x^iota)^T = -J rho J; J(-J rho J)J^-1 = rho]: OK
+  A=(1x1) B=(1x1): raw==prop False | J-on-w==prop True | J-on-a==prop False (H_X twist) | both==prop False | ranks raw/Jw/prop = 4/4/4
+  A=(2x2) B=(2x2): raw==prop False | J-on-w==prop True | J-on-a==prop False (H_X twist) | both==prop False | ranks raw/Jw/prop = 16/16/16
+  A=(1x2) B=(2x1): raw==prop False | J-on-w==prop True | J-on-a==prop False (H_X twist) | both==prop False | ranks raw/Jw/prop = 8/8/8
+  verdict: proposed holds EXACTLY after J on the w-slot: True; raw never equals proposed: True; H_X-style twist (J on u) does NOT yield proposed: True; both-slot twist fails: True
+

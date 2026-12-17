@@ -1,0 +1,137 @@
+algebra relations (chars, rho hom, idempotents e_chi/e_rho, spanning M2): q= 5 -> OK
+ex1 a=b=1 (K=0)                q= 5 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+ex2 a=b=1+z (K=8)              q= 5 N= 16 | direct rX=  4 rZ=  4 | formula rX=  4 rZ=  4 | orth=True | MATCH | Z5 full=0 vs 2*half=0
+ex3 a=i,b=1 (K=0)              q= 5 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #0                     q= 5 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #1                     q= 5 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #2                     q= 5 N= 16 | direct rX=  7 rZ=  7 | formula rX=  7 rZ=  7 | orth=True | MATCH | Z5 full=3 vs 2*half=4
+rand1x1 #3                     q= 5 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #4                     q= 5 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #5                     q= 5 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand2x2 #0                     q= 5 N= 64 | direct rX= 31 rZ= 31 | formula rX= 31 rZ= 31 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #1                     q= 5 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #2                     q= 5 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #3                     q= 5 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #4                     q= 5 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #5                     q= 5 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+mixed 1x2 / 2x1 #0             q= 5 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #1             q= 5 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #2             q= 5 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+rand3x3 #0                     q= 5 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #1                     q= 5 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #2                     q= 5 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+mixed 2x1 / 1x2 #0             q= 5 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 2x1 / 1x2 #1             q= 5 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+binary-sparse 2x2 #0           q= 5 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #1           q= 5 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #2           q= 5 N= 64 | direct rX= 30 rZ= 30 | formula rX= 30 rZ= 30 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+algebra relations (chars, rho hom, idempotents e_chi/e_rho, spanning M2): q=11 -> OK
+ex1 a=b=1 (K=0)                q=11 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+ex2 a=b=1+z (K=8)              q=11 N= 16 | direct rX=  4 rZ=  4 | formula rX=  4 rZ=  4 | orth=True | MATCH | Z5 full=0 vs 2*half=0
+ex3 a=i,b=1 (K=0)              q=11 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #0                     q=11 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #1                     q=11 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #2                     q=11 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #3                     q=11 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #4                     q=11 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #5                     q=11 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand2x2 #0                     q=11 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #1                     q=11 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #2                     q=11 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #3                     q=11 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #4                     q=11 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #5                     q=11 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+mixed 1x2 / 2x1 #0             q=11 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #1             q=11 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #2             q=11 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+rand3x3 #0                     q=11 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #1                     q=11 N=144 | direct rX= 71 rZ= 71 | formula rX= 71 rZ= 71 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #2                     q=11 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+mixed 2x1 / 1x2 #0             q=11 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 2x1 / 1x2 #1             q=11 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+binary-sparse 2x2 #0           q=11 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #1           q=11 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #2           q=11 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+algebra relations (chars, rho hom, idempotents e_chi/e_rho, spanning M2): q=13 -> OK
+ex1 a=b=1 (K=0)                q=13 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+ex2 a=b=1+z (K=8)              q=13 N= 16 | direct rX=  4 rZ=  4 | formula rX=  4 rZ=  4 | orth=True | MATCH | Z5 full=0 vs 2*half=0
+ex3 a=i,b=1 (K=0)              q=13 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #0                     q=13 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #1                     q=13 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #2                     q=13 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #3                     q=13 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #4                     q=13 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #5                     q=13 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand2x2 #0                     q=13 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #1                     q=13 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #2                     q=13 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #3                     q=13 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #4                     q=13 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #5                     q=13 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+mixed 1x2 / 2x1 #0             q=13 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #1             q=13 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #2             q=13 N= 40 | direct rX= 16 rZ= 15 | formula rX= 16 rZ= 15 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+rand3x3 #0                     q=13 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #1                     q=13 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #2                     q=13 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+mixed 2x1 / 1x2 #0             q=13 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 2x1 / 1x2 #1             q=13 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+binary-sparse 2x2 #0           q=13 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #1           q=13 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #2           q=13 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+algebra relations (chars, rho hom, idempotents e_chi/e_rho, spanning M2): q=17 -> OK
+ex1 a=b=1 (K=0)                q=17 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+ex2 a=b=1+z (K=8)              q=17 N= 16 | direct rX=  4 rZ=  4 | formula rX=  4 rZ=  4 | orth=True | MATCH | Z5 full=0 vs 2*half=0
+ex3 a=i,b=1 (K=0)              q=17 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #0                     q=17 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #1                     q=17 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #2                     q=17 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #3                     q=17 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #4                     q=17 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #5                     q=17 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand2x2 #0                     q=17 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #1                     q=17 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #2                     q=17 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #3                     q=17 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #4                     q=17 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #5                     q=17 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+mixed 1x2 / 2x1 #0             q=17 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #1             q=17 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #2             q=17 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+rand3x3 #0                     q=17 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #1                     q=17 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #2                     q=17 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+mixed 2x1 / 1x2 #0             q=17 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 2x1 / 1x2 #1             q=17 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+binary-sparse 2x2 #0           q=17 N= 64 | direct rX= 31 rZ= 31 | formula rX= 31 rZ= 31 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #1           q=17 N= 64 | direct rX= 30 rZ= 30 | formula rX= 30 rZ= 30 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #2           q=17 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+algebra relations (chars, rho hom, idempotents e_chi/e_rho, spanning M2): q=19 -> OK
+ex1 a=b=1 (K=0)                q=19 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+ex2 a=b=1+z (K=8)              q=19 N= 16 | direct rX=  4 rZ=  4 | formula rX=  4 rZ=  4 | orth=True | MATCH | Z5 full=0 vs 2*half=0
+ex3 a=i,b=1 (K=0)              q=19 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #0                     q=19 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #1                     q=19 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #2                     q=19 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #3                     q=19 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #4                     q=19 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand1x1 #5                     q=19 N= 16 | direct rX=  8 rZ=  8 | formula rX=  8 rZ=  8 | orth=True | MATCH | Z5 full=4 vs 2*half=4
+rand2x2 #0                     q=19 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #1                     q=19 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #2                     q=19 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #3                     q=19 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #4                     q=19 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+rand2x2 #5                     q=19 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+mixed 1x2 / 2x1 #0             q=19 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #1             q=19 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 1x2 / 2x1 #2             q=19 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+rand3x3 #0                     q=19 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #1                     q=19 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+rand3x3 #2                     q=19 N=144 | direct rX= 72 rZ= 72 | formula rX= 72 rZ= 72 | orth=True | MATCH | Z5 full=36 vs 2*half=36
+mixed 2x1 / 1x2 #0             q=19 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+mixed 2x1 / 1x2 #1             q=19 N= 40 | direct rX= 16 rZ= 16 | formula rX= 16 rZ= 16 | orth=True | MATCH | Z5 full=8 vs 2*half=8
+binary-sparse 2x2 #0           q=19 N= 64 | direct rX= 31 rZ= 31 | formula rX= 31 rZ= 31 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #1           q=19 N= 64 | direct rX= 30 rZ= 30 | formula rX= 30 rZ= 30 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+binary-sparse 2x2 #2           q=19 N= 64 | direct rX= 32 rZ= 32 | formula rX= 32 rZ= 32 | orth=True | MATCH | Z5 full=16 vs 2*half=16
+
+ALL CHECKS PASSED

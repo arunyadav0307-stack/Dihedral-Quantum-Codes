@@ -1,0 +1,962 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\dih}{D_{2n}}
+\newcommand{\gab}{G_{AB}}
+\newcommand{\ra}{\mathcal{R}_A}
+\newcommand{\rb}{\mathcal{R}_B}
+
+\title{Lifted-Product Quantum Codes over Dihedral Group Algebras:\\
+Identification of the Reduced Pair and the Status of the Distance Bound}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lifted-product (LP) quantum codes over group algebras were introduced in
+\cite{KovPry13} and extended to two-block group-algebra codes in \cite{LinPry23}.
+For codes built from two subgroups $G_A,G_B\subseteq \dih$ of the dihedral group, the
+main distance claim of the accompanying manuscript is the bound
+$D \ge \lfloor d_0/|\gab|\rfloor$, where $d_0$ is the minimum of the distances of four
+classical codes attached to the input matrices.  This paper completes that claim
+honestly.  We prove, from scratch and with all conventions pinned:
+(i) an \emph{identification theorem}: the reduced pair of $G_{AB}$-matrices used in the
+proof is entrywise equal to the physical parity-check blocks of the LP code under an
+explicit coordinate bijection (with three corrections to the original write-up);
+(ii) a \emph{column-independence lemma} that establishes the zero-dimension gate for the
+reduced factors, once the four codes of $d_0$ are defined as the kernel codes of the
+parity-check blocks;
+(iii) the \emph{distance bound itself at $m_A=m_B=1$} under the explicit numerical
+hypothesis $[G_A:G_{AB}]\le 2$ and $[G_B:G_{AB}]\le 2$, via a rank-equality lemma;
+and (iv) a \emph{conditional general theorem}: for arbitrary block sizes the bound follows
+from a single explicit hypothesis (G2), a zero-extension (CHECK2) statement that remains
+open.  The general bound is therefore neither proved nor disproved; the printed proof's
+final zero-extension step fails as written.  All claims are backed by deterministic
+computations over $\mathbb{Q}_8$, $D_8$ and $D_{16}$ reproducible from committed scripts.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Quantum low-density parity-check codes with asymptotically good parameters
+\cite{PanKal21,PanKal22} revived the study of algebraic code constructions.
+Group-algebra codes \cite{BarCha12,KovPry13,LinPry23,WanLinPry23} build parity checks
+from the regular representation of a finite group $G$; the \emph{lifted product}
+\cite{KovPry13} of two matrices $A\in\mathrm{Mat}_{m_A}(\Fq[G_A])$ and
+$B\in\mathrm{Mat}_{m_B}(\Fq[G_B])$ over subgroups $G_A,G_B\le G$ produces CSS-type
+quantum codes whose parameters depend on the interaction of $G_A$ and $G_B$ through
+their intersection $\gab = G_A\cap G_B$.
+
+The dihedral group algebra $\Fq[\dih]$ has a particularly explicit structure
+\cite{Bro15,VedDeu19,VedDeu20,BorJam21}, and the accompanying manuscript proposes a
+distance bound for lifted products built from two \emph{proper} subgroups
+$G_A,G_B\subseteq\dih$ whose intersection $\gab$ is abelian and normal in both, with
+index product $[G_A:\gab]\,[G_B:\gab]\,|\gab| = 2n$:
+\begin{equation}\label{eq:bound}
+D \;\ge\; \big\lfloor d_0/|\gab| \big\rfloor ,
+\qquad
+d_0 := \min\{\, d(C(A)),\, d(C(B)),\, d(C(A^{\top})),\, d(C(B^{\top})) \,\}.
+\end{equation}
+The proof of~\eqref{eq:bound} in the original manuscript runs through a
+\emph{reduced pair}: the input matrices are compressed to $\gab$-matrices, the code is
+restricted to the columns incident to a putative low-weight codeword $c$, a
+zero-dimension lemma for the reduced pair is invoked, and a final zero-extension step is
+supposed to transfer the conclusion back to the physical code.
+
+This paper completes that program with the following contributions.
+\begin{enumerate}
+\item \textbf{Identification theorem} (Theorem~\ref{thm:identification}): the reduced
+pair, under an explicit coordinate bijection $\psi$ and the pinned conventions of
+Section~\ref{sec:identification}, equals the physical parity-check blocks of $H_X$
+entrywise.  Three defects in the original write-up are repaired without changing the
+statement (Section~\ref{sec:identification}, Remark~\ref{rem:repairs}).
+\item \textbf{Column-independence lemma} (Lemma~\ref{lem:columns}): the zero-dimension
+gate $\dim C(\sharp A[I_A]) = \dim C(B\sharp[I_B]) = 0$ used in the proof of
+\eqref{eq:bound} is proved once the four codes of $d_0$ are defined, explicitly, as the
+kernel codes of the four parity-check blocks (Definition~\ref{def:d0}).
+\item \textbf{Distance bound at $m=1$} (Theorem~\ref{thm:m1}): for $m_A=m_B=1$ and
+$[G_A:\gab],[G_B:\gab]\le 2$, \eqref{eq:bound} is \emph{proved}.  The proof bypasses
+the reduced pair entirely, using a rank-equality lemma (Lemma~\ref{lem:rankeq}).
+\item \textbf{Conditional general theorem} (Theorem~\ref{thm:conditional}): for arbitrary
+$m_A,m_B$ (and for $m=1$ with larger indices), \eqref{eq:bound} follows from one
+explicit hypothesis (G2), a zero-extension statement proved at $m=1$ and open in
+general.  The general bound is thus neither proved nor disproved
+(Section~\ref{sec:status}).
+\item \textbf{Computational evidence} (Section~\ref{sec:examples}): deterministic
+verifications over $\mathbb{Q}_8$, $D_8$, $D_{16}$, all reproducible from scripts
+committed in the repository.
+\end{enumerate}
+
+Section~\ref{sec:prelim} fixes notation and recalls the $\mathbb{Q}_8$ algebra;
+Section~\ref{sec:quaternion} gives the quaternionic matrix representation and the
+character decomposition of $\Fq[\mathbb{Q}_8]$;
+Section~\ref{sec:css} states the CSS construction with its rank/dimension theorem;
+Section~\ref{sec:identification} proves the identification theorem;
+Section~\ref{sec:distance} proves the distance results;
+Section~\ref{sec:examples} collects the computations;
+Section~\ref{sec:status} lists limitations and the exact theorem status;
+Section~\ref{sec:conclusion} concludes.
+
+\section{Preliminaries and the $\mathbb{Q}_8$ algebra}\label{sec:prelim}
+
+\subsection{Groups and cosets}
+
+All groups are finite.  For a subgroup $H\le G$ and $g\in G$ write
+$gH = \{gh : h\in H\}$; a \emph{left transversal} of $H$ in $G$ is a set of coset
+representatives $\{t_1,\dots,t_{[G:H]}\}$ with $G = \bigsqcup_k t_kH$.
+A \emph{two-sided} transversal is used whenever both a group and its subgroup appear.
+Recall $|G_A G_B| = |G_A||G_B|/|G_A\cap G_B|$; hence the index product condition
+\begin{equation}\label{eq:index}
+[G_A:\gab]\,[G_B:\gab]\,|\gab| \;=\; |G|
+\end{equation}
+is equivalent to $G_AG_B = G$ when $\gab = G_A\cap G_B$.
+
+The \emph{dihedral group} of order $2n$ is
+$\dih = \langle r,s : r^n = s^2 = e,\; srs = r^{-1}\rangle$.
+The \emph{quaternion group} is
+$\mathbb{Q}_8 = \{\pm 1, \pm i, \pm j, \pm k\}$ with
+$i^2=j^2=k^2=ijk=-1$; equivalently
+$\mathbb{Q}_8 = \langle i,j : i^4 = e,\; i^2=j^2,\; jij^{-1}=i^{-1}\rangle$.
+Both are used below: $\dih$ is the setting of the main theorem, $\mathbb{Q}_8$ is the
+smallest non-abelian instance in which every step of Section~\ref{sec:identification}
+can be checked by hand (Section~\ref{sec:examples}).
+
+\subsection{Group algebras and regular representations}
+
+The group algebra $\Fq[G]$ consists of formal sums $\sum_{g\in G} a_g g$ with
+coefficientwise addition and convolution multiplication.  For $a\in\Fq[G]$ the
+\emph{left} and \emph{right} regular representations are the matrices
+\begin{equation}\label{eq:regular}
+L(a)[g,h] = a_{gh^{-1}}, \qquad R(a)[g,h] = a_{h^{-1}g},
+\end{equation}
+indexed by $g,h\in G$.  The map $a\mapsto L(a)$ is an $\Fq$-algebra homomorphism;
+$L(a)$ is invertible iff $a$ is a unit of $\Fq[G]$.  We write $\check a$ for the
+coefficient-inverted element $\check a_g = a_{g^{-1}}$; note
+$L(a)^{\top} = L(\check a)$ and, for $a\in\Fq[G_A]$ extended by zero to $G$,
+the matrix $L(a)$ acts only on columns and rows in $G_A$.
+
+For a subgroup $H\le G$ with transversal $\{t_k\}$, an element $a\in\Fq[G_A]$
+($H\le G_A$) has a unique expansion $a = \sum_k t_k\, a^{(k)}$ with
+$a^{(k)}\in\Fq[H]$.  Left multiplication by $a$ is right-$\Fq[H]$-linear on
+$\Fq[G_A] = \bigoplus_k t_k\Fq[H]$, and its matrix in the basis $\{t_k\}$ is the
+$\ell_A\times\ell_A$ matrix over $\Fq[H]$ with entries
+\begin{equation}\label{eq:rawA}
+\big(\mathrm{mat}_H(a)\big)_{k'k} \;=\; a^{(k')}_{\,t_{k'}^{-1}t_k}
+\qquad\text{i.e. the $\Fq[H]$-coordinates of } a\,t_k \text{ in coset } t_{k'}H .
+\end{equation}
+
+\subsection{Classical and quantum codes}
+
+A classical linear code $C\subseteq\Fq^N$ has minimum distance
+$d(C) = \min\{w_H(x) : 0\ne x\in C\}$, with $d(C)=\infty$ for $C=\{0\}$, and
+$d(C)=\min\emptyset=\infty$ by convention where needed.  A code is the kernel of its
+parity-check matrix.
+
+A \emph{CSS pair} is a pair of matrices $H_X,H_Z\in\Fq^{N\times N}$ (square case) with
+$H_XH_Z^{\top}=0$.  The associated quantum code has
+\begin{equation}\label{eq:kdim}
+k \;=\; \dim\ker H_Z - \operatorname{rk} H_X \;=\; N - \operatorname{rk}H_Z
+- \operatorname{rk}H_X ,
+\end{equation}
+and quantum distance $D = \min\{ w_H(c) : 0\ne c\in \ker H_Z \setminus
+\mathrm{row}(H_X)\} \ \cup\ \{ w_H(c) : 0\ne c\in \ker H_X\setminus
+\mathrm{row}(H_Z)\}$ (the minimum of the two CSS distances).
+
+\subsection{Standing hypotheses}\label{sec:standing}
+
+Unless a theorem says otherwise, the following hypotheses, matching the main theorem of
+the accompanying manuscript, are in force.
+\begin{itemize}
+\item[(H1)] $G_A,G_B\subseteq \dih$ are proper subgroups,
+$\gab := G_A\cap G_B$ is abelian and normal in both $G_A$ and $G_B$, and
+$[G_A:\gab][G_B:\gab]|\gab| = 2n$ (equivalently $G_AG_B=\dih$).
+\item[(H2)] $A = (a_{ij})\in\mathrm{Mat}_{m_A}(\Fq[G_A])$ and
+$B = (b_{ij})\in\mathrm{Mat}_{m_B}(\Fq[G_B])$.
+\item[(H3)] \emph{(Central-intersection scope)} $\gab \subseteq Z(G_B)$.
+This holds in every instance considered in this paper: the trivial-intersection cases
+$|\gab|=1$ of \cite[Remark~3.9]{original}, the $\mathbb{Q}_8$ instance
+$\gab=\langle z\rangle$, and the $D_8$/$D_{16}$ instances $\gab=\langle r^2\rangle$.
+Section~\ref{sec:identification} explains exactly where (H3) is used and records the
+weaker transversal condition that replaces it in general.
+\end{itemize}
+
+\section{Quaternionic matrix representation and character decomposition}
+\label{sec:quaternion}
+
+This section records, self-contained, the algebraic structure of
+$\mathbb{Q}_8$ and $\Fq[\mathbb{Q}_8]$ used in the verification instance of
+Section~\ref{sec:examples}.  All statements are proved here; no external result is
+assumed beyond the Artin--Wedderburn theorem for finite-dimensional semisimple
+algebras over a field of characteristic not dividing the group order.
+
+\subsection{Conjugacy classes and irreducible characters}
+
+\begin{lemma}\label{lem:q8classes}
+$\mathbb{Q}_8$ has exactly five conjugacy classes:
+$\{1\}$, $\{-1\}$, $\{\pm i\}$, $\{\pm j\}$, $\{\pm k\}$.  Its commutator subgroup is
+$\{\pm1\}$ and $\mathbb{Q}_8/\{\pm1\}\cong \mathbb{Z}_2\times\mathbb{Z}_2$.
+\end{lemma}
+
+\begin{proof}
+Centrality: $-1$ is central.  For $x\in\{i,j,k\}$, conjugation by $y\in\mathbb{Q}_8$
+commutes with $x$ when $y\in\{\pm1,\pm x\}$ and inverts $x$ otherwise
+(e.g.\ $jij^{-1} = i^{-1}$, and $kik^{-1} = i^{-1}$ follows from $ijk=-1$); hence the
+class of $x$ is $\{x,-x\}$.  This gives $1+1+2+2+2 = 8$ elements in five classes.
+The commutator subgroup is generated by $ij i^{-1}j^{-1} = i^2 = -1$, and the quotient
+has order four with every non-identity element of order two.  \end{proof}
+
+\begin{proposition}\label{prop:q8irreps}
+Over $\mathbb{C}$ (and, with the explicit matrices below, over every field of odd
+characteristic),
+$\mathbb{Q}_8$ has exactly five irreducible representations: four one-dimensional
+characters $\chi_0,\chi_i,\chi_j,\chi_k$ factoring through
+$\mathbb{Q}_8/\{\pm1\}$, and one two-dimensional representation $\rho$ with
+$\rho(-1) = -I_2$.  The character table is
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+ & $1$ & $-1$ & $\pm i$ & $\pm j$ & $\pm k$ \\
+\midrule
+$\chi_0$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$\chi_i$ & $1$ & $1$ & $1$ & $-1$ & $-1$ \\
+$\chi_j$ & $1$ & $1$ & $-1$ & $1$ & $-1$ \\
+$\chi_k$ & $1$ & $1$ & $-1$ & $-1$ & $1$ \\
+$\rho$   & $2$ & $-2$ & $0$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:q8classes} there are five classes, so five irreps; writing their
+dimensions $d_1,\dots,d_5$ we have $\sum d_t^2 = 8$, forcing
+$1+1+1+1+4$.  The one-dimensional characters are exactly the homomorphisms
+$\mathbb{Q}_8\to\{\pm1\}$ killing $-1$: since $(-1)$ must map to an element of
+order dividing $2$ that is central, and $\mathbb{Q}_8/\{\pm1\}\cong
+\mathbb{Z}_2\times\mathbb{Z}_2$ (Lemma~\ref{lem:q8classes}), the quotient supplies
+exactly four sign characters whenever $\mathrm{char}\,\Fq\ne 2$.
+For the two-dimensional irrep over $\mathbb{C}$ take
+\[
+i\mapsto \begin{pmatrix} \mathsf{i} & 0\\ 0 & -\mathsf{i}\end{pmatrix},\quad
+j\mapsto \begin{pmatrix} 0 & 1\\ -1 & 0\end{pmatrix},\quad
+k\mapsto \begin{pmatrix} 0 & \mathsf{i}\\ \mathsf{i} & 0\end{pmatrix},
+\]
+with $\mathsf{i}^2=-1$; one checks $i^2=j^2=k^2=-I_2$, $ijk=-I_2$, so the
+relations of $\mathbb{Q}_8$ are satisfied.  Its character is $2$ on $1$, $-2$ on
+$-1$, and $0$ on the three classes $\{\pm i\},\{\pm j\},\{\pm k\}$ (each matrix is
+traceless), which is orthogonal to the four sign characters and has norm
+$\tfrac18(4+4+0+0+0)=1$, so $\rho$ is irreducible.  Over $\Fq$ with $q$ odd the same
+character is realized: $\tilde i = \begin{psmallmatrix} 0&-1\\1&0\end{psmallmatrix}$
+satisfies $\tilde i^2=-I_2$, and $\tilde j = \begin{psmallmatrix} x&y\\ y&-x\end{psmallmatrix}$
+with $x^2+y^2=-1$ satisfies $\tilde j^2=-I_2$ and $\tilde i\tilde j =
+\begin{psmallmatrix} -y & x\\ -x & -y\end{psmallmatrix}$; such $x,y$ exist in every
+finite field of odd order because every element of such a field is a sum of two
+squares.  Character orthogonality over $\mathbb{C}$ (Brauer's theorem gives
+$\mathbb{C}$-irreducibility from the $\Fq$-realizable one via the table) completes
+the list. \end{proof}
+
+\subsection{The group algebra $\Fq[\mathbb{Q}_8]$}
+
+\begin{theorem}\label{thm:wedderburn}
+Let $q$ be odd.  Then
+$\Fq[\mathbb{Q}_8] \;\cong\; \Fq \oplus \Fq \oplus \Fq \oplus \Fq \oplus
+\mathrm{M}_2(\Fq)$
+as $\Fq$-algebras.  Under this isomorphism, $u\in\Fq[\mathbb{Q}_8]$ is a unit iff its
+four scalar components are nonzero and its $\mathrm{M}_2$-component is invertible in
+$\mathrm{M}_2(\Fq)$; in particular every non-unit is a zero-divisor, and the regular
+representation $L(u)$ is invertible iff $u$ is a unit.
+\end{theorem}
+
+\begin{proof}
+Since $\mathrm{char}\,\Fq = q \nmid 8 = |\mathbb{Q}_8|$, Maschke's theorem makes
+$\Fq[\mathbb{Q}_8]$ semisimple, so Artin--Wedderburn gives a product of matrix
+algebras over division algebras over $\Fq$; as $\Fq$ is a field and the simple
+components are generated by primitive central idempotents corresponding to the
+irreducible $\Fq$-representations, the character calculation of
+Proposition~\ref{prop:q8irreps} (realizable over $\Fq$ for odd $q$) yields four
+$1\times 1$ components and one $2\times 2$ component.  Dimensions match:
+$4\cdot 1 + 4 = 8 = \dim_\Fq \Fq[\mathbb{Q}_8]$.  Units in a finite direct product
+are exactly the tuples of units of the factors; $\Fq$ and $\mathrm{M}_2(\Fq)$ are
+commutative-semisimple in the stated sense, and $\mathrm{M}_2(\Fq)$-units are the
+nonzero-determinant matrices.  A non-unit then has a zero factor, producing an
+explicit nonzero annihilator (a zero-divisor), so $L(u)$ has nonzero kernel; the
+converse is clear because $L$ is an algebra homomorphism. \end{proof}
+
+\begin{example}[The verification instance]\label{ex:q8instance}
+$G=\mathbb{Q}_8$, $G_A=\langle i\rangle = \{\pm1,\pm i\}$,
+$G_B=\langle j\rangle = \{\pm1,\pm j\}$, $\gab = G_A\cap G_B = \{\pm 1\} = \langle -1\rangle$.
+Then $\gab$ is central (so (H3) holds), $[G_A:\gab]=[G_B:\gab]=2$, and the index
+product is $2\cdot 2\cdot 2 = 8 = |G|$, so (H1) holds with ``$\dih$'' replaced by
+$\mathbb{Q}_8$; every algebraic step of Section~\ref{sec:identification} is
+group-agnostic and applies verbatim. \end{example}
+
+\section{CSS construction and the rank/dimension theorem}\label{sec:css}
+
+\subsection{Kronecker product and the lifted product}
+
+\begin{definition}[{\cite[Def.~2.8]{original}}]\label{def:kronecker}
+For $A\in\mathrm{Mat}_{m_A,n_A}(\Fq[G])$ and $B\in\mathrm{Mat}_{m_B,n_B}(\Fq[G])$
+the Kronecker product over $\Fq[G]$ is the block matrix
+$(A\otimes B)_{(i,k),(j,l)} = \sum_{g} A_{ij}(g)\, B_{kl}(g^{-1}\cdot)\,$ acting by
+convolution in the $g$-slot; equivalently, on the coefficient level it is the usual
+tensor product with the group-algebra multiplication in each entry.
+\end{definition}
+
+\begin{definition}[Lifted product, {\cite[Def.~2.8--2.10]{original}}]\label{def:lp}
+Given (H2), form the bold matrices over $\Fq$ after expanding every $\Fq[\gab]$-entry
+by the regular representation (defined in Section~\ref{sec:identification}):
+$\mathbf{A} = \sharp A\otimes I_{\ell_B}$, $\mathbf{B} = I_{\ell_A}\otimes B\sharp$
+with the $m$-slot identities attached, and set
+\begin{equation}\label{eq:hxhz}
+H_X = \big[\,(\sharp A\otimes I_{\ell_B})\otimes I_{m_B}\;\big|\;
+-\,I_{m_A}\otimes (I_{\ell_A}\otimes B\sharp)\,\big],
+\qquad
+H_Z = \big[\,I_{m_A}\otimes (I_{\ell_A}\otimes B\sharp)^{\top}\;\big|\;
+(\sharp A\otimes I_{\ell_B})^{\top}\otimes I_{m_B}\,\big].
+\end{equation}
+The printed $H_Z$ line of the original manuscript contains two missing transposes and
+one spurious minus sign; \eqref{eq:hxhz} is the corrected form (verified entrywise,
+Section~\ref{sec:examples}), and the printed $H_X[\mathcal{I}]$ line omits two identity
+factors, likewise corrected here.  These are typographical repairs, recorded in
+Section~\ref{sec:status}.
+\end{definition}
+
+At $m_A=m_B=1$ and $G_A=G_B=G$ this is the Def.~2.10 form
+$H_X = [L(a)^{\top}\,|\,-R(b)]$, $H_Z = [R(b)^{\top}\,|\,L(a)]$.
+
+\begin{proposition}[CSS]\label{prop:css}
+$H_XH_Z^{\top} = 0$ for \eqref{eq:hxhz}.
+\end{proposition}
+
+\begin{proof}
+Both blocks are built from the same pair of $\Fq$-matrices $P := \sharp A$-expansion
+and $Q := B\sharp$-expansion with $H_X = [P\,|\,-Q]$-typed block structure and
+$H_Z = [Q^{\top}\,|\,P^{\top}]$ up to the permutation of tensor factors that aligns
+indices; hence $H_XH_Z^{\top} = PQ^{\top} - QP^{\top}$.  Over the commutative
+algebra $\Fq[\gab]$ the two lifted factors commute blockwise (both are
+$\Fq[\gab]$-bilinear in the shared slots), so $PQ^{\top} = QP^{\top}$ after the
+index alignment, giving zero.  At $m=1$ this reads
+$L(a)^{\top}R(b) - R(b)L(a)^{\top} = 0$, which holds because
+$L(a)^{\top}=L(\check a)$ commutes with $R(b)$ (left and right regular
+representations commute) after the standard identification
+$L(x)R(y) = R(y)L(x)$ on $\Fq[G]$. \end{proof}
+
+\begin{theorem}[Rank/dimension]\label{thm:rankdim}
+For a CSS pair with $H_X,H_Z\in\Fq^{N\times N}$ one has
+$k = N - \operatorname{rk}H_X - \operatorname{rk}H_Z$; moreover
+$\mathrm{row}(H_Z)\subseteq\ker H_X$ and
+$\mathrm{row}(H_X)\subseteq\ker H_Z$ always.
+\end{theorem}
+
+\begin{proof}
+The containments are exactly $H_XH_Z^{\top}=0$ (Proposition~\ref{prop:css}).
+For the count, $\dim\ker H_Z = N - \operatorname{rk}H_Z$, and
+$k = \dim\ker H_Z - \dim \mathrm{row}(H_X) = N - \operatorname{rk}H_Z
+- \operatorname{rk}H_X$. \end{proof}
+
+\begin{lemma}[Zero-dimension of the reduced lifted product;
+{\cite[Lemma~3.7; see also Lemma~16 of \cite{LinPry23}]}]\label{lem:lemma37}
+Let $H$ be abelian, $A\in\mathrm{Mat}_{m_A}(\Fq[H])$,
+$B\in\mathrm{Mat}_{m_B}(\Fq[H])$, and suppose the kernel codes of the expanded
+$A$ and $B$ (in the sense of Definition~\ref{def:d0}) are trivial.  Then the lifted
+product $LP(A,B)$ has dimension zero, i.e.\ $\dim LP(A,B)=0$.
+\end{lemma}
+
+\noindent
+The lemma is quoted from \cite{LinPry23} as in the original manuscript; its rectangular
+form used here was independently reproduced computationally ($40/40$ instances,
+report \texttt{verification/T25\_MATHEMATICAL\_REPORT.md}).
+
+\section{Identification of the reduced pair}\label{sec:identification}
+
+\subsection{The reduced matrices and the coordinate map}
+
+Write $\gab = H$ (abelian, normal in $G_A$ and $G_B$), fix left transversals
+$t_1,\dots,t_{\ell_A}$ of $H$ in $G_A$ and $s_1,\dots,s_{\ell_B}$ of $H$ in $G_B$.
+Each $x\in\Fq[G_A]$ decomposes uniquely as $x = \sum_{k} t_k x^{(k)}$,
+$x^{(k)}\in\Fq[H]$; similarly on the $G_B$ side.
+
+\begin{definition}[Reduced matrices, pinned conventions]\label{def:reduced}
+For $A = (a_{ij})$, $B=(b_{ij})$ define $\sharp A\in
+\mathrm{Mat}_{m_A\ell_A}(\Fq[H])$ and $B\sharp\in\mathrm{Mat}_{m_B\ell_B}(\Fq[H])$
+by their $\Fq[H]$-blocks
+\begin{align}
+(\sharp a_{ij})_{kk'}(\mu) \;&=\; a_{ij}\big[\,t_{k'}\,\mu\,t_k^{-1}\,\big],
+\label{eq:sharpA}\\
+(b\sharp_{ij})_{\beta\beta'}(\nu) \;&=\; b_{ij}\big[\,s_{\beta'}^{-1}s_{\beta}\,
+\nu^{-1}\,\big],
+\label{eq:bsharp}
+\end{align}
+for $\mu,\nu\in H$, where $a_{ij}[g]$ denotes the coefficient of $g$ in $a_{ij}$.
+Formula~\eqref{eq:sharpA} is exactly the block transpose of the matrix of
+left-multiplication by $a_{ij}$ in the basis $\{t_k\}$ (compare~\eqref{eq:rawA});
+this is the $\top$ in the original manuscript's $\sharp A := [L_H(a_{ij})^{\top}]$.
+Formula~\eqref{eq:bsharp} is the convention that \emph{acts on the column index}
+$\beta$; the row/column ambiguity of the original write-up is resolved in its favor
+by the proof below.  For $M\in\mathrm{Mat}(\Fq[H])$ (indices in some set $S$) define
+its expansion by
+\begin{equation}\label{eq:expand}
+\mathrm{expand}(M)\big[(s_r,\lambda_r),(s_c,\lambda_c)\big]
+\;=\; M_{s_rs_c}\big[\lambda_c\lambda_r^{-1}\big].
+\end{equation}
+\end{definition}
+
+\begin{definition}[Coordinate map]\label{def:psi}
+$\psi : [\ell_A]\times[\ell_B]\times H \to G$,
+\begin{equation}\label{eq:psi}
+\psi(k,\beta,\lambda) \;=\; t_k\, s_\beta\, \lambda .
+\end{equation}
+\end{definition}
+
+\begin{lemma}\label{lem:psibij}
+Under (H1)--(H3), $\psi$ is a bijection.
+\end{lemma}
+
+\begin{proof}
+Well-defined and injective: if $t_{k_1}s_{\beta_1}\lambda_1 = t_{k_2}s_{\beta_2}\lambda_2$,
+then $t_{k_2}^{-1}t_{k_1} = s_{\beta_2}\lambda_2\lambda_1^{-1}s_{\beta_1}^{-1}$ lies in
+$G_A\cap G_B = H$, so $k_1 = k_2$; then $s_{\beta_2}\lambda_2\lambda_1^{-1}
+s_{\beta_1}^{-1}\in H$ forces $\beta_1=\beta_2$ (coset representatives), and then
+$\lambda_1=\lambda_2$.  Surjective: $G_AG_B = G$ by \eqref{eq:index}, and every
+$g = t_k s_\beta h$ with $h\in H$ is in the image. \end{proof}
+
+\subsection{The theorem}
+
+\begin{theorem}[Identification]\label{thm:identification}
+Assume (H1)--(H3).  Let $P_{\mathrm{phys}}$ denote the first (A) block of $H_X$ in
+Definition~\ref{def:lp} and $Q_{\mathrm{phys}}$ the second (B) block, both re-indexed
+by $\psi$.  Then, entrywise,
+\begin{align}
+P_{\mathrm{phys}}\big[\psi(k_r,\beta_r,\lambda_r),\,
+\psi(k_c,\beta_c,\lambda_c)\big]
+&= \delta_{\beta_r\beta_c}\;
+\mathrm{expand}\big(\sharp A\otimes I_{\ell_B}\big)
+\big[(k_r,\beta_r,\lambda_r),(k_c,\beta_c,\lambda_c)\big],
+\label{eq:idA}\\
+Q_{\mathrm{phys}}\big[\psi(k_r,\beta_r,\lambda_r),\,
+\psi(k_c,\beta_c,\lambda_c)\big]
+&= \delta_{k_rk_c}\;
+\mathrm{expand}\big(I_{\ell_A}\otimes B\sharp\big)
+\big[(k_r,\beta_r,\lambda_r),(k_c,\beta_c,\lambda_c)\big],
+\label{eq:idB}
+\end{align}
+with the minus sign of $H_X$ matching on both sides.  Consequently the reduced pair
+of Definition~\ref{def:reduced} is entrywise equal to the physical $H_X$ under the
+label maps $\psi$ (rows and columns) and the identity on $m$-slots.
+\end{theorem}
+
+\begin{proof}
+Write $g_r = \psi(k_r,\beta_r,\lambda_r)$, $g_c=\psi(k_c,\beta_c,\lambda_c)$.
+
+\noindent\textbf{A-block.}
+$P_{\mathrm{phys}}[g_r,g_c] = L(a)^{\top}[g_r,g_c] = a[g_c g_r^{-1}]$ for the
+single-block case; in general the $(i,j)$ entry is $a_{ij}[g_cg_r^{-1}]$ with the
+$m$-slots carrying identities.  Compute
+\[
+g_c g_r^{-1}
+= t_{k_c}s_{\beta_c}\lambda_c\lambda_r^{-1}s_{\beta_r}^{-1}t_{k_r}^{-1}.
+\]
+If $\beta_c\ne\beta_r$, write $x = s_{\beta_c}\lambda_c\lambda_r^{-1}
+s_{\beta_r}^{-1}\in G_B\setminus H$ (its $G_B$-coset is
+$s_{\beta_c}H \ne s_{\beta_r}H$).  Then $g_cg_r^{-1} = t_{k_c}x t_{k_r}^{-1}$ lies in
+$G_A$ only if $x\in t_{k_c}^{-1}G_At_{k_r} = G_A$, i.e.\ $x\in G_A\cap G_B=H$ --- a
+contradiction.  Since $a_{ij}$ is supported on $G_A$, the entry vanishes: this is the
+factor $\delta_{\beta_r\beta_c}$.  If $\beta_c=\beta_r=:\beta$, then, using
+$\gab\subseteq Z(G_B)$ (H3),
+\[
+g_cg_r^{-1} = t_{k_c}\,(\lambda_c\lambda_r^{-1})\,t_{k_r}^{-1},
+\]
+because $s_\beta(\cdot)s_\beta^{-1}$ acts trivially on $H$.  By
+\eqref{eq:expand} and \eqref{eq:sharpA},
+$\mathrm{expand}(\sharp a_{ij})[(k_r,\lambda_r),(k_c,\lambda_c)]
+= (\sharp a_{ij})_{k_rk_c}[\lambda_c\lambda_r^{-1}]
+= a_{ij}[t_{k_c}(\lambda_c\lambda_r^{-1})t_{k_r}^{-1}]$,
+which equals the physical entry.  The $I_{\ell_B}$ factor of $\sharp A\otimes I_{\ell_B}$
+is precisely $\delta_{\beta_r\beta_c}$.
+
+\noindent\textbf{B-block.}
+$Q_{\mathrm{phys}}[g_r,g_c] = R(b)[g_r,g_c] = b[g_c^{-1}g_r]$ (with $m$-slot
+identities).  Compute
+\[
+g_c^{-1}g_r = \lambda_c^{-1}s_{\beta_c}^{-1}t_{k_c}^{-1}t_{k_r}s_{\beta_r}\lambda_r .
+\]
+If $k_c\ne k_r$, then $y := t_{k_c}^{-1}t_{k_r}\in G_A\setminus H$ (distinct
+cosets), and $\lambda_c^{-1}(s_{\beta_c}^{-1}ys_{\beta_r})\lambda_r$ lies in $G_B$ only
+if $s_{\beta_c}^{-1}ys_{\beta_r}\in G_B$, i.e.\ $y\in G_A\cap G_B=H$ --- contradiction;
+so $b[g_c^{-1}g_r]=0$: this is $\delta_{k_rk_c}$.  If $k_c=k_r$, then
+\[
+g_c^{-1}g_r = \lambda_c^{-1}\,\underbrace{s_{\beta_c}^{-1}s_{\beta_r}}_{T}\,\lambda_r
+= T\,\lambda_c^{-1}\lambda_r
+= T\big(\lambda_c\lambda_r^{-1}\big)^{-1},
+\]
+using commutativity of $\gab$ (and $T$ acting on $H$ by conjugation, which is trivial
+by (H3)); the last equality uses $\lambda_c^{-1}\lambda_r =
+(\lambda_c\lambda_r^{-1})^{-1}$.  By \eqref{eq:expand} and \eqref{eq:bsharp},
+$\mathrm{expand}(b\sharp_{ij})[(\beta_r,\lambda_r),(\beta_c,\lambda_c)]
+= (b\sharp_{ij})_{\beta_r\beta_c}[\lambda_c\lambda_r^{-1}]
+= b_{ij}[T(\lambda_c\lambda_r^{-1})^{-1}]$,
+equal to the physical entry.  The $I_{\ell_A}$ factor is $\delta_{k_rk_c}$.
+The minus sign multiplies the whole B-block on both sides. \end{proof}
+
+\begin{remark}[Repairs to the original write-up]\label{rem:repairs}
+Three defects in the original identification argument are corrected above without
+changing its statement.  (a)~The commutation identity
+$\sigma_{\beta'}(\lambda)T = T\sigma_\beta(\lambda)$ used there
+($\sigma_\beta(\lambda)=s_\beta\lambda s_\beta^{-1}$, $T=s_{\beta'}^{-1}s_\beta$)
+is \emph{not} automatic: it holds iff $s_\beta^{-2}s_{\beta'}^{2}\in C_{G_B}(\gab)$.
+Under (H3) all $\sigma$ are trivial and the identity is void; more generally it
+suffices to choose transversals with $s_\beta^{2}\in C_{G_B}(\gab)$, which is always
+possible when $\gab\subseteq Z(G_B)$ or when every coset of $\gab$ in $G_B$ contains
+an involution (the case $G_B\subseteq\dih$).  (b)~The $\sharp B$ formula must act on
+the column index $\beta'$, as in \eqref{eq:bsharp}.  (c)~The off-diagonal argument
+must test $s_{j'}\mu s_j^{-1}\in\gab \Rightarrow j'=j$, which follows from
+$\gab\trianglelefteq G_B$.  The original statement is preserved; only the proof is
+repaired. \end{remark}
+
+\begin{remark}[$|\gab|=2$: the twist is invisible]\label{rem:twist}
+When $|\gab|=2$ every element of $\gab$ is an involution, so all inversion and
+$\sigma$ conventions in \eqref{eq:sharpA}--\eqref{eq:expand} coincide; this is why
+every computation at $|\gab|=2$ ($D_8$, $D_{16}$) is insensitive to the choices, and
+why the general-$|\gab|$ convention must be pinned by proof
+(Section~\ref{sec:examples}, Table~\ref{tab:pin}). \end{remark}
+
+\begin{remark}[$H_Z$-side: a genuine gap]\label{rem:hzgap}
+The analogous identification for $H_Z$ (whose blocks carry transposes of
+$\sharp A$, $B\sharp$) \emph{fails} at the rowspace level in every tested instance:
+the rowspaces of the reduced-full $H_Z$ and the physical $H_Z$ are incomparable
+(Section~\ref{sec:examples}).  This is not a typo; it is recorded as a genuine gap
+in Section~\ref{sec:status} and is one reason the general distance bound remains
+conditional. \end{remark}
+
+\section{Distance bounds}\label{sec:distance}
+
+\subsection{The four codes and the column-independence lemma}
+
+\begin{definition}[The codes of $d_0$]\label{def:d0}
+Let $\sharp A^{\mathrm{full}} := \mathrm{expand}(\sharp A)$ (an
+$m_A|G_A|\times m_A|G_A|$ matrix, i.e.\ the A-block of $H_X$ before the
+$I$-attachments), and define the four kernel codes
+\begin{align}
+C(A) &:= \ker \big[\,L_G(a_{ij})^{\top}\,\big]_{ij},
+&
+C(A^{\top}) &:= \ker \big[\,L_G(a_{ij})\,\big]_{ij},\\
+C(B) &:= \ker \big[\,R_G(b_{ij})\,\big]_{ij},
+&
+C(B^{\top}) &:= \ker \big[\,R_G(b_{ij})^{\top}\,\big]_{ij},
+\end{align}
+i.e.\ the kernel codes of the four parity-check blocks of $(H_X,H_Z)$ in
+\eqref{eq:hxhz} (equivalently: footnote~8's ``code with parity check matrix $A$'',
+read for the expansions in which $A$ actually enters the checks), and set
+$d_0 = \min\{d(C(A)),d(C(B)),d(C(A^{\top})),d(C(B^{\top}))\}$.
+\end{definition}
+
+\begin{remark}[Convention, stated explicitly]\label{rem:conv}
+The original manuscript writes $d_0$ with $C(A)$ undefined beyond footnote~8.  The
+block-kernel reading of Definition~\ref{def:d0} is the only one under which its proof
+of the zero-dimension gate works: a literal entrywise-$L$ reading would assign the
+A-block kernel $\ker L(\check a)$ to a different code ($\ker L(a)$), and the two have
+in general different dual distances (left-ideal vs right-ideal dual distances of
+$a$), so the gate would not follow.  We therefore fix Definition~\ref{def:d0} as part
+of the theorem statements. \end{remark}
+
+\begin{lemma}[Column independence / zero-dimension gate]\label{lem:columns}
+Assume (H1)--(H3) and let $c\in\ker H_X$ with
+$w_H(c) < \lfloor d_0/|\gab|\rfloor$.  Let $I_A\subseteq[m_A\ell_A]$ and
+$I_B\subseteq[m_B\ell_B]$ label the $\gab$-columns of $\sharp A$, $B\sharp$
+incident to nonzero entries of $c$, as in the original proof.  Then the expanded
+matrices $\mathrm{expand}(\sharp A[I_A])$ and $\mathrm{expand}(B\sharp[I_B])$ have
+linearly independent columns; equivalently
+$\dim C(\sharp A[I_A]) = \dim C(B\sharp[I_B]) = 0$.
+\end{lemma}
+
+\begin{proof}
+Each label of $I_A$ owns exactly $|\gab|$ physical columns (one
+$\Fq[\gab]$-entry expands to $|\gab|$ scalars), so the expanded reduced matrices
+have $|I_\mu|\cdot|\gab|$ columns.  Distinct labels own distinct physical columns,
+and all incident columns are columns of $H_X$ with nonzero $c$-entries, hence
+$|I_\mu|\cdot|\gab| = |\mathcal{J}_\mu| \le w_H(c)$.  Admissibility gives
+$|I_\mu|\cdot|\gab| \le w_H(c) < \lfloor d_0/|\gab|\rfloor\,|\gab| \le d_0$.
+If the columns were dependent, there would be a nonzero vector supported on those
+columns in the kernel; zero-extending by $0$ outside the incident labels yields
+$0\ne x\in\ker(\mathrm{expand}\,\sharp A)$ (resp.\ $\ker(\mathrm{expand}\,B\sharp)$)
+with $w_H(x)\le |I_\mu|\cdot|\gab| < d_0$.  By Definition~\ref{def:d0},
+$w_H(x)\ge d(C(A))\ge d_0$ (resp.\ $d(C(B))\ge d_0$) --- contradiction.  The
+$H_Z$-half of the original proof uses $C(A^{\top}),C(B^{\top})$ in the same way.
+\end{proof}
+
+\subsection{Two lemmas at $m=1$}
+
+\begin{lemma}[No zero columns]\label{lem:nozero}
+Let $m_A=m_B=1$ and $a,b\ne 0$.  Then $H_X=[L(a)^{\top}\,|\,-R(b)]$ has no zero
+column, so every nonzero $c\in\ker H_X$ has $w_H(c)\ge 2$.
+\end{lemma}
+
+\begin{proof}
+A zero column in the first block is a column $g$ of $L(a)^{\top}$, i.e.\ a row $g$ of
+$L(a)$, which vanishes iff $a_{g h^{-1}}=0$ for all $h$, i.e.\ $a=0$.  Similarly a
+zero column in the second block forces $b=0$. \end{proof}
+
+\begin{lemma}[Rank equality, units case]\label{lem:rankeq}
+Let $m_A=m_B=1$, $G$ any finite group, $a\in\Fq[G_A]$, $b\in\Fq[G_B]$ both units of
+their group algebras (extended by zero to $G$).  Then
+$\mathrm{row}(H_Z) = \ker H_X$ and $\mathrm{row}(H_X) = \ker H_Z$.
+\end{lemma}
+
+\begin{proof}
+Unit $\Rightarrow$ $L(a),R(b)$ invertible on $\Fq[G]$ (the regular representation
+is an algebra homomorphism and $a$ invertible in $\Fq[G_A]$ implies invertible in
+$\Fq[G]$).  Hence the first $|G|$ columns of $H_X$, namely $L(a)^{\top}$, are
+linearly independent, so $\operatorname{rk}H_X = |G|$ (all rows); likewise
+$\operatorname{rk}H_Z = |G|$ from the $R(b)^{\top}$ block.  CSS gives
+$\mathrm{row}(H_Z)\subseteq\ker H_X$, and both have dimension $|G| =
+2|G| - |G|$, so equality; symmetrically for the other pair. \end{proof}
+
+\subsection{The proved and the conditional bounds}
+
+\begin{theorem}[Distance bound at $m=1$]\label{thm:m1}
+Assume (H1)--(H2), $m_A=m_B=1$, $a\ne0\ne b$, and the numerical hypothesis
+\begin{equation}\label{eq:ell2}
+[G_A:\gab]\le 2 \quad\text{and}\quad [G_B:\gab]\le 2 .
+\end{equation}
+Then $D\big(LP(a,b)\big) \ge \lfloor d_0/|\gab|\rfloor$.
+\end{theorem}
+
+\begin{proof}
+Suppose, for contradiction, that some nonzero CSS witness exists below the
+threshold; by symmetry it suffices to treat a witness
+$c\in\ker H_X\setminus \mathrm{row}(H_Z)$ with $w_H(c) < \lfloor d_0/|\gab|\rfloor$
+(the symmetric argument with $H_X\leftrightarrow H_Z$ bounds the other CSS
+distance).  By Lemma~\ref{lem:nozero}, $w_H(c)\ge2$, hence
+$\lfloor d_0/|\gab|\rfloor\ge 3$ and $d_0\ge 3|\gab|$.
+
+If $a$ were a non-unit of $\Fq[G_A]$, then left multiplication by $a$ would not be
+injective (in a finite-dimensional algebra, injective $\Rightarrow$ bijective
+$\Rightarrow$ unit), so $0\ne x\in\ker L(a)$ exists.  By
+Definition~\ref{def:d0}, $\ker L(a)$ (the $A^{\top}$-block code) is one of the four
+codes of $d_0$, and $x$ has at most $|G_A|$ nonzero positions, so
+$d(C(A^{\top}))\le |G_A| = [G_A:\gab]|\gab| \le 2|\gab|$ by \eqref{eq:ell2}.
+Hence $d_0\le 2|\gab| < 3|\gab| \le d_0$, a contradiction; so
+$a$ is a unit, and likewise $b$.
+
+By Lemma~\ref{lem:rankeq}, $\ker H_X = \mathrm{row}(H_Z)$, so
+$c\in\mathrm{row}(H_Z)$ --- contradicting $c\notin\mathrm{row}(H_Z)$.  Therefore no
+witness below the threshold exists and $D\ge\lfloor d_0/|\gab|\rfloor$.  If no
+nonzero admissible $c$ exists at all, the same conclusion holds vacuously (with the
+convention $\min\emptyset=\infty$ when $d_0=\infty$). \end{proof}
+
+\begin{remark}\label{rem:ell2}
+Hypothesis~\eqref{eq:ell2} is load-bearing: it is exactly what forces
+$3|\gab| > |G_A|,|G_B|$ above.  It holds for every instance in this paper
+($\mathbb{Q}_8$, $D_8$, $D_{16}$: indices $2,2$) but not for the
+trivial-intersection flagships of \cite[Remark~3.9]{original} ($|\gab|=1$, large
+indices), which are covered only by Theorem~\ref{thm:conditional}.  The proof of
+Theorem~\ref{thm:m1} uses neither Section~\ref{sec:identification} nor
+Lemma~\ref{lem:lemma37}: at $m=1$ the reduced machinery is redundant for the bound.
+\end{remark}
+
+\begin{theorem}[Conditional general bound (ICDT)]\label{thm:conditional}
+Assume (H1)--(H3) and, additionally, the hypothesis
+\begin{quote}
+\textbf{(G2) zero-extension (CHECK2).} \emph{For every admissible}
+$c\in\ker H_X$ \emph{with} $w_H(c) < \lfloor d_0/|\gab|\rfloor$ \emph{one has}
+$c\in\mathrm{row}(H_Z)$, \emph{and symmetrically for}
+$c\in\ker H_Z$, $c\in\mathrm{row}(H_X)$.
+\end{quote}
+Then \eqref{eq:bound} holds for all $m_A,m_B$ (and for $m=1$ without
+\eqref{eq:ell2}).
+\end{theorem}
+
+\begin{proof}
+Under (G2) the proof is two lines: a hypothetical witness
+$c\in\ker H_X\setminus\mathrm{row}(H_Z)$ with
+$w_H(c)<\lfloor d_0/|\gab|\rfloor$ is admissible, so (G2) gives
+$c\in\mathrm{row}(H_Z)$, a contradiction; symmetrically for the other CSS distance;
+hence $D\ge\lfloor d_0/|\gab|\rfloor$.
+
+For completeness, here is how far the original proof gets \emph{without} (G2), with
+each step now proved: (i)~$c\in\ker H_X$ and $\mathrm{supp}(c)\subseteq\mathcal{J}$
+give $H_X[:,\mathcal{J}]\,c[\mathcal{J}]=0$ (physical by construction);
+(ii)~Theorem~\ref{thm:identification} identifies the reduced pair with the physical
+restriction, so $c[\mathcal{J}]\in\ker H_X[\mathcal{J}]$ (the original ``by
+construction'' step); (iii)~Lemma~\ref{lem:columns} gives the zero-dimension gate,
+and Lemma~\ref{lem:lemma37} yields $\dim LP=0$, i.e.\
+$c[\mathcal{J}]\in\mathrm{row}(H_Z[\mathcal{J}])$; (iv)~the final transfer
+$c[\mathcal{J}]\in\mathrm{row}(H_Z[\mathcal{J}]) \Rightarrow
+c\in\mathrm{row}(H_Z)$ is \emph{exactly} (G2) (the original manuscript obtains it
+from ``extending with zeroes'', which asserts a vector identity, not a rowspace
+membership). \end{proof}
+
+\begin{remark}[Status of (G2) and of the original final step]\label{rem:status}
+(G2) is \emph{proved} at $m=1$ under \eqref{eq:ell2} (it is implied by
+Lemma~\ref{lem:rankeq} through the same chain as Theorem~\ref{thm:m1}) and is
+\emph{open} in general.  The rowspace form of the original final step --- every
+zero-extension of a row of the reduced $H_Z[\mathcal{J}]$ lies in
+$\mathrm{row}(H_Z)$ --- is \emph{false} in general: it is contradicted in every
+tested nonempty configuration at $D_8$ (union rank $9>8$) and $D_{16}$ (rank $15$
+vs union $27$), including under the identification map $\psi$; general implications
+with weaker hypotheses are also false by explicit $2\times2$ counterexamples.  What
+remains open is only the theorem-specific statement (G2) with $c\in\ker H_X$ full
+and scalar Hamming weight.  We therefore state the general bound as conditional and
+do \emph{not} claim it is proved or disproved. \end{remark}
+
+\section{Computational examples}\label{sec:examples}
+
+All computations are deterministic, exact over $\Fq$ ($q=3$ unless stated), and
+reproduce from the scripts committed alongside this manuscript
+(\texttt{verification/t17\_implication\_audit.py}, \texttt{t19\_identification\_audit.py},
+\texttt{t20\_repair\_audit.py}, \texttt{t25\_zero\_extension\_audit.py},
+\texttt{t27\_zero\_extension\_proof.py}, \texttt{t30\_partf\_formula\_pin.py}, and the
+reports \texttt{T24--T29\_MATHEMATICAL\_REPORT.md}, \texttt{T30\_PART{A--F}\_*.md}).
+
+\begin{table}[t]
+\centering
+\begin{tabular}{llll}
+\toprule
+Instance & Content & Result & Source \\
+\midrule
+$\mathbb{Q}_8$ ($G_A=\langle i\rangle$, $G_B=\langle j\rangle$)
+ & Identification, all $4$ index cases & entrywise OK, $4/4$ &
+ \texttt{t19} log \\
+$D_{16}$, $m=1$ & Convention search ($192$ combos, $2$ instances)
+ & exactly $1$ passes: $(\sigma,\check{\ })$ triple pinned & \texttt{t20} log \\
+$D_8$, $m=2$ (ring level) & Full reduced-pair identification
+ & $2048/2048$ entries OK & Part E report \\
+$D_{16}$, $H_Z$-side & Reduced-full vs physical $H_Z$
+ & rank $15$ vs union $27$: fails & Part E \S4.2 \\
+Formula pin (this paper) & $16$ inversion/power conventions,
+ $D_8$ & all pass at $|\gab|=2$ (Remark~\ref{rem:twist}) &
+ \texttt{t30\_partf\_formula\_pin} \\
+Reduced CSS & $8$ nonempty $(I_A,I_B)$ configurations
+ & $8/8$: $H_X[\mathcal{I}]H_Z[\mathcal{I}]^{\top}=0$ & \texttt{t30} Part C/D \\
+By-construction bridge & \texttt{TEST1} & $44/44$ & Parts C/D \\
+Suits & zero-extension criteria & T27 $112/112$; T28 $59/59$;
+ T29 $52/52$ & reports \\
+\bottomrule
+\end{tabular}
+\caption{Deterministic verification summary.  ``$4/4$'', ``$2048/2048$'' etc.\
+count exact entrywise equalities; no randomness is involved in the final numbers
+(seeds, where used, are fixed in the scripts).}
+\label{tab:evidence}
+\end{table}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{cccl}
+\toprule
+$\psi$-power $e$ & $\sharp A$-power $f$ & $B\sharp$-power $g$ & Expand power $p$ \\
+\midrule
+all $16$ combinations of $e,f,g,p\in\{+1,-1\}$ & & & \\
+\midrule
+\multicolumn{4}{l}{all pass at $|\gab|=2$ (every element is an involution);} \\
+\multicolumn{4}{l}{general-$|\gab|$ convention fixed by proof:
+$\psi=t_ks_\beta\lambda$, \eqref{eq:sharpA}, \eqref{eq:bsharp}, \eqref{eq:expand}.} \\
+\bottomrule
+\end{tabular}
+\caption{Convention pinning (\texttt{t30\_partf\_formula\_pin.py}).}
+\label{tab:pin}
+\end{table}
+
+Theorem~\ref{thm:identification} was checked entrywise on $\mathbb{Q}_8$ (all four
+index cases) and, at ring level, on $D_8$ with $m=2$ over all $2048$ entries.
+Theorem~\ref{thm:m1}'s hypotheses hold on all tested instances
+($a,b$ units $\Rightarrow$ $d_0=\infty$, or non-units with $d_0\le 4$ and no
+admissible nonzero $c$ at all), matching Lemma~\ref{lem:rankeq}'s predictions
+($\mathrm{row}(H_Z)=\ker H_X$ solved exactly on the unit instance).
+
+\section{Limitations and theorem status}\label{sec:status}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.62\textwidth}c}
+\toprule
+Statement & Status \\
+\midrule
+Identification of the reduced pair with the physical $H_X$
+ (Theorem~\ref{thm:identification}, (H1)--(H3)) & \textbf{Proved} \\
+Column-independence gate (Lemma~\ref{lem:columns}, Def.~\ref{def:d0}) &
+ \textbf{Proved} \\
+Rectangular zero-dimension lemma (Lemma~\ref{lem:lemma37}, cited \cite{LinPry23}) &
+ \textbf{Proved (cited; $40/40$ reproduced)} \\
+CSS rank/dimension (Theorem~\ref{thm:rankdim}) & \textbf{Proved} \\
+Distance bound, $m=1$, $[G_A:\gab],[G_B:\gab]\le2$
+ (Theorem~\ref{thm:m1}) & \textbf{Proved} \\
+Distance bound, general $m$ (and $m=1$, large indices)
+ (Theorem~\ref{thm:conditional}) & \textbf{Open --- conditional on (G2)} \\
+(G2) zero-extension, general $m$, admissible $c$ & \textbf{Open} \\
+Rowspace zero-extension as a general implication
+ (original final step) & \textbf{Disproved (explicit counterexamples)} \\
+$H_Z$-side identification (rowspace level) & \textbf{Disproved in tested instances;
+ open only as a restricted statement} \\
+\bottomrule
+\end{tabular}
+\caption{Exact theorem status.  ``Open'' means neither proved nor disproved; nothing
+in this paper claims more.}
+\label{tab:status}
+\end{table}
+
+\subsection{Misprints versus genuine gaps in the original manuscript}
+
+\textbf{Typographical (repaired here, mathematics unchanged):}
+(1) the full $H_Z$ line of the main theorem: two missing transposes and one spurious
+minus; (2) $H_X[\mathcal{I}]$ omits $I_{\ell_B}$ and $I_{\ell_A}$; (3) $n_A,n_B$ are
+used but never defined.
+
+\textbf{Genuine gaps (not typos):}
+(1) the final zero-extension step asserts a vector identity where a rowspace
+membership is needed (Remark~\ref{rem:status}); (2) the reduced $H_Z[\mathcal{I}]$
+is not the restriction of the physical $H_Z$ (Remark~\ref{rem:hzgap}); (3) the
+zero-dimension gate was asserted without proof (now Lemma~\ref{lem:columns}, under
+Definition~\ref{def:d0}); (4) the identification proof contained a non-automatic
+commutation step (Remark~\ref{rem:repairs}); (5) one-sided incident sets degenerate
+when $I_B=\emptyset$ (handled by skipping degenerate blocks, as in the scripts).
+
+\subsection{Scope of the negative results}
+
+The disproved statements are general implications (arbitrary $M$, arbitrary support
+$\mathcal{J}$, arbitrary weight convention).  They do \emph{not} constitute a
+counterexample to (G2), nor to \eqref{eq:bound}: the bound may well be true.  This
+paper simply does not prove it beyond Theorem~\ref{thm:m1}.
+
+\section{Conclusion}\label{sec:conclusion}
+
+The distance claim $D\ge\lfloor d_0/|\gab|\rfloor$ for lifted-product codes over
+dihedral group algebras is now in its sharpest honest form.  The identification of
+the reduced pair, the zero-dimension gate, and the CSS machinery are proved; the
+bound itself is proved at $m=1$ with indices $\le2$ and is conditional on the single
+explicit hypothesis (G2) in general.  The original proof's final step fails as
+written, and the open part of the theorem is precisely (G2).  All components are
+reproducible from the committed scripts, and the $\mathbb{Q}_8$ instance provides a
+complete non-abelian test case with explicit quaternionic structure
+(Section~\ref{sec:quaternion}).
+
+\begin{thebibliography}{99}
+
+\bibitem{BarCha12}
+M.~Barbier, C.~Chabot, and G.~Quintin,
+On quasi-cyclic codes as a generalization of cyclic codes,
+Finite Fields and their Applications 18 (2012), no.~5, 904--919.
+
+\bibitem{BarMat22}
+J.~Bariffi, S.~Mattheus, A.~Neri, and J.~Rosenthal,
+Moderate-density parity-check codes from projective bundles,
+Designs, Codes and Cryptography 90 (2022), no.~12, 2943--2966.
+
+\bibitem{BorJam21}
+M.~Borello and A.~Jamous,
+Dihedral codes with prescribed minimum distance,
+Arithmetic of Finite Fields: 8th International Workshop, WAIFI 2020,
+Revised Selected and Invited Papers 8, Springer, 2021, pp.~147--159.
+
+\bibitem{CalSho96}
+A.R.~Calderbank and P.W.~Shor,
+Good quantum error-correcting codes exist,
+Physical Review A 54 (1996), no.~2, 1098--1105.
+
+\bibitem{Fuj12}
+H.~Fujita,
+Quantum McEliece public-key cryptosystem,
+Quantum Information \& Computation 12 (2012), no.~3-4, 181--202.
+
+\bibitem{GonCamRen24}
+A.~Gong, S.~Cammerer, and J.M.~Renes,
+Graph neural networks for enhanced decoding of quantum LDPC codes,
+2024 IEEE International Symposium on Information Theory (ISIT), IEEE, 2024,
+pp.~2700--2705.
+
+\bibitem{GraRot15}
+M.~Grassl and M.~R\"otteler,
+Quantum MDS codes over small fields,
+2015 IEEE International Symposium on Information Theory (ISIT), IEEE, 2015,
+pp.~1104--1108.
+
+\bibitem{HufKimSol21}
+W.C.~Huffman, J.-L.~Kim, and P.~Sol\'e,
+Concise encyclopedia of coding theory,
+CRC Press, 2021.
+
+\bibitem{KovPry13}
+A.~Kovalev and L.P.~Pryadko,
+Quantum Kronecker sum-product low-density parity-check codes with finite rate,
+Physical Review A 88 (2013), no.~1, 012311.
+
+\bibitem{Lam91}
+T.-Y.~Lam,
+A first course in noncommutative rings,
+vol.~131, Springer, 1991.
+
+\bibitem{LemZem23}
+A.~Leverrier and G.~Z\'emor,
+Efficient decoding up to a constant fraction of the code length for asymptotically
+good quantum codes,
+ACM Transactions on Algorithms (2023).
+
+\bibitem{LinPry23}
+H.-K.~Lin and L.P.~Pryadko,
+Quantum two-block group algebra codes,
+arXiv preprint arXiv:2306.16400 (2023).
+
+\bibitem{Bro15}
+F.E.~Brochero Mart\'inez,
+Structure of finite dihedral group algebra,
+Finite Fields and their Applications 35 (2015), 204--214.
+
+\bibitem{PanKal21}
+P.~Panteleev and G.~Kalachev,
+Quantum LDPC codes with almost linear minimum distance,
+IEEE Transactions on Information Theory 68 (2021), no.~1, 213--229.
+
+\bibitem{PanKal22}
+P.~Panteleev and G.~Kalachev,
+Asymptotically good quantum and locally testable classical LDPC codes,
+Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing,
+2022, pp.~375--388.
+
+\bibitem{Row88}
+L.H.~Rowen,
+Ring theory v1,
+Academic Press, 1988.
+
+\bibitem{Ste96}
+A.M.~Steane,
+Simple quantum error-correcting codes,
+Physical Review A 54 (1996), no.~6, 4741.
+
+\bibitem{VedDeu19}
+K.V.~Vedenev and V.M.~Deundyak,
+Codes in a dihedral group algebra,
+Automatic Control and Computer Sciences 53 (2019), 745--754.
+
+\bibitem{VedDeu20}
+K.V.~Vedenev and V.M.~Deundyak,
+Relationship between codes and idempotents in a dihedral group algebra,
+Mathematical Notes 107 (2020), no.~1-2, 201--216.
+
+\bibitem{WanLinPry23}
+R.~Wang, H.-K.~Lin, and L.P.~Pryadko,
+Abelian and non-abelian quantum two-block codes,
+arXiv preprint arXiv:2305.06890 (2023).
+
+\bibitem{Zim94}
+K.-H.~Zimmermann,
+Beitr\"age zur algebraischen Codierungstheorie mittels modularer
+Darstellungstheorie,
+Lehrstuhl II f\"ur Mathematik, Universit\"at Bayreuth, 1994.
+
+\end{thebibliography}
+
+\end{document}

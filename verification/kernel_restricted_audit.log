@@ -1,0 +1,948 @@
+========================================================================
+PART B — reproduce alpha & beta (q=5, a=b=1+z, HX=[M|-M], HZ=[M|M])
+========================================================================
+  d0 = 2; floor(d0/2) = 1; rank HX = 4; rank HZ = 4; K = 8
+  [OK ] HX == [M | -M] with M = I + F
+  [OK ] HZ == [M | M]
+
+-- alpha --
+  c = [4 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0]   support=[0, 1]  values=[4,1]
+  I_A = [0]  I_B = []  I = [0, 1, 4, 5]  w_H(c) = 1
+  [OK ] alpha: c != 0
+  [OK ] alpha: c in ker H_X
+  [OK ] alpha: supp(c) subset I
+  [OK ] alpha: c[I] in ker(H_X[:,I])  (i.e. c[I] in C(H_X[I]))
+  [OK ] alpha: premise 3 FALSE — c[I] NOT in rowspace(H_Z[:,I])
+    rank H_Z[:,I] = 2, rank [H_Z[:,I]; c[I]] = 3, |I| = 4
+  [OK ] alpha: c NOT in rowspace(H_Z)
+    dim ker(H_X[:,I]) = 2, rank H_Z[:,I] = 2, dim(ker(H_X[:,I]) ∩ rowspace(H_Z[:,I])) = 0
+  [OK ] alpha refutes the restricted-code orthogonality step (exists c[I] in C(H_X[I]) \ C(H_Z[I])^perp)
+  [OK ] alpha is NOT a kernel-restricted witness (premise 3 fails)
+
+-- beta --
+  v = ext((H_Z row 0)|_I) = [1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0]   wt = 2
+  [OK ] beta: v != 0
+  [OK ] beta: supp(v) subset I
+  [OK ] beta: v[I] in rowspace(H_Z[:,I])  (premise 3 TRUE)
+  [OK ] beta: v NOT in rowspace(H_Z)  (conclusion FALSE)
+    H_X v = [2 2 0 0 0 0 0 0]
+  [OK ] beta: v NOT in ker H_X  (kernel hypothesis FAILS)
+  [OK ] beta: no nontrivial row-extension with v notin rowspace(H_Z) lies in ker H_X (8 rows; 4 zero extensions skipped)
+  => beta refutes the UNRESTRICTED implication only; it is NOT a counterexample to the kernel-restricted implication.
+
+========================================================================
+PART C — complete kernel-restricted search (mask method, all special I)
+========================================================================
+  [OK ] general builder (m=1) reproduces build_H for HX
+  [OK ] general builder (m=1) reproduces build_H for HZ
+  [OK ] I_sets_gen agrees with I_sets (m=1)
+  [OK ] I_from_labels(I(c)) == I_scalar (m=1)
+  [a=1, b=1 (K=0 sanity)] N=16, rank H_X=8, rank H_Z=8, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [a=1+z, b=1+z (main, analytic)] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [a=1+i, b=1+j (non-central)] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [a=1+z, b=1+j] N=16, rank H_X=8, rank H_Z=8, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [a=1+i, b=1+z] N=16, rank H_X=8, rank H_Z=8, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [a=1, b=1+j] N=16, rank H_X=8, rank H_Z=8, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [a=1+i, b=1] N=16, rank H_X=8, rank H_Z=8, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [a=1-i, b=1+j] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [a=i, b=j] N=16, rank H_X=8, rank H_Z=8, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [a=i, b=1+j] N=16, rank H_X=8, rank H_Z=8, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [a=1+i+z, b=1+j+z] N=16, rank H_X=8, rank H_Z=8, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [a=1+i, b=j+z] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [a=i+z, b=1+j] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [a=1+i+z, b=1+j] N=16, rank H_X=8, rank H_Z=8, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+
+-- systematic m=1 sweep: a,b = two-element signed sums on their subgroups --
+  [sweep a=[0, 1] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 1] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[0, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 2] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 1]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[0, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 4]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[1, 5]] N=16, rank H_X=7, rank H_Z=7, K=2
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[1, 3] b=[4, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 4]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[1, 5]] N=16, rank H_X=6, rank H_Z=6, K=4
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[0, 1]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  [sweep a=[2, 3] b=[4, 5]] N=16, rank H_X=4, rank H_Z=4, K=8
+    checked 15 special I: NO failure  =>  KR holds for this instance (complete search)
+  sweep: 416 instances with K>0 tested
+
+-- m >= 2 instances --
+  [mA=2 diag(1+z,1+i) / diag(1+z,1+j)] N=64, rank H_X=27, rank H_Z=27, K=10
+    checked 255 special I: NO failure  =>  KR holds for this instance (complete search)
+  [mA=2 [[1,i],[0,1]] / [[1,j],[0,1]]] N=64, rank H_X=32, rank H_Z=32, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [mA=2 [[1+z,1],[1,1+z]] / [[1+z,1],[1,1+z]]] N=64, rank H_X=32, rank H_Z=32, K=0
+    K=0 => rowspace(H_Z) = ker H_X  =>  KR holds trivially (no witness possible)
+  [mA=2 mB=1 diag(1+z,1+i) / (1+j)] N=32, rank H_X=15, rank H_Z=15, K=2
+    checked 63 special I: NO failure  =>  KR holds for this instance (complete search)
+
+========================================================================
+PART C SUMMARY
+========================================================================
+  total witnesses found: 0
+
+========================================================================
+VALIDATION — search machinery, exact characterization, containment lemma
+========================================================================
+
+-- control: artificial CSS with a planted failure (search must find it) --
+  [OK ] control: CSS holds (H_X H_Z^T = 0)
+  [OK ] control: r in ker H_X
+  [OK ] control: D_I r = d0+d1 in ker H_X but not in rowspace(H_Z)
+  [CONTROL artificial CSS] N=16, rank H_X=14, rank H_Z=1, K=1
+    WITNESS at special I (|I|=4) -> verifying w.r.t. I(c) (|I(c)|=4):
+  [OK ] c != 0
+  [OK ] c in ker H_X
+  [OK ] supp(c) subset I(c)  (supp=[8, 9], I(c)=[8, 9, 10, 11])
+  [OK ] c[I(c)] in rowspace(H_Z[:,I(c)])  (premise 3)
+  [OK ] c notin rowspace(H_Z)  (conclusion fails)
+  [OK ] c[I] in rowspace(H_Z[:,I]) for search-time I
+  [OK ] control: search detects the planted failure
+
+-- cross-validate the exact m=1 characterization (random trials) --
+  [OK ] characterization (commuting regime a,b in span{1,z}) kernel-equivalence holds in all 300 trials
+  [OK ] characterization (commuting regime) rowspace-equivalence holds in all 300 trials
+    note: for general supp(a),supp(b) (e.g. b=1+j) the cell-masks do NOT commute with R(b)/L(a*) and R(b) != R(b)^T, so this exact chain is VALID ONLY in the commuting regime; the general case is covered by the exhaustive search (Part C), not by this characterization.
+
+-- containment lemma: exhaustive over all both-singular (a,b) (q=5, m=1) --
+    singular a: 369 / 625;  singular b: 369 / 625  (pairs tested: 136161)
+  [OK ] containment lemma verified on all 136161 both-singular pairs (failures: 0)
+  [OK ] no kernel-restricted failure on any containment-failing pair (if any)
+
+VALIDATION DONE
+KERNEL-RESTRICTED AUDIT DONE

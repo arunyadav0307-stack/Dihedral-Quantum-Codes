@@ -1,0 +1,283 @@
+========================================================================
+SECTION 0 -- foundations loaded from prior audited scripts
+========================================================================
+  [REPLAY] t17 prefix loaded (0..278); whitelisted names injected
+  [REPLAY] t20 phys_cols, t22 convH/invH/factor_ds, t23 crafts+MITM
+  [REPLAY] t24 function definitions + constants extracted
+
+========================================================================
+PART A -- zero-extension implication audit
+========================================================================
+
+A.1  EXACT CONDITION (derived; fixed H_Z in F^(r x N), I subset [N],
+     c in F^N with supp(c) subset I):
+     Let S = { y in F^r : y^T H_Z[:,I] = c[I]^T } (nonempty by stmt2) and
+     K = ker(H_Z[:,I^c]^T) = { y : y^T H_Z[:,I^c] = 0 }.
+     Then
+         stmt3 (c in rowspace H_Z)  <=>  S intersect K != emptyset.
+     Equivalently, for any particular y0 in S with leakage
+     v = y0^T H_Z[:,I^c]:
+         stmt3  <=>  v in { z^T H_Z[:,I^c] : z in ker(H_Z[:,I]^T) }.
+     PROOF: y in S gives y^T H_Z = (c[I], v_y) on (I, I^c); since
+     supp(c) subset I means c[I^c] = 0, y^T H_Z = c^T iff v_y = 0 iff
+     y in S intersect K.  Every y in S equals y0 + z with
+     z in ker(H_Z[:,I]^T), which yields the equivalent form.  QED.
+
+A.2  COEFFICIENT FORM: writing c[I] = sum_i y_i row_i(H_Z[:,I]), the
+     condition is that the coefficient vector y = (y_i) can be chosen so
+     that sum_i y_i row_i(H_Z) has zero entries outside I -- i.e. the
+     affine space of representing coefficients meets ker(H_Z[:,I^c]^T).
+
+A.3  In general such a choice does NOT exist: exact counterexample
+     H_Z = [1 1] (1x2), I = {0}, c = (1, 0).  supp(c) subset I; c[I] = (1)
+     lies in rowspace H_Z[:,I] = F (y0 = 1); but rowspace H_Z = {(a,a)} so
+     c = (1,0) is NOT in it.  Here S = {1}, K = {0}, S intersect K = 0.
+[OK  ] A.1 exact condition on the tiny example: S intersect K is empty | S=[1] K=[0]
+[OK  ] A.3 exact counterexample: supp(c) subset I, stmt2 TRUE, stmt3 FALSE (H_Z=[1 1], I={0}, c=(1,0)) | stmt2=True stmt3=False ranks 1/2
+  [INDEP] A.3: the unique restricted representative y0=1 leaks 1 at the outside-I position; S={1}, K={0} — no valid certificate exists
+[OK  ] A.4 T24 source contains the claim "stmt2 => stmt3" via extending the certificate by zeros
+A.4  VERDICT: the general implication is FALSE (A.3).  T24's step
+     ('zero-extension of c[I] equals c, hence stmt2 implies stmt3:
+     extend a certificate by zeros') conflates two extensions: the VECTOR
+     identity c = zero-ext(c[I]) (true, T21 E4) with the COEFFICIENT
+     certificate y (a row-space representative); y^T H_Z agrees with c on
+     I but need not vanish off I.  T24's instance-level stmt3 conclusions
+     remain valid — they were verified by independent full-system solves,
+     not by this argument — and are re-verified in Part D.
+A.5  A sufficient structural condition for stmt2 => stmt3 is
+     H_Z[:, I^c] = 0 (all rows supported inside I): then every
+     representative has zero leakage.  This fails in the audited setting
+     (Part D: rank H_Z > rank H_Z[:,I] on all 13).  The condition that
+     does hold there is A.1's affine intersection: on all 13 the affine
+     set S meets K, and in fact the canonical representative already has
+     zero leakage (D.3) -- an instance-level fact, not an implication.
+
+========================================================================
+PART B -- physical H_Z[:,I] vs the PRINTED reduced H_Z[I]
+========================================================================
+[OK  ] B.0 [REPLAY] 14 instances rebuilt (seed 2301); exactly 13 eligible | recs=14 elig=13
+
+-- B instance X-(1,3)#0 --
+  [INDEP] physical H_Z[:,I]: shape (24, 16) rank 13 ; H_Z full (24, 48) rank 24 ; rank of transpose 13
+  [INDEP] PRINTED reduced (literal): HX[I] over F_q[Z] (6, 4, 2) -> expanded (12, 8) ; HZ[I] over F_q[Z] (1, 8, 2) -> expanded (2, 16)
+  [INDEP] printed CSS column counts over F_q[Z]: HX 4 vs HZ 8 -> match=False ; paper own I-formula needs |IA| lB mB + mA lA |IB| = 8
+  [INDEP] printed HZ[I] expanded (2, 16) rank 2 vs physical rank 13 ; stacked 13 -> subset=True equal=False
+  [INDEP] row map g <-> (pa,qa,h) bijective: True ; column map labels=24 sum=48 vs |I|=16 injective-per-label=True
+  [INDEP] row map: physical (j,t,g) <-> reduced-over-Z (j,t,pa,qa) + z-part h (expanded).  col map (A-side): (j,r,g) <-> paper label (j,pa) in I_A x [lB mB]=(qa-free r, k_B=qa) + h; B-side: (u,t,g) <-> (t,qa) in I_B x [lA mA] + h.
+
+-- B instance X-(3,3)#2 --
+  [INDEP] physical H_Z[:,I]: shape (72, 24) rank 22 ; H_Z full (72, 144) rank 72 ; rank of transpose 22
+  [INDEP] PRINTED reduced (literal): HX[I] over F_q[Z] (18, 6, 2) -> expanded (36, 12) ; HZ[I] over F_q[Z] (1, 12, 2) -> expanded (2, 24)
+  [INDEP] printed CSS column counts over F_q[Z]: HX 6 vs HZ 12 -> match=False ; paper own I-formula needs |IA| lB mB + mA lA |IB| = 12
+  [INDEP] printed HZ[I] expanded (2, 24) rank 2 vs physical rank 22 ; stacked 22 -> subset=True equal=False
+  [INDEP] row map g <-> (pa,qa,h) bijective: True ; column map labels=72 sum=144 vs |I|=24 injective-per-label=True
+  [INDEP] row map: physical (j,t,g) <-> reduced-over-Z (j,t,pa,qa) + z-part h (expanded).  col map (A-side): (j,r,g) <-> paper label (j,pa) in I_A x [lB mB]=(qa-free r, k_B=qa) + h; B-side: (u,t,g) <-> (t,qa) in I_B x [lA mA] + h.
+[OK  ] B.1 [INDEP] row map g <-> (pa,qa,h) and column maps bijective on both instances
+[OK  ] B.2 [INDEP] printed reduced HZ[I] row space DIFFERS from physical H_Z[:,I] (evaluated literally: not equal) | {'X-(1,3)#0': ((2, 16), 2, 13, False), 'X-(3,3)#2': ((2, 24), 2, 22, False)}
+[OK  ] B.3 [INDEP] printed CSS column counts mismatch (HX[I] vs HZ[I]) -- missing l-factors in the printed HX[I] | {'X-(1,3)#0': (12, 8), 'X-(3,3)#2': (36, 12)}
+
+B.4  INVENTORY OF MISSING FACTORS (published formulas NOT modified;
+     the literal evaluations above are what the checks used):
+     (a) TENSOR/l-factors: printed HX[I] = [sharpA[IA] (x) I_mB,
+         -I_mA (x) Bsharp[IB]] has |IA| mB + mA |IB| columns over F_q[Z]
+         (=4 on (1,3)), while the paper's own I-formula
+         I = I_A x [lB mB] disjoint-union I_B x [lA mA] needs
+         |IA| lB mB + mA lA |IB| (=8) and the printed HZ[I] has 8 -> the
+         printed pair does not share column counts (CSS fails as printed).
+         The proof's FULL HX carries (sharpA (x) I_lB) (x) I_mB and
+         -I_mA (x) (I_lA (x) Bsharp): the restricted formula dropped the
+         lB / lA tensor factors.
+     (b) ROW STRUCTURE: printed HZ[I] rows = |IA||IB| = 1 over F_q[Z]
+         (2 expanded) vs physical rank 13..22: the full HZ's row index
+         (I_{nA} (x) (I_lA (x) Bsharp), ...) was replaced by
+         I_{|IA|} (x) ... : all row-side l/m factors are missing.
+     (c) SIGN: the proof's full HZ prints a minus on the SECOND block;
+         Def 2.10's HZ and the printed HZ[I] have NO minus — the proof
+         and the printed/Def forms disagree.
+     (d) TRANSPOSE: printed HZ[I] first block uses Bsharp^T (consistent
+         with Def 2.10's (Bnatural)^T); the proof's full HZ first block
+         uses Bsharp untransposed — disagreement.
+     (e) l_A = l_B = 2, |G_AB| = 2 in the Q8 setting; corrected column
+         arithmetic: |IA| lB mB + mA lA |IB| = 8 = printed HZ[I] cols, so
+         fixing (a) reconciles the CSS columns; rows need the full-HZ
+         row count (|G|/|G_AB|) nA mB = 12 over F_q[Z] on (1,3).
+
+B.5  Z-STABILITY (structural): all Def 2.10 entries are coefficients at
+     products like g_p g^{-1}; z is CENTRAL, so diagonal (row, col)
+     shifts by z leave entries invariant: (gz)^{-1}(g_p z) = z^{-1}
+     g^{-1} g_p z = g^{-1} g_p.  Column sets I are z-stable because
+     pa(gz) = pa(g), qa(gz) = qa(g) (ABH).  Numerically: the physical
+     row space must be closed under the induced column permutation P_z.
+  [INDEP] X-(1,3)#0 rowspace Z-stable: True (rank 13, stacked 13)
+  [INDEP] X-(3,1)#1 rowspace Z-stable: True (rank 14, stacked 14)
+  [INDEP] X-(3,3)#2 rowspace Z-stable: True (rank 22, stacked 22)
+  [INDEP] X-(3,2)#3 rowspace Z-stable: True (rank 17, stacked 17)
+[OK  ] B.5 [INDEP] physical rowspace H_Z[:,I] closed under the central-z column permutation on 4 instances (structural prerequisite)
+
+B.6  CANDIDATE CORRECTED REDUCED HX[I] (explicitly a candidate, NOT the
+     published formula): rows in physical HX order (i,s,g); cols = physical
+     I; A-part entry = [s==r] * delta(qa(g),qa(g_p)) *
+     sharpA-expansion[(i,pa(g)),(j,pa(g_p))] at (h,h_p);
+     B-part entry = -[i==u] * delta(pa(g),pa(g_p)) *
+     Bsharp-expansion[(s,qa(g)),(t,qa(g_p))] at (h,h_p).
+     Entrywise identity with the physical H_X[:,I] would establish the
+     identification at the HX level for that instance.
+  [INDEP] candidate corrected HX vs physical HX[:,I] on X-(1,3)#0: True (shapes (24, 16)/(24, 16), diffs=0)
+  [INDEP] candidate corrected HX vs physical HX[:,I] on X-(3,3)#2: True (shapes (72, 24)/(72, 24), diffs=0)
+[OK  ] B.6 candidate corrected reduced HX entrywise equals physical H_X[:,I] on both instances (identification exists at HX level there) | tested 2
+B.7 Because rowspace(H_Z[:,I]) is an F_q[Z]-submodule (B.5), the
+     expansion isomorphism F_q[Z]^{|I|/2} -> F^{|I|} carries it onto the
+     row space of SOME matrix over F_q[Z]: a reduced representative
+     exists and is related to the physical row space by an invertible
+     transformation (the expansion iso).  That representative is NOT the
+     printed HZ[I] (B.2).
+
+========================================================================
+PART C -- rectangular Lemma 3.7: proof, assumptions, applicability
+========================================================================
+
+C.1 STATEMENT (own formulation).  H finite abelian, gcd(q,|H|)=1,
+     R = F_q[H] commutative semisimple.  A in Mat_{m x n}(R),
+     B in Mat_{m' x n'}(R); F_q-expansions A_exp, B_exp have full column
+     rank (dim C = 0; equivalently A, B injective as R-modules).  Then
+     k = dim ker HX - rank HZ = 0 for the LP complex
+     HX = [A (x) I, -I (x) B], HZ = [I (x) B^T, A^T (x) I].  Squareness
+     is never used.
+
+C.2 PROOF (independent re-derivation).
+     Step 1 (tensor identity): d1 = [A (x) I, -I (x) B] and d2 = HZ^T are
+     the differentials of the tensor product C_A (x) C_B of
+     C_A: 0 -> R^n -A-> R^m and C_B: 0 -> R^{n'} -B-> R^{m'}
+     (entrywise identity verified in T16 A5 for the full matrices; the
+     restricted-shape analogue is tested in B.6).
+     Step 2 (Kunneth over the FIELD F_q): after expansion both sides are
+     complexes of finite-dimensional F_q-spaces, so Tor_1 = 0 over the
+     field and
+       H_1(C_A (x) C_B) = H_1(C_A) (x) H_0(C_B) (+) H_0(C_A) (x) H_1(C_B),
+       hence  k = h1(A) h0(B) + h0(A) h1(B),
+     with h1(X) = dim ker X_exp, h0(X) = dim coker X_exp.
+     Step 3: full column rank => h1(A) = h1(B) = 0 => k = 0.  QED.
+     Semisimplicity of R kills Tor over R itself; over the field expansion
+     Tor vanishes for free.  Rectangular shapes enter only via
+     m,n,m',n'.
+[OK  ] C.3 Kunneth dimension identity k = h1A*h0B + h0A*h1B on 40 random rectangular pairs over F_q[Z] (exact F_5)
+
+C.4 COEFFICIENT ALGEBRA: the reduced Lemma 3.7 application of Thm 3.8
+     lives over F_q[G_AB] with G_AB = Z = {1,z} abelian, |G_AB| = 2
+     (F_q[Z] ~= F_q x F_q).  It is NOT F_q[Q8]: the physical entries live
+     over F_q[Q8] (non-abelian, dim 8).  Semisimplicity alone is NOT
+     sufficient: by Maschke F_q[Q8] is also semisimple (q odd, q does not
+     divide 8), yet the lemma needs (i) commutativity so L = R (naturals
+     agree) and the factor complexes tensor to the printed LP complex with
+     its +/- signs, and (ii) the abelian hypothesis of Lemma 3.7 itself.
+     T16 A5 showed the FULL physical HX/HZ equal the tensor differentials
+     over F_q[Q8] entrywise, and T16 A6 got k = 0 on full-column-rank
+     trials -- the field-Kunneth step is base-field independent, so the
+     full complex behaves.  The obstruction is the RESTRICTED matrices:
+     H_X[:,I] is a column subset of a tensor product and is not itself of
+     the form [A' (x) I, -I (x) B'] for any factors.
+
+C.5 HYPOTHESES OF THE PHYSICAL PARTIAL MATRICES: NOT satisfied as an LP
+     pair over an abelian algebra (C.4).  The minimal additional
+     hypothesis required for the lemma to apply to H_X[:,I], H_Z[:,I] is
+     an IDENTIFICATION: after the exact row/column maps of Part B, the
+     physical partial pair must equal the expansion of an LP(A',B') pair
+     over F_q[Z] with A', B' full column rank.  B.6 tests the HX half on
+     both Part-B instances; B.5/B.7 establish the Z-stability prerequisite.  Whether
+     the identification holds for ALL admissible matrices is Part E.
+
+========================================================================
+PART D -- all 13 verified examples
+========================================================================
+  [INDEP] X-(1,3)#0   r(HZ[:,I])=13 r(T)=13 r(HZ)=24  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] X-(3,1)#1   r(HZ[:,I])=14 r(T)=14 r(HZ)=24  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] X-(3,3)#2   r(HZ[:,I])=22 r(T)=22 r(HZ)=72  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] X-(3,2)#3   r(HZ[:,I])=17 r(T)=17 r(HZ)=48  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] X-(2,3)#4   r(HZ[:,I])=18 r(T)=18 r(HZ)=48  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] X-(1,3)#5   r(HZ[:,I])=14 r(T)=14 r(HZ)=24  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] X-(3,1)#6   r(HZ[:,I])=14 r(T)=14 r(HZ)=24  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] X-(3,3)#7   r(HZ[:,I])=22 r(T)=22 r(HZ)=72  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] X-(3,2)#8   r(HZ[:,I])=18 r(T)=18 r(HZ)=48  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] X-(2,3)#9   r(HZ[:,I])=18 r(T)=18 r(HZ)=48  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] Y-(1,3)#0   r(HZ[:,I])=13 r(T)=13 r(HZ)=24  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] Y-(3,1)#1   r(HZ[:,I])=14 r(T)=14 r(HZ)=24  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+  [INDEP] Y-(3,3)#2   r(HZ[:,I])=22 r(T)=22 r(HZ)=72  stmt2=True stmt3=True canonical leak=0 adjusted leak=0  HZ[:,I^c]=0? False
+[OK  ] D.1 all 13: ranks computed and printed (H_Z[:,I], its transpose equal, full H_Z)
+[OK  ] D.2 all 13: restricted membership (stmt2) and full membership (stmt3) both hold with explicit coefficients
+[OK  ] D.3 all 13: the canonical restricted coefficient vector has ZERO leakage outside I (its full row combination equals c exactly -- the certificate extends on these instances; NOT a general argument, cf. A.3) | [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[OK  ] D.4 all 13: an adjusted coefficient vector (still in S) eliminates ALL outside-I entries — A.1 affine intersection nonempty
+[OK  ] D.5 all 13: structural condition H_Z[:,I^c] = 0 is FALSE (the trivial structural reason does not apply)
+D.6 CONCLUSIONS, separated:
+     (1) restricted membership: TRUE 13/13 (coefficients y0 exist).
+     (2) full membership:      TRUE 13/13 — with coefficients y1 obtained
+         from the full system; on all 13 the canonical restricted y0
+         already satisfies it (unique full solution, y0 = y1), so the
+         full row combination of the canonical coefficients has NO
+         outside-I entries (leak = 0, D.3).
+     (3) valid zero-extension: the VECTOR identity c = zero-ext(c[I])
+         holds 13/13 (supp(c) subset I, T21 E4), and the canonical
+         CERTIFICATE extends on these 13 instances (leak = 0, D.3).
+         This is a verified instance-level fact, NOT a general proof:
+         A.3 shows stmt2 => stmt3 fails for general (H_Z, I, c), so the
+         implication cannot be used as an unchecked proof step.
+
+========================================================================
+PART E -- structural identification vs counterexample search
+========================================================================
+E.1 STRUCTURAL ANALYSIS.
+     (a) Z-stability of every admissible physical H_X, H_Z is symbolic:
+         entries are coefficients at g^{-1} g_p-type products and z is
+         central ((gz)^{-1}(g_p z) = g^{-1}g_p); I is z-stable since
+         pa(gz)=pa(g), qa(gz)=qa(g).  Verified numerically in B.5.
+     (b) Consequence: rowspace(H_Z[:,I]) and ker H_X[:,I] are
+         F_q[Z]-submodules of the expanded space (closure verified in
+         B.5), so by the expansion isomorphism a reduced-over-F_q[Z]
+         representative of each EXISTS and is related to the physical
+         object by an invertible transformation (B.7).
+     (c) This is NOT the paper's printed identification: the printed
+         HZ[I] has the wrong size and a strictly smaller row space (B.2),
+         and the printed pair is not CSS-consistent as written (B.3);
+         missing factors catalogued in B.4.  Verdicts:
+         - printed physical-to-reduced identification: DISPROVED
+           (exact dimension/row-space mismatch);
+         - existence of a corrected reduced form: SUPPORTED (not claimed
+           as a theorem of the paper; the corrected formula differs from
+           the published one and was not substituted for it).
+     (d) Even with an identification, the zero-extension step of Thm 3.8
+         needs A.1's affine-intersection condition, not implied by
+         supp(c) subset I alone (A.3 counterexample).
+
+-- E.2 counterexample search (fresh crafts, seeds 2511..2515) --
+  [INDEP] E.2 searched 69 fresh eligible instances (in-regime, scalar w < floor(d0/2)); stmt2-true/stmt3-false: 0 ; membership failures: 0
+[OK  ] E.2 counterexample search ran with a positive sample (69 fresh eligible instances) | got 69
+  [FINDING] no counterexample in the fresh sample; combined with the 13 audited + 14 T22 class-2 instances, the membership conclusion holds on every sampled in-regime instance.  This is finite evidence ONLY: the implication stays UNRESOLVED.
+[OK  ] E.3 no genuine counterexample found in the fresh search (absence is NOT a proof) | []
+
+========================================================================
+PART F -- final verdict
+========================================================================
+F.1 zero-extension implication (stmt2 => stmt3 given supp(c) subset I):
+    DISPROVED as a general implication (exact counterexample A.3); the
+    exact condition is the affine intersection S intersect K != 0 (A.1).
+    On the 13 instances stmt3 holds and the canonical certificate even
+    extends with zero leakage (D.3) — instance-level fact only.
+F.2 physical-to-reduced identification:
+    (a) as PRINTED in Thm 3.8: DISPROVED — literal evaluation gives
+        mismatched CSS columns (B.3) and a row space for HZ[I] strictly
+        smaller than physical (B.2); missing l_A/l_B/transposes/signs
+        catalogued (B.4) without modifying the published formula.
+    (b) existence of a corrected reduced form: SUPPORTED (Z-stability
+        B.5/B.7 + candidate HX identity B.6) — not claimed as a theorem.
+F.3 rectangular Lemma 3.7: PROVED as a statement (C.1-C.2 Kunneth over
+    the field expansion; C.3 numerical identity; squareness unused).
+F.4 applicability to the physical Q8 partial matrices: NOT ESTABLISHED —
+    coefficient algebra mismatch (F_q[Q8] non-abelian vs F_q[Z], C.4) and
+    column restriction breaks the tensor form; the minimal missing
+    hypothesis is the corrected identification (C.5).  No silent
+    substitution of reduced for physical was made.
+F.5 Q8 distance bound D >= floor(d0/2): NEITHER proved NOR disproved
+    (UNRESOLVED) — finite computations do not settle it.
+========================================================================
+checks: 17/17 OK, 0 FAIL
+RESULT: ALL 17 CHECKS PASSED
+========================================================================
